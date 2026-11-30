@@ -1,0 +1,166 @@
+# Environment specification
+
+A two-agent gridworld, modelled on Overcooked, for studying how a learning
+agent acts on uncertain intentions. A scripted **leader** carries out a hidden
+**plan**; a learning **follower** must infer the plan from the leader's moves
+and act to maximize the team's reward.
+
+## Terms
+
+- **Plan**: the order in which the leader intends to complete stations, drawn
+  from a fixed **plan library**. The leader's plan is its **intention**:
+  following Bratman (1987), the plan it has committed to; inferring it is plan
+  recognition over a library, equivalently type-based reasoning (Albrecht &
+  Stone, 2018, §4.2 and §4.4). Code and results use only the word "plan".
+- **Station**: a wall cell that an agent completes by interacting with it.
+- **Round**: the period until all stations are complete; then they reset.
+- **Episode**: a fixed horizon of H steps, containing as many rounds as the
+  team finishes.
+- **Belief**: the follower's posterior probability over the plan library,
+  given the leader's actions so far.
+- **Confidence**: the belief's largest probability, that is, the posterior
+  probability of the most likely plan.
+
+## Grid
+
+A 5×5 floor surrounded by walls. Three stations, A, B and C, are wall cells
+on the border, placed so that no floor cell is adjacent to two stations. Both
+agents start every episode in the same fixed cells, whatever the plan.
+
+Provisional layout (L = leader start, F = follower start):
+
+```
+# # A # # # #
+# . . . . . #
+B . . . . . #
+# . . . . . C
+# . . . . . #
+# . L . F . #
+# # # # # # #
+```
+
+The final cells must satisfy two conditions, checked with value iteration
+before any training:
+
+1. All three plans move the leader in the same direction for its first few
+   steps, so the follower must observe before it can tell them apart.
+2. The oracle's best response differs between plans, so knowing the plan
+   changes what the follower should do.
+
+## Actions and dynamics
+
+Each agent chooses one of: up, down, left, right, stay, interact. Both act
+simultaneously.
+
+- Moving into a wall or station leaves the agent in place.
+- If both agents would enter the same cell, or swap cells, neither moves.
+- Interact completes a station when the agent is orthogonally adjacent to it
+  and the station is not yet complete this round. Otherwise it does nothing.
+  Agents have no facing direction.
+- When all three stations are complete, they reset and a new round begins.
+- The episode ends by truncation after H = 100 steps.
+
+## Leader
+
+The leader ignores the follower. Its behaviour depends only on its plan, its
+own position, and which stations it has itself visited this round.
+
+**Plan library** (three named plans):
+
+| Plan | Stations, in order |
+|---|---|
+| Nearest-first | the nearest station the leader has not visited this round, by shortest-path distance; ties broken A, B, C |
+| Fixed route | A, B, C |
+| Specialist | A, B; never C |
+
+**Target**: the next station in the plan that the leader has not visited this
+round. Interacting at a station the follower already completed counts as a
+visit and has no other effect. Once the leader has visited every station in
+its plan for the round, it stays in place until the round resets.
+
+**Rationality β**: the leader scores each action by −d, where d is the
+shortest-path distance from the resulting cell to a cell adjacent to the
+target. Interact scores +1 when the leader is adjacent to the target, and is
+scored as stay otherwise. The leader samples an action with probability
+proportional to exp(β · score). β = 0 gives a uniform random walk; large β
+gives a shortest path.
+
+**Switching ρ**: at each step, with probability ρ, the leader replaces its plan
+with a different plan drawn uniformly from the rest of the library. The plan
+otherwise persists for the whole episode, across rounds.
+
+The plan is sampled uniformly at the start of each episode. β and ρ are fixed
+within an experiment and swept across experiments.
+
+## Reward
+
+The default reward is shared by both agents: +1 each time either agent
+completes a station. There is no step penalty, because under a fixed horizon
+it adds the same constant to every episode.
+
+Alternative reward setups are an experimental axis, each a constructor
+argument that defaults to off:
+
+- a collision penalty, applied when the agents block each other;
+- a penalty when both agents target the same station;
+- a bonus for follower actions consistent with the inferred plan.
+
+## Interface
+
+A single-agent `gymnasium.Env`. Its `step` advances both agents, and its
+constructor takes the layout, H, β, ρ and the reward terms.
+
+- **Observation**: follower cell, leader cell, which stations are complete,
+  and the leader's last action.
+- **info**: the true plan, for logging only.
+
+The plan reaches the follower only through observation wrappers. Each wrapper
+defines one experimental condition:
+
+| Wrapper | Plan information added to the observation |
+|---|---|
+| Plan-blind | none |
+| Oracle | the true plan |
+| Most likely | the plan with the highest belief |
+| Belief level | the plan with the highest belief, and its confidence level |
+
+The confidence level discretizes confidence into three intervals: low below
+0.5, medium from 0.5 to 0.85, and high above 0.85. With three plans, this
+gives 9 belief states.
+
+The belief update is an exact Bayesian filter that uses the leader model
+above as its likelihood. Before each update, it applies the switching
+transition:
+
+b'(p) = (1 − ρ) b(p) + ρ (1 − b(p)) / (n − 1), for n plans.
+
+The belief is exact only when the filter's β and ρ equal the leader's.
+
+## Learner and decision rules
+
+Tabular Q-learning is the only learning algorithm.
+
+- **Oracle, plan-blind and belief-level followers**: each is a Q-table
+  trained on its wrapper's observation.
+- **Most-likely-plan rule**: act greedily on the oracle Q-table, using the
+  most likely plan.
+- **QMDP rule**: choose the action that maximizes Σ_p b(p) Q(s, a, p), using
+  the oracle Q-table. QMDP never chooses to wait in order to learn more about
+  the plan. The belief-level follower is the condition that can learn to
+  wait.
+
+## Measurements
+
+1. **Value of inference**: stations completed per episode, as a fraction of
+   the oracle's score, for each follower and decision rule, across β, ρ and
+   reward setups. Plan-blind versus belief-based shows what inference gains.
+   Belief-based versus oracle shows what uncertainty costs.
+2. **Plan-conditioned behaviour**: from the same start state, the follower's
+   actions under each plan. A follower that uses the plan acts differently.
+3. **Belief accuracy over time**: the belief's probability on the true plan at
+   each step, averaged over episodes, for each β and ρ.
+
+## Future work
+
+- A learned leader in place of the scripted one.
+- Larger plan libraries, which need function approximation for the belief.
