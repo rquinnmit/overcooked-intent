@@ -164,3 +164,7 @@ Tabular Q-learning is the only learning algorithm.
 
 - A learned leader in place of the scripted one.
 - Larger plan libraries, which need function approximation for the belief.
+- Model mismatch: a belief filter that assumes the wrong β or ρ.
+- A held-out plan that is absent from the library and from training.
+- Plan libraries that differ in how early their plans diverge.
+- Learning curves for each follower.
