@@ -23,7 +23,7 @@ B.....#
 
 
 def random_leader(obs, rng):
-    return int(rng.integers(6))
+    return int(rng.integers(NO_ACTION))
 
 
 class GridworldEnv(gym.Env):
@@ -39,24 +39,25 @@ class GridworldEnv(gym.Env):
         rows = layout.strip().splitlines()
         self.background = [row.replace("L", ".").replace("F", ".") for row in rows]
         cells = {(r, c): ch for r, row in enumerate(rows) for c, ch in enumerate(row)}
-        self.stations = [
-            next(cell for cell, ch in cells.items() if ch == s) for s in STATIONS
-        ]
-        self.leader_start = next(cell for cell, ch in cells.items() if ch == "L")
-        self.follower_start = next(cell for cell, ch in cells.items() if ch == "F")
+        cell_of = {ch: cell for cell, ch in cells.items()}
+        self.stations = [cell_of[s] for s in STATIONS]
+        self.leader_start = cell_of["L"]
+        self.follower_start = cell_of["F"]
         self.floor = {cell for cell, ch in cells.items() if ch in ".LF"}
-        self.leader = leader
+        self.leader_policy = leader
         self.horizon = horizon
         self.render_mode = render_mode
         size = max(len(rows), max(len(row) for row in rows))
-        self.observation_space = spaces.MultiDiscrete([size] * 4 + [2] * 3 + [7])
-        self.action_space = spaces.Discrete(6)
+        self.observation_space = spaces.MultiDiscrete(
+            [size] * 4 + [2] * len(STATIONS) + [NO_ACTION + 1]
+        )
+        self.action_space = spaces.Discrete(NO_ACTION)
 
     def reset(self, *, seed=None, options=None):
         super().reset(seed=seed)
-        self.follower = self.follower_start
+        self.follower_cell = self.follower_start
         self.leader_cell = self.leader_start
-        self.complete = [False] * 3
+        self.complete = [False] * len(STATIONS)
         self.leader_action = NO_ACTION
         self.t = 0
         self.plan = PLANS[self.np_random.integers(len(PLANS))]
@@ -64,24 +65,32 @@ class GridworldEnv(gym.Env):
 
     def _obs(self):
         return np.array(
-            [*self.follower, *self.leader_cell, *self.complete, self.leader_action],
+            [
+                *self.follower_cell,
+                *self.leader_cell,
+                *self.complete,
+                self.leader_action,
+            ],
             dtype=np.int64,
         )
 
     def step(self, action):
-        leader_action = self.leader(self._obs(), self.np_random)
-        follower = self._moved(self.follower, action)
+        leader_action = self.leader_policy(self._obs(), self.np_random)
+        follower = self._moved(self.follower_cell, action)
         leader = self._moved(self.leader_cell, leader_action)
-        swapped = (follower, leader) == (self.leader_cell, self.follower)
+        swapped = (follower, leader) == (self.leader_cell, self.follower_cell)
         if follower != leader and not swapped:
-            self.follower, self.leader_cell = follower, leader
+            self.follower_cell, self.leader_cell = follower, leader
         self.leader_action = leader_action
         reward = 0.0
-        for cell, act in ((self.follower, action), (self.leader_cell, leader_action)):
+        for cell, act in (
+            (self.follower_cell, action),
+            (self.leader_cell, leader_action),
+        ):
             if act == INTERACT:
                 reward += self._interact(cell)
         if all(self.complete):
-            self.complete = [False] * 3
+            self.complete = [False] * len(STATIONS)
         self.t += 1
         if self.render_mode == "human":
             print(self.render(), end="\n\n")
@@ -92,7 +101,7 @@ class GridworldEnv(gym.Env):
         for (r, c), name, done in zip(self.stations, STATIONS, self.complete):
             grid[r][c] = name.lower() if done else name
         grid[self.leader_cell[0]][self.leader_cell[1]] = "L"
-        grid[self.follower[0]][self.follower[1]] = "F"
+        grid[self.follower_cell[0]][self.follower_cell[1]] = "F"
         return "\n".join("".join(row) for row in grid)
 
     def _interact(self, cell):
@@ -107,4 +116,3 @@ class GridworldEnv(gym.Env):
         dr, dc = MOVES.get(action, (0, 0))
         target = (cell[0] + dr, cell[1] + dc)
         return target if target in self.floor else cell
-
