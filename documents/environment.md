@@ -195,6 +195,36 @@ stations to the observation, because the last action alone does not reveal them.
 3. **Belief accuracy over time**: the belief's probability on the true plan at
    each step, averaged over episodes, for each β and ρ.
 
+## Visualization
+
+An interactive page plays recorded episodes one at a time, and clips from it go
+into the presentation. `experiments/simulator.py` trains the learned followers
+(one training seed, as in the measurements), runs one episode for every
+combination of follower (the three learned followers and the most-likely-plan
+and QMDP rules), plan, β ∈ {2, 5, 10}, ρ ∈ {0, 0.02, 0.1} and five episode
+seeds, all under the default reward, and writes them into the self-contained
+page `figures/simulator.html`. The page cannot simulate new parameters, because
+a learned follower needs minutes of training for each β and ρ.
+
+The recording reads only public environment state, so `GridworldEnv.render()`
+and the environment are unchanged. Each frame shows:
+
+- **Grid**: walls, floor and stations; a complete station takes the colour of
+  the agent that completed it, until the round resets. Both agents, a trail of
+  each agent's last 5 cells, each agent's last action (an arrow, ✱ for
+  interact), and a ring on the leader's current target.
+- **Belief**: one bar per plan, with the true plan outlined; under ρ > 0 the
+  outline moves when the plan switches.
+- **Belief timeline**: each plan's probability over all H steps, a cursor at
+  the current step, and a background tinted by the true plan.
+- **Header**: follower, β, ρ, seed, step, and stations completed so far.
+
+Controls: menus for follower, plan, β, ρ and seed, which load that episode at
+step 0; play and pause, single steps back and forward, a step slider, and
+2, 5 or 10 steps per second. **Record clip** captures the frame from the
+current step until it is pressed again or the episode ends, and downloads a
+WebM; `ffmpeg -i clip.webm clip.mp4` converts it for Keynote.
+
 ## Future work
 
 - A learned leader in place of the scripted one.

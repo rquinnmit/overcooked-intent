@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gridworld Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: #fbfbfa;
+    --ink: #1d232b;
+    --ink-2: #5f6b78;
+    --rule: #dfe4ea;
+    --floor: #eef1f4;
+    --record: #e5484d;
+    --focus: #257de0;
+    --font: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 var(--font); }
+  main { max-width: 1200px; margin: 0 auto; padding: 28px 16px 40px; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+  .episode { margin: 0 0 18px; font-size: 21px; line-height: 1.7; }
+  .episode span { white-space: nowrap; }
+  .episode select {
+    appearance: none; font: 600 21px var(--font); color: var(--ink); background: none;
+    border: 0; border-bottom: 2px solid var(--rule); border-radius: 0; padding: 0 2px; cursor: pointer;
+  }
+  .episode select:hover { border-bottom-color: var(--ink-2); }
+
+  canvas { display: block; width: 100%; height: auto; background: #fff; border-radius: 10px; }
+
+  .transport { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 14px; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+  .play {
+    width: 42px; height: 42px; border-radius: 50%; background: var(--ink); color: #fff;
+    display: grid; place-items: center; flex: none;
+  }
+  .play svg { width: 16px; height: 16px; fill: currentColor; }
+  .scrub { flex: 1 1 280px; display: flex; align-items: center; gap: 14px; }
+  input[type=range] {
+    flex: 1; appearance: none; height: 4px; border-radius: 2px; cursor: pointer;
+    background: linear-gradient(var(--ink), var(--ink)) 0 / var(--filled, 0%) 100% no-repeat, var(--rule);
+  }
+  input[type=range]::-webkit-slider-thumb {
+    appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--ink);
+  }
+  input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--ink); }
+  .readout { font-variant-numeric: tabular-nums; color: var(--ink-2); min-width: 7ch; }
+  .speed { display: flex; align-items: baseline; gap: 10px; color: var(--ink-2); font-size: 14px; }
+  .speed button { color: var(--ink-2); font-size: 15px; }
+  .speed button[aria-pressed=true] { color: var(--ink); font-weight: 700; }
+  .record { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+  .record::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--record); }
+  .record[aria-pressed=true] { color: var(--record); }
+  .record[aria-pressed=true]::before { animation: pulse 1s ease-in-out infinite alternate; }
+  @keyframes pulse { to { opacity: 0.25; } }
+  @media (prefers-reduced-motion: reduce) { .record[aria-pressed=true]::before { animation: none; } }
+  .keys { margin: 14px 0 0; font-size: 13px; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<main>
+  <p class="episode">
+    The <select id="follower" aria-label="Follower"></select>
+    with the leader starting on the <select id="plan" aria-label="Starting plan"></select> plan;
+    <span>β <select id="beta" aria-label="β"></select>,
+    ρ <select id="rho" aria-label="ρ"></select>,
+    seed <select id="seed" aria-label="Seed"></select>.</span>
+  </p>
+  <canvas id="view" aria-label="The gridworld and the follower's belief at the current step"></canvas>
+  <div class="transport">
+    <button class="play" id="play" aria-label="Play"></button>
+    <div class="scrub">
+      <input id="slider" type="range" min="0" value="0" aria-label="Step">
+      <span class="readout" id="readout"></span>
+    </div>
+    <div class="speed" role="group" aria-label="Playback speed">
+      <button data-speed="2">2</button><button data-speed="5">5</button><button data-speed="10">10</button>
+      <span>steps/s</span>
+    </div>
+    <button class="record" id="record" aria-pressed="false">Record clip</button>
+  </div>
+  <p class="keys">Space plays and pauses, ← and → step, R records a clip from the current step.</p>
+</main>
+<script>
+const DATA = /*DATA*/null;
+
+// Logical size 1280x720 (16:9 for slides), drawn at 1.5x so clips are 1920x1080.
+const W = 1280, H = 720, SCALE = 1.5;
+const FONT = '"Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+const PLAN_COLORS = ["#257de0", "#f47230", "#00b894"];
+const AGENT = {
+  leader: { color: "#008a17", letter: "L" },
+  follower: { color: "#6a4ce2", letter: "F" },
+};
+const INK = "#1d232b", INK_2 = "#5f6b78", WALL = "#2e3742", FLOOR = "#eef1f4", RULE = "#dfe4ea";
+const MOVES = { 0: [-1, 0], 1: [1, 0], 2: [0, -1], 3: [0, 1] };  // up, down, left, right
+const STAY = 4, INTERACT = 5, TRAIL = 5;
+const ICONS = {
+  play: '<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9.5-5.5z"/></svg>',
+  pause: '<svg viewBox="0 0 16 16"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>',
+};
+
+const $ = (id) => document.getElementById(id);
+const canvas = $("view");
+canvas.width = W * SCALE;
+canvas.height = H * SCALE;
+const ctx = canvas.getContext("2d");
+
+const followerLabel = (name) => (name.endsWith("rule") ? name : `${name} follower`);
+const menus = {
+  follower: DATA.followers, plan: DATA.plans, beta: DATA.betas, rho: DATA.rhos, seed: DATA.seeds,
+};
+for (const [id, values] of Object.entries(menus)) {
+  for (const v of values) {
+    $(id).add(new Option(id === "follower" ? followerLabel(v) : String(v), String(v)));
+  }
+}
+if (DATA.betas.includes("5")) $("beta").value = "5";
+
+let episode = null, step = 0, timer = null, recorder = null, speed = 5;
+const last = () => episode.follower.length - 1;
+
+function key() {
+  return ["follower", "plan", "beta", "rho", "seed"].map((id) => $(id).value).join("|");
+}
+
+function load() {
+  stopRecording();
+  pause();
+  episode = DATA.episodes[key()];
+  $("slider").max = last();
+  setStep(0);
+}
+
+function setStep(t) {
+  step = Math.max(0, Math.min(last(), t));
+  $("slider").value = step;
+  $("slider").style.setProperty("--filled", `${(100 * step) / last()}%`);
+  $("readout").textContent = `${step} / ${last()}`;
+  draw();
+}
+
+function draw() {
+  ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, W, H);
+  drawHeader();
+  drawGrid(48, 112, 80);
+  drawBelief(700, 132, 532);
+  drawTimeline(700, 420, 532, 250);
+}
+
+function text(str, x, y, { size = 16, color = INK, align = "left", weight = 400, baseline = "alphabetic" } = {}) {
+  ctx.font = `${weight} ${size}px ${FONT}`;
+  ctx.fillStyle = color;
+  ctx.textAlign = align;
+  ctx.textBaseline = baseline;
+  ctx.fillText(str, x, y);
+}
+
+function drawHeader() {
+  const name = followerLabel($("follower").value);
+  text(name[0].toUpperCase() + name.slice(1), 48, 66, { size: 30, weight: 700 });
+  const stations = episode.stations[step];
+  text(`${stations} ${stations === 1 ? "station" : "stations"} completed`, W - 48, 50, {
+    size: 20, weight: 600, align: "right",
+  });
+  text(`step ${step} of ${last()}     β = ${$("beta").value}   ρ = ${$("rho").value}   seed ${$("seed").value}`,
+    W - 48, 76, { size: 16, color: INK_2, align: "right" });
+}
+
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+}
+
+function drawGrid(x0, y0, size) {
+  const center = ([r, c]) => [x0 + (c + 0.5) * size, y0 + (r + 0.5) * size];
+  const rows = DATA.background.length, cols = DATA.background[0].length;
+  ctx.save();
+  roundRect(x0, y0, cols * size, rows * size, 12);
+  ctx.clip();
+  DATA.background.forEach((row, r) => [...row].forEach((ch, c) => {
+    ctx.fillStyle = ch === "." ? FLOOR : WALL;
+    ctx.fillRect(x0 + c * size, y0 + r * size, size, size);
+    if (ch === ".") {
+      ctx.strokeStyle = RULE;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(x0 + c * size + 0.5, y0 + r * size + 0.5, size - 1, size - 1);
+    }
+  }));
+  ctx.restore();
+
+  const owners = episode.owners[step];
+  const justCompleted = new Set(episode.completed[step].map(([s]) => s));
+  DATA.stations.forEach(([r, c], s) => {
+    const owner = owners[s];
+    const pad = 9;
+    roundRect(x0 + c * size + pad, y0 + r * size + pad, size - 2 * pad, size - 2 * pad, 10);
+    ctx.fillStyle = owner ? AGENT[owner].color : "#ffffff";
+    ctx.fill();
+    if (justCompleted.has(s)) {
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = "#f2a600";
+      ctx.stroke();
+    }
+    const [x, y] = center([r, c]);
+    text(DATA.station_names[s], x, y + 1, {
+      size: 28, weight: 700, color: owner ? "#ffffff" : INK, align: "center", baseline: "middle",
+    });
+  });
+
+  // Dashed ring on the leader's current target: a station index or a loop cell.
+  const target = episode.target[step];
+  if (target !== null) {
+    const [x, y] = center(Array.isArray(target) ? target : DATA.stations[target]);
+    ctx.setLineDash([7, 6]);
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = AGENT.leader.color;
+    ctx.beginPath();
+    ctx.arc(x, y, size * 0.46, 0, 2 * Math.PI);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  for (const agent of ["leader", "follower"]) {
+    const cells = episode[agent];
+    const { color, letter } = AGENT[agent];
+    const trail = cells.slice(Math.max(0, step - TRAIL), step + 1).map(center);
+    ctx.strokeStyle = color;
+    ctx.globalAlpha = 0.3;
+    ctx.lineWidth = 6;
+    ctx.lineCap = ctx.lineJoin = "round";
+    ctx.beginPath();
+    trail.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+
+    const [x, y] = center(cells[step]);
+    ctx.beginPath();
+    ctx.arc(x, y, size * 0.3, 0, 2 * Math.PI);
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#ffffff";
+    ctx.stroke();
+    text(letter, x, y + 1, { size: 22, weight: 700, color: "#ffffff", align: "center", baseline: "middle" });
+    drawAction(episode[agent + "_action"][step], x, y, size, color);
+  }
+
+  const legendY = y0 + rows * size + 30;
+  [["follower", "Follower"], ["leader", "Leader"]].forEach(([agent, label], i) => {
+    const x = x0 + i * 140;
+    ctx.beginPath();
+    ctx.arc(x + 8, legendY - 5, 8, 0, 2 * Math.PI);
+    ctx.fillStyle = AGENT[agent].color;
+    ctx.fill();
+    text(label, x + 24, legendY, { size: 16, color: INK_2 });
+  });
+  ctx.setLineDash([5, 4]);
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = AGENT.leader.color;
+  ctx.beginPath();
+  ctx.arc(x0 + 288, legendY - 5, 8, 0, 2 * Math.PI);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  text("Leader's target", x0 + 304, legendY, { size: 16, color: INK_2 });
+}
+
+function drawAction(action, x, y, size, color) {
+  if (action === null || action === STAY) return;
+  if (action === INTERACT) {
+    text("✱", x + size * 0.3, y - size * 0.28, { size: 24, weight: 700, color, align: "center", baseline: "middle" });
+    return;
+  }
+  // The arrow points the way the agent tried to move, from the disc's edge.
+  const [dr, dc] = MOVES[action];
+  const r0 = size * 0.33, r1 = size * 0.48;
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(x + dc * r1, y + dr * r1);
+  ctx.lineTo(x + dc * r0 - dr * 7, y + dr * r0 + dc * 7);
+  ctx.lineTo(x + dc * r0 + dr * 7, y + dr * r0 - dc * 7);
+  ctx.closePath();
+  ctx.fill();
+}
+
+function drawBelief(x0, y0, width) {
+  text("Follower's belief", x0, y0, { size: 18, weight: 600 });
+  const truePlan = episode.plan[step];
+  const labelW = 150, barH = 34, gap = 30, barW = width - labelW - 64;
+  DATA.plans.forEach((plan, i) => {
+    const y = y0 + 26 + i * (barH + gap);
+    const p = episode.belief[step][i];
+    const isTrue = plan === truePlan;
+    ctx.fillStyle = PLAN_COLORS[i];
+    roundRect(x0, y + barH / 2 - (isTrue ? 8 : 0) - 6, 12, 12, 3);
+    ctx.fill();
+    text(plan, x0 + 20, y + barH / 2 - (isTrue ? 8 : 0), { size: 17, baseline: "middle", weight: isTrue ? 700 : 400 });
+    if (isTrue) text("leader's plan", x0 + 20, y + barH / 2 + 12, { size: 13, color: INK_2, baseline: "middle" });
+    ctx.fillStyle = FLOOR;
+    roundRect(x0 + labelW, y, barW, barH, 6);
+    ctx.fill();
+    const filled = barW * p;
+    if (filled >= 1) {
+      ctx.fillStyle = PLAN_COLORS[i];
+      roundRect(x0 + labelW, y, filled, barH, Math.min(6, filled / 2));
+      ctx.fill();
+    }
+    if (isTrue) {
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = INK;
+      roundRect(x0 + labelW - 4, y - 4, barW + 8, barH + 8, 9);
+      ctx.stroke();
+    }
+    text(p.toFixed(2), x0 + width, y + barH / 2, { size: 17, baseline: "middle", align: "right", weight: 600 });
+  });
+}
+
+function drawTimeline(x0, y0, width, height) {
+  text("Belief over the episode", x0, y0, { size: 18, weight: 600 });
+  text("background: the leader's plan", x0 + width, y0, { size: 13, color: INK_2, align: "right" });
+  const top = y0 + 18, plotH = height - 52, end = last();
+  const left = x0 + 34, plotW = width - 34;
+  const xs = (t) => left + (t / end) * plotW;
+  const ys = (p) => top + (1 - p) * plotH;
+
+  // Frame t's plan is the one the leader acted on in step t.
+  ctx.globalAlpha = 0.13;
+  for (let start = 1, t = 1; t <= end; t++) {
+    if (t === end || episode.plan[t + 1] !== episode.plan[t]) {
+      ctx.fillStyle = PLAN_COLORS[DATA.plans.indexOf(episode.plan[t])];
+      ctx.fillRect(xs(start - 1), top, xs(t) - xs(start - 1), plotH);
+      start = t + 1;
+    }
+  }
+  ctx.globalAlpha = 1;
+
+  ctx.strokeStyle = RULE;
+  ctx.lineWidth = 1;
+  for (const p of [0, 0.5, 1]) {
+    ctx.beginPath();
+    ctx.moveTo(left, ys(p));
+    ctx.lineTo(left + plotW, ys(p));
+    ctx.stroke();
+    text(p.toFixed(1), left - 8, ys(p), { size: 13, color: INK_2, align: "right", baseline: "middle" });
+  }
+  for (const t of [0, 25, 50, 75, end]) {
+    text(String(t), xs(t), top + plotH + 18, { size: 13, color: INK_2, align: "center" });
+  }
+  text("step", left + plotW, top + plotH + 36, { size: 13, color: INK_2, align: "right" });
+
+  DATA.plans.forEach((_, i) => {
+    ctx.strokeStyle = PLAN_COLORS[i];
+    ctx.lineWidth = 2;
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    episode.belief.forEach((b, t) => (t ? ctx.lineTo(xs(t), ys(b[i])) : ctx.moveTo(xs(t), ys(b[i]))));
+    ctx.stroke();
+  });
+
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(xs(step), top - 4);
+  ctx.lineTo(xs(step), top + plotH + 4);
+  ctx.stroke();
+}
+
+function play() {
+  if (timer) return;
+  if (step === last()) setStep(0);
+  $("play").innerHTML = ICONS.pause;
+  $("play").setAttribute("aria-label", "Pause");
+  timer = setInterval(() => {
+    if (step === last()) {
+      pause();
+      stopRecording();
+      return;
+    }
+    setStep(step + 1);
+  }, 1000 / speed);
+}
+
+function pause() {
+  clearInterval(timer);
+  timer = null;
+  $("play").innerHTML = ICONS.play;
+  $("play").setAttribute("aria-label", "Play");
+}
+
+function setSpeed(value) {
+  speed = value;
+  document.querySelectorAll(".speed button").forEach((b) => {
+    b.setAttribute("aria-pressed", String(Number(b.dataset.speed) === speed));
+  });
+  if (timer) { pause(); play(); }
+}
+
+const VIDEO_TYPES = [["video/webm;codecs=vp9", "webm"], ["video/webm", "webm"], ["video/mp4", "mp4"]];
+
+function startRecording() {
+  const [type, ext] = VIDEO_TYPES.find(([t]) => MediaRecorder.isTypeSupported(t));
+  const chunks = [];
+  const name = key().replaceAll("|", "_").replaceAll(" ", "-") + `_from${step}.${ext}`;
+  recorder = new MediaRecorder(canvas.captureStream(30), { mimeType: type, videoBitsPerSecond: 8e6 });
+  recorder.ondataavailable = (e) => chunks.push(e.data);
+  recorder.onstop = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(chunks, { type }));
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  recorder.start();
+  $("record").textContent = "Stop recording";
+  $("record").setAttribute("aria-pressed", "true");
+  draw();
+  play();
+}
+
+function stopRecording() {
+  if (!recorder) return;
+  recorder.stop();
+  recorder = null;
+  $("record").textContent = "Record clip";
+  $("record").setAttribute("aria-pressed", "false");
+}
+
+const toggleRecording = () => (recorder ? (pause(), stopRecording()) : startRecording());
+for (const id of Object.keys(menus)) $(id).addEventListener("change", load);
+$("play").addEventListener("click", () => (timer ? pause() : play()));
+$("slider").addEventListener("input", (e) => { pause(); setStep(Number(e.target.value)); });
+document.querySelectorAll(".speed button").forEach((b) => {
+  b.addEventListener("click", () => setSpeed(Number(b.dataset.speed)));
+});
+$("record").addEventListener("click", toggleRecording);
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "SELECT" || e.metaKey || e.ctrlKey) return;
+  const actions = {
+    " ": () => (timer ? pause() : play()),
+    ArrowLeft: () => { pause(); setStep(step - 1); },
+    ArrowRight: () => { pause(); setStep(step + 1); },
+    r: toggleRecording,
+  };
+  const action = actions[e.key];
+  if (action) { e.preventDefault(); action(); }
+});
+
+setSpeed(5);
+load();
+// Redraw once the web font is in, since canvas text does not reflow; offline, the fallback stays.
+document.fonts.load(`600 16px ${FONT}`).then(draw, () => {});
+</script>
+</body>
+</html>
