@@ -104,9 +104,18 @@ it adds the same constant to every episode.
 Alternative reward setups are an experimental axis, each a constructor
 argument that defaults to off:
 
-- a collision penalty, applied when the agents block each other;
-- a penalty when both agents target the same station;
-- a bonus for follower actions consistent with the inferred plan.
+- a collision penalty, applied on each step where the agents block each
+  other, that is, where the same-cell or swap rule cancels their moves;
+- a penalty when both agents target the same station, that is, when the
+  follower completes the station that is the leader's current target, so the
+  leader's walk to it is wasted;
+- a bonus for follower actions consistent with the inferred plan. The inferred
+  plan is the belief's most likely plan, before the update for this step's
+  leader action. An action is consistent when it completes, or shortens the
+  follower's shortest-path distance to, an incomplete station other than the
+  leader's target under that plan. The bonus uses the belief rather than the
+  true plan, so the reward carries no plan information beyond what the
+  leader's actions reveal.
 
 ## Interface
 

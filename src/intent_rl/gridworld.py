@@ -4,6 +4,7 @@ import gymnasium as gym
 import numpy as np
 from gymnasium import spaces
 
+from intent_rl.belief import BeliefFilter
 from intent_rl.grid import (
     INTERACT,
     N_ACTIONS,
@@ -26,11 +27,18 @@ class GridworldEnv(gym.Env):
         leader=None,
         horizon=100,
         render_mode=None,
+        collision_penalty=0.0,
+        same_target_penalty=0.0,
+        consistency_bonus=0.0,
     ):
         self.layout = Layout(layout)
         self.leader = leader or Leader(self.layout, beta, rho)
+        self.belief = BeliefFilter(Leader(self.layout, beta, rho))
         self.horizon = horizon
         self.render_mode = render_mode
+        self.collision_penalty = collision_penalty
+        self.same_target_penalty = same_target_penalty
+        self.consistency_bonus = consistency_bonus
         self.observation_space = spaces.MultiDiscrete(
             [self.layout.size] * 4 + [2] * len(STATIONS) + [NO_ACTION + 1]
         )
@@ -44,6 +52,7 @@ class GridworldEnv(gym.Env):
         self.leader_action = NO_ACTION
         self.t = 0
         self.leader.reset(self.np_random, plan=(options or {}).get("plan"))
+        self.belief.reset()
         return self._obs(), {"plan": self.leader.plan}
 
     def _obs(self):
@@ -58,21 +67,34 @@ class GridworldEnv(gym.Env):
         )
 
     def step(self, action):
+        consistent = self.consistency_bonus and self._consistent(action)
+        reward = self.consistency_bonus if consistent else 0.0
         leader_action = self.leader.act(self.leader_cell, self.np_random)
+        self.belief.update(self.leader_cell, leader_action)
         follower = self.layout.moved(self.follower_cell, action)
         leader = self.layout.moved(self.leader_cell, leader_action)
         swapped = (follower, leader) == (self.leader_cell, self.follower_cell)
-        if follower != leader and not swapped:
+        blocked = follower == leader or swapped
+        if not blocked:
             self.follower_cell, self.leader_cell = follower, leader
         self.leader_action = leader_action
-        reward = 0.0
+        if blocked:
+            reward -= self.collision_penalty
         if action == INTERACT:
-            reward += self._interact(self.follower_cell, lambda station: True)
-        if leader_action == INTERACT:
-            reward += self._interact(self.leader_cell, self.leader.can_complete)
+            station = self._interact(self.follower_cell, lambda station: True)
+            if station is not None:
+                reward += 1.0
+                if station == self.leader.current_target:
+                    reward -= self.same_target_penalty
+        if (
+            leader_action == INTERACT
+            and self._interact(self.leader_cell, self.leader.can_complete) is not None
+        ):
+            reward += 1.0
         if all(self.complete):
             self.complete = [False] * len(STATIONS)
             self.leader.end_round()
+            self.belief.end_round()
         self.t += 1
         if self.render_mode == "human":
             print(self.render(), end="\n\n")
@@ -92,9 +114,24 @@ class GridworldEnv(gym.Env):
         grid[self.follower_cell[0]][self.follower_cell[1]] = "F"
         return "\n".join("".join(row) for row in grid)
 
+    def _consistent(self, action):
+        """Whether the follower's action moves it closer to, or completes, an incomplete
+        station other than the leader's target under the belief's most likely plan."""
+        target = self.belief.inferred_target(self.leader_cell)
+        stations = [
+            s for s, done in enumerate(self.complete) if not done and s != target
+        ]
+        cell = self.follower_cell
+        if action == INTERACT:
+            return self.layout.station_beside(cell) in stations
+        dist = self.belief.model.distances
+        moved = self.layout.moved(cell, action)
+        return any(dist[s][moved] < dist[s][cell] for s in stations)
+
     def _interact(self, cell, allowed):
+        """Completes the station beside the cell if allowed; returns it, or None."""
         station = self.layout.station_beside(cell)
         if station is None or not allowed(station) or self.complete[station]:
-            return 0.0
+            return None
         self.complete[station] = True
-        return 1.0
+        return station

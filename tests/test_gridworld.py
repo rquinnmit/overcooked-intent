@@ -1,3 +1,5 @@
+import pytest
+
 from intent_rl.grid import (
     DOWN,
     INTERACT,
@@ -16,12 +18,13 @@ LEADER_START = (5, 2)
 
 
 class ScriptedLeader:
-    """A leader that plays the given actions in order, then stays."""
+    """A leader that plays the given actions in order, then stays, with a fixed target."""
 
     plan = "fixed-route"
 
-    def __init__(self, *actions):
+    def __init__(self, *actions, target=None):
         self.actions = list(actions)
+        self.current_target = target
 
     def reset(self, rng, plan=None):
         pass
@@ -170,3 +173,77 @@ AL.FB
     assert tuple(obs[:4]) == (1, 3, 1, 1)
     obs, reward, *_ = env.step(INTERACT)  # the follower at (1, 3) is beside B at (1, 4)
     assert reward == 1 and list(obs[4:7]) == [0, 1, 0]
+
+
+TERMS_OFF = {
+    "collision_penalty": 0.0,
+    "same_target_penalty": 0.0,
+    "consistency_bonus": 0.0,
+}
+
+
+def episode_rewards(env, seed):
+    env.reset(seed=seed)
+    env.action_space.seed(seed)
+    return [env.step(env.action_space.sample())[1] for _ in range(100)]
+
+
+@pytest.mark.parametrize("seed", range(5))
+def test_rewards_with_every_term_off_match_the_default_reward(seed):
+    default = episode_rewards(GridworldEnv(beta=1.0, rho=0.1), seed)
+    off = episode_rewards(GridworldEnv(beta=1.0, rho=0.1, **TERMS_OFF), seed)
+    assert off == default
+
+
+@pytest.mark.parametrize(
+    "leader_actions, follower_actions, rewards",
+    [
+        ((RIGHT,), (LEFT,), [-0.5]),  # both would enter (5, 3)
+        ((RIGHT, RIGHT), (STAY, LEFT), [0.0, -0.5]),  # swap
+        (
+            (RIGHT, RIGHT),
+            (STAY, STAY),
+            [0.0, -0.5],
+        ),  # the leader enters the follower's cell
+        ((UP,), (LEFT,), [0.0]),  # both move without conflict
+        ((STAY,), (DOWN,), [0.0]),  # a wall, not the leader, blocks the follower
+    ],
+)
+def test_collision_penalty_applies_only_when_the_agents_block_each_other(
+    leader_actions, follower_actions, rewards
+):
+    env = GridworldEnv(leader=ScriptedLeader(*leader_actions), collision_penalty=0.5)
+    env.reset(seed=0)
+    assert [env.step(a)[1] for a in follower_actions] == rewards
+
+
+@pytest.mark.parametrize("leader_target, reward", [(2, 0.5), (0, 1.0), (None, 1.0)])
+def test_same_target_penalty_applies_when_the_follower_completes_the_leaders_target(
+    leader_target, reward
+):
+    env = GridworldEnv(
+        leader=ScriptedLeader(target=leader_target), same_target_penalty=0.5
+    )
+    env.reset(seed=0)
+    walk_follower_to_station_c(env)
+    assert env.step(INTERACT)[1] == reward  # completes C
+    assert env.step(INTERACT)[1] == 0.0  # C is already complete
+
+
+@pytest.mark.parametrize(
+    "leader_actions, follower_actions, rewards",
+    [
+        # With beta = 0 the belief stays uniform, so the most likely plan is nearest-first.
+        # From the leader's start its target is A, so moving toward and completing C earn the bonus.
+        ((), (RIGHT, UP, UP, INTERACT), [0.25, 0.25, 0.25, 1.25]),
+        # From (4, 4) its target is C, so completing C earns no bonus.
+        ((UP, RIGHT, RIGHT), (RIGHT, UP, UP, INTERACT), [0.25, 0.25, 0.25, 1.0]),
+        ((), (STAY, DOWN), [0.0, 0.0]),  # neither action moves the follower
+    ],
+)
+def test_consistency_bonus_rewards_progress_toward_stations_the_inferred_plan_leaves(
+    leader_actions, follower_actions, rewards
+):
+    env = GridworldEnv(leader=ScriptedLeader(*leader_actions), consistency_bonus=0.25)
+    env.reset(seed=0)
+    assert [env.step(a)[1] for a in follower_actions] == rewards
