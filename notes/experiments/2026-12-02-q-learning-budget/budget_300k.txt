@@ -1,0 +1,9 @@
+       0
+(5.0, 0.02, 'learned oracle', 67.122)
+(5.0, 0.02, 'belief-level', 63.036)
+(5.0, 0.02, 'plan-blind', 46.16)
+(5.0, 0.1, 'learned oracle', 56.592)
+(5.0, 0.1, 'belief-level', 57.756)
+(5.0, 0.1, 'plan-blind', 56.361)
+
+[exited with code 0]
