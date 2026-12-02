@@ -53,6 +53,7 @@ class GridworldEnv(gym.Env):
         self.t = 0
         self.leader.reset(self.np_random, plan=(options or {}).get("plan"))
         self.belief.reset()
+        self.potential = self._potential()
         return self._obs(), {"plan": self.leader.plan}
 
     def _obs(self):
@@ -68,8 +69,6 @@ class GridworldEnv(gym.Env):
 
     def step(self, action):
         reward = 0.0
-        if self.consistency_bonus and self._consistent(action):
-            reward += self.consistency_bonus
         leader_action = self.leader.act(self.leader_cell, self.np_random)
         self.belief.update(self.leader_cell, leader_action)
         follower = self.layout.moved(self.follower_cell, action)
@@ -96,6 +95,8 @@ class GridworldEnv(gym.Env):
             self.complete = [False] * len(STATIONS)
             self.leader.end_round()
             self.belief.end_round()
+        potential, self.potential = self.potential, self._potential()
+        reward += self.potential - potential
         self.t += 1
         if self.render_mode == "human":
             print(self.render(), end="\n\n")
@@ -115,18 +116,18 @@ class GridworldEnv(gym.Env):
         grid[self.follower_cell[0]][self.follower_cell[1]] = "F"
         return "\n".join("".join(row) for row in grid)
 
-    def _consistent(self, action):
-        """The consistency test of documents/environment.md, Reward."""
+    def _potential(self):
+        """The consistency bonus's shaping potential, from documents/environment.md, Reward."""
+        if not self.consistency_bonus:
+            return 0.0
         target = self.belief.inferred_target(self.leader_cell)
-        stations = [
-            s for s, done in enumerate(self.complete) if not done and s != target
-        ]
-        cell = self.follower_cell
-        if action == INTERACT:
-            return self.layout.station_beside(cell) in stations
         dist = self.belief.model.distances
-        moved = self.layout.moved(cell, action)
-        return any(dist[s][moved] < dist[s][cell] for s in stations)
+        allowed = [
+            dist[s][self.follower_cell]
+            for s, done in enumerate(self.complete)
+            if not done and s != target
+        ]
+        return -self.consistency_bonus * min(allowed, default=0)
 
     def _interact(self, cell, allowed):
         """Completes the station beside the cell if allowed; returns it, or None."""

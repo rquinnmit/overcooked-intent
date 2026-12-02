@@ -109,15 +109,20 @@ argument that defaults to off:
 - a penalty when both agents target the same station, that is, when the
   follower completes the station that is the leader's current target, so the
   leader's walk to it is wasted;
-- a bonus for follower actions consistent with the inferred plan. The inferred
-  plan is the belief's most likely plan, before the update for this step's
-  leader action, with ties going to the plan listed first in the library. An
-  action is consistent when it completes, or shortens the follower's
-  shortest-path distance to, an incomplete station other than the leader's
-  target under that plan. The distance is measured from the cell the action
-  moves toward, so a move that a collision cancels still counts. The bonus uses the belief rather than the
-  true plan, so the reward carries no plan information beyond what the
-  leader's actions reveal.
+- a bonus for follower actions consistent with the inferred plan, given as
+  potential-based shaping Φ(s′) − Φ(s) (Ng, Harada & Russell, 1999), which
+  leaves the optimal policy unchanged and cannot be earned by moving back and
+  forth. Φ is −b times the follower's shortest-path distance to the nearest
+  incomplete station other than the leader's target under the inferred plan,
+  or 0 when there is no such station; b is the bonus. The inferred plan is the
+  belief's most likely plan in that state, with ties going to the plan listed
+  first in the library. Φ also changes when the inferred target or the
+  completed stations change, but the shaping over an episode sums to
+  Φ(s_H) − Φ(s_0), whose size is at most b times the largest distance. The
+  shaping uses γ = 1, so for a learner with γ < 1 each step also carries the
+  non-shaping term (1 − γ)Φ(s′), which is at most zero. The bonus
+  uses the belief rather than the true plan, so the reward carries no plan
+  information beyond what the leader's actions reveal.
 
 ## Interface
 

@@ -237,32 +237,37 @@ def test_same_target_penalty_applies_when_the_follower_completes_the_leaders_tar
     assert env.step(INTERACT)[1] == 0.0  # C is already complete
 
 
+# The consistency bonus b = 0.125 is the shaping F = phi(s') - phi(s), where
+# phi = -b * (follower's distance to the nearest incomplete station other than the
+# leader's target under the most likely plan). With beta = 0 the belief stays uniform
+# while the leader's actions fit every plan, so nearest-first is the most likely plan.
 @pytest.mark.parametrize(
     "leader_actions, follower_actions, rewards",
     [
-        # With beta = 0 the belief stays uniform, so the most likely plan is nearest-first.
-        # From the leader's start its target is A, so moving toward and completing C earn the bonus.
-        ((), (RIGHT, UP, UP, INTERACT), [0.25, 0.25, 0.25, 1.25]),
-        # From (4, 4) its target is C, so completing C earns no bonus.
-        ((UP, RIGHT, RIGHT), (RIGHT, UP, UP, INTERACT), [0.25, 0.25, 0.25, 1.0]),
+        # The leader's target stays A; the follower closes on C (3, 2, 1, 0 steps away),
+        # then completing C leaves only B, 5 steps away.
+        ((), (RIGHT, UP, UP, INTERACT), [0.125, 0.125, 0.125, 1 - 5 * 0.125]),
+        # On step 2 the leader's target becomes C, so the nearest allowed station jumps
+        # from C (2 steps away) to A or B (6), then to 5; completing C changes nothing.
+        ((UP, RIGHT, RIGHT), (RIGHT, UP, UP, INTERACT), [0.125, -0.5, 0.125, 1.0]),
         ((), (STAY, DOWN), [0.0, 0.0]),  # neither action moves the follower
     ],
 )
-def test_consistency_bonus_rewards_progress_toward_stations_the_inferred_plan_leaves(
+def test_consistency_bonus_is_shaping_toward_stations_the_inferred_plan_leaves(
     leader_actions, follower_actions, rewards
 ):
-    env = GridworldEnv(leader=ScriptedLeader(*leader_actions), consistency_bonus=0.25)
+    env = GridworldEnv(leader=ScriptedLeader(*leader_actions), consistency_bonus=0.125)
     env.reset(seed=0)
     assert [env.step(a)[1] for a in follower_actions] == rewards
 
 
-def test_consistency_bonus_follows_the_belief_before_this_steps_update():
-    # The leader completes A and B, then stays. With beta = 0 only the specialist stays
-    # surely, so the leader's stay on step 9 makes the specialist the most likely plan.
-    # Moving toward C earns no bonus on step 9, while nearest-first (target C) is still
-    # inferred, and earns it on step 10, once the specialist (no target) is inferred.
+def test_consistency_bonus_follows_the_belief():
+    # The leader completes A (step 5) and B (step 8), then stays. After B no station is
+    # allowed under nearest-first (target C), so phi rises from -3b to 0. With beta = 0
+    # only the specialist stays surely, so the stay on step 9 makes it the most likely
+    # plan; it has no target, C becomes allowed again, and phi is -2b, then -1b.
     leader = ScriptedLeader(UP, UP, UP, UP, INTERACT, LEFT, DOWN, INTERACT)
-    env = GridworldEnv(leader=leader, consistency_bonus=0.25)
+    env = GridworldEnv(leader=leader, consistency_bonus=0.125)
     env.reset(seed=0)
     rewards = [env.step(a)[1] for a in [STAY] * 8 + [UP, UP]]
-    assert rewards == [0, 0, 0, 0, 1, 0, 0, 1, 0, 0.25]
+    assert rewards == [0, 0, 0, 0, 1, 0, 0, 1.375, -0.25, 0.125]
