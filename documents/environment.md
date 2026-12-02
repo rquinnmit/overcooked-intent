@@ -103,7 +103,8 @@ with a different plan drawn uniformly from the rest of the library. The plan
 otherwise persists for the whole episode, across rounds.
 
 The plan is sampled uniformly at the start of each episode. β and ρ are fixed
-within an experiment and swept across experiments.
+within an experiment and swept across experiments, with β ≥ 2, because
+below that the layout fails its second condition (see Grid).
 
 ## Reward
 
