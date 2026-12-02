@@ -13,7 +13,7 @@
 
 ## Next steps
 
-- Issue #7: finish the plan-conditioned behaviour run ([plan-conditioned-behaviour](experiments/2026-12-02-plan-conditioned-behaviour/README.md)).
+- Plan-conditioned behaviour is one episode per plan; a rate over many episodes would be evidence ([plan-conditioned-behaviour](experiments/2026-12-02-plan-conditioned-behaviour/README.md)).
 - Measurements item 1 also asks for reward setups; no ticket covers that comparison yet.
 
 ## Decisions waiting on the researcher

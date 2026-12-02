@@ -1,0 +1,19 @@
+  value-iteration oracle  nearest-first →→✱↑↓✱✱↑✱✱↓✱✱↑✱
+  value-iteration oracle       circling ←✱→→→✱↓✱✱↑✱←←←✱
+  value-iteration oracle     specialist →→✱↓✱✱↑✱✱↓✱✱↑✱✱
+   most-likely-plan rule  nearest-first →→✱↑↓✱✱↑✱✱↓✱✱↑✱
+   most-likely-plan rule       circling →→✱↑↓✱↑←←←✱✱→→→
+   most-likely-plan rule     specialist →→✱↑↓✱✱↑✱✱↓✱✱↑✱
+               QMDP rule  nearest-first →→✱↓✱✱↑↑↓←↑←←✱✱
+               QMDP rule       circling →→✱↓✱←↑←←✱✱→→→✱
+               QMDP rule     specialist →→✱↓✱✱↑↑↓←↑→✱←→
+          learned oracle  nearest-first ✱·↑··↓→✱·←✱←↑✱·
+          learned oracle       circling ←✱→→→✱↓✱✱↑✱←←←✱
+          learned oracle     specialist ·✱→→✱→↓✱↑✱↓✱✱↑✱
+            belief-level  nearest-first →←✱↓↑→↓→←←↑·←✱✱
+            belief-level       circling →←✱↓←✱→→→✱↓✱✱↑✱
+            belief-level     specialist →←✱↓↑→↓→←·↑→✱·↑
+              plan-blind  nearest-first ·←←··↓↓↓✱↑↑→↑✱·
+              plan-blind       circling ·←←·→✱↓✱←→→→→✱✱
+              plan-blind     specialist ·←←··↓↓↓✱·→↑···
+Saved /Users/rquinn1/Classes/6.7920/project/figures/plan_conditioned_behaviour.png
