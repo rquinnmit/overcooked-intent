@@ -1,3 +1,5 @@
+"""The scripted leader of documents/environment.md, section Leader."""
+
 import numpy as np
 
 from intent_rl.grid import DOWN, INTERACT, LEFT, MOVES, N_ACTIONS, RIGHT, STAY, UP

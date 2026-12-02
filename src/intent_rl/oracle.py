@@ -13,9 +13,7 @@ def bitmask(stations):
 
 
 class Oracle:
-    """The state is the follower cell, the leader cell, the complete stations, the stations
-    the leader has visited this round, and the current plan, which switches before each
-    leader action as in Leader.act."""
+    """State: follower cell, leader cell, complete stations, leader's visited stations, plan."""
 
     def __init__(self, layout, beta, rho, gamma=0.99, tol=1e-6):
         self.layout = layout
@@ -52,9 +50,9 @@ class Oracle:
                     if isinstance(target, int):
                         allowed[k, li, v] = target
 
-        # Axes: follower cell, leader cell, complete, visited, plan after switching,
-        # follower action, leader action.
-        f, l, c, v, q, af, al = np.ix_(*map(np.arange, (n, n, s, s, p, a, a)))
+        # Axes: follower cell, leader cell, complete, visited, plan after the switch
+        # that precedes each leader action, follower action, leader action.
+        f, l, c, v, nxt, af, al = np.ix_(*map(np.arange, (n, n, s, s, p, a, a)))
         f1, l1 = move[f, af], move[l, al]
         blocked = (f1 == l1) | ((f1 == l) & (l1 == f))
         f2, l2 = np.where(blocked, f, f1), np.where(blocked, l, l1)
@@ -65,27 +63,31 @@ class Oracle:
         ls = beside[l]  # an interacting leader has not moved
         lbit = np.where(ls >= 0, 1 << np.maximum(ls, 0), 0)
         l_interacts = (al == INTERACT) & (ls >= 0)
-        l_done = l_interacts & (allowed[q, l, v] == ls) & (c1 & lbit == 0)
+        l_done = l_interacts & (allowed[nxt, l, v] == ls) & (c1 & lbit == 0)
         c2 = c1 | np.where(l_done, lbit, 0)
         v2 = v | np.where(l_interacts, lbit, 0)
         round_over = c2 == N_SUBSETS - 1
         c2, v2 = np.where(round_over, 0, c2), np.where(round_over, 0, v2)
 
-        self.weights = pi[q, l, v, al]
-        self.next_state = np.ravel_multi_index((f2, l2, c2, v2, q), (n, n, s, s, p))
+        self.weights = pi[nxt, l, v, al]
+        self.next_state = np.ravel_multi_index((f2, l2, c2, v2, nxt), (n, n, s, s, p))
         self.next_state = self.next_state.astype(np.int32)
         self.reward = (self.weights * (f_done.astype(float) + l_done)).sum(-1)
         self.switch = np.full((p, p), rho / (p - 1))
         np.fill_diagonal(self.switch, 1 - rho)
 
+    def backup(self, q):
+        """The Bellman optimality backup of a Q-table."""
+        values = q.max(-1).ravel()
+        after_switch = self.reward + self.gamma * (
+            self.weights * values[self.next_state]
+        ).sum(-1)
+        return np.einsum("flcvqa,pq->flcvpa", after_switch, self.switch)
+
     def _iterate(self, tol):
         q = np.zeros(self.reward.shape)
         for iteration in range(1, 100_000):
-            values = q.max(-1).ravel()
-            backup = self.reward + self.gamma * (
-                self.weights * values[self.next_state]
-            ).sum(-1)
-            new_q = np.einsum("flcvqa,pq->flcvpa", backup, self.switch)
+            new_q = self.backup(q)
             if np.abs(new_q - q).max() < tol:
                 return new_q, iteration
             q = new_q

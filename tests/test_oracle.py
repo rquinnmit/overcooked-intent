@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from intent_rl.grid import INTERACT, MOVES, STAY
+from intent_rl.grid import INTERACT, MOVES, N_ACTIONS, STAY
 from intent_rl.gridworld import GridworldEnv
 from intent_rl.leader import PLANS
 from intent_rl.oracle import Oracle
@@ -16,17 +16,11 @@ def oracle():
 
 
 def test_value_iteration_reaches_a_fixed_point_of_the_bellman_backup(oracle):
-    values = oracle.q.max(-1).ravel()
-    backup = oracle.reward + oracle.gamma * (
-        oracle.weights * values[oracle.next_state]
-    ).sum(-1)
-    backup = np.einsum("flcvqa,pq->flcvpa", backup, oracle.switch)
-    # The Bellman backup contracts by gamma, so the tolerance bounds the residual.
-    assert np.abs(backup - oracle.q).max() < 1e-4
+    assert np.abs(oracle.backup(oracle.q) - oracle.q).max() < 1e-4
 
 
 def walk_to(env, stations):
-    """Interacts beside the first of the stations, or steps toward the nearest one."""
+    """Interacts beside the nearest of the stations, or steps toward it."""
     distances = env.leader.distances
     if not stations:
         return STAY
@@ -49,7 +43,7 @@ def not_the_leaders_target(env):
 
 HAND_WRITTEN = {
     "stay": lambda env, rng: STAY,
-    "random": lambda env, rng: int(rng.integers(6)),
+    "random": lambda env, rng: int(rng.integers(N_ACTIONS)),
     "nearest incomplete station": lambda env, rng: walk_to(env, incomplete(env)),
     "stations the leader is not heading to": lambda env, rng: walk_to(
         env, not_the_leaders_target(env)

@@ -169,8 +169,9 @@ The belief is exact only when the filter's β and ρ equal the leader's.
 
 Tabular Q-learning is the only learning algorithm. The exact oracle Q-table
 Q(s, a, p) comes instead from value iteration over the follower's MDP with the
-plan known, with γ = 0.99; its state adds the leader's visited stations to the
-observation, because they are not observable from the last action alone.
+plan known, with γ = 0.99 and no horizon, so it is optimal for the discounted
+objective rather than for exactly H steps. Its state adds the leader's visited
+stations to the observation, because the last action alone does not reveal them.
 
 - **Oracle, plan-blind and belief-level followers**: each is a Q-table
   trained on its wrapper's observation.
