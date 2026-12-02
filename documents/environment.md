@@ -142,7 +142,8 @@ constructor takes the layout, H, β, ρ and the reward terms.
 
 - **Observation**: follower cell, leader cell, which stations are complete,
   and the leader's last action.
-- **info**: the true plan, for logging only.
+- **info**: the true plan, for logging only, and the number of stations
+  completed on the step, which scores an episode whatever the reward setup.
 
 The plan reaches the follower only through observation wrappers. Each wrapper
 defines one experimental condition:

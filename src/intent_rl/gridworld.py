@@ -68,7 +68,7 @@ class GridworldEnv(gym.Env):
         )
 
     def step(self, action):
-        reward = 0.0
+        reward, stations = 0.0, 0
         leader_action = self.leader.act(self.leader_cell, self.np_random)
         self.belief.update(self.leader_cell, leader_action)
         follower = self.layout.moved(self.follower_cell, action)
@@ -84,6 +84,7 @@ class GridworldEnv(gym.Env):
             station = self._interact(self.follower_cell, lambda station: True)
             if station is not None:
                 reward += 1.0
+                stations += 1
                 if station == self.leader.current_target:
                     reward -= self.same_target_penalty
         if (
@@ -91,6 +92,7 @@ class GridworldEnv(gym.Env):
             and self._interact(self.leader_cell, self.leader.can_complete) is not None
         ):
             reward += 1.0
+            stations += 1
         if all(self.complete):
             self.complete = [False] * len(STATIONS)
             self.leader.end_round()
@@ -105,7 +107,7 @@ class GridworldEnv(gym.Env):
             reward,
             False,
             self.t >= self.horizon,
-            {"plan": self.leader.plan},
+            {"plan": self.leader.plan, "stations": stations},
         )
 
     def render(self):
