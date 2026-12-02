@@ -67,8 +67,9 @@ class GridworldEnv(gym.Env):
         )
 
     def step(self, action):
-        consistent = self.consistency_bonus and self._consistent(action)
-        reward = self.consistency_bonus if consistent else 0.0
+        reward = 0.0
+        if self.consistency_bonus and self._consistent(action):
+            reward += self.consistency_bonus
         leader_action = self.leader.act(self.leader_cell, self.np_random)
         self.belief.update(self.leader_cell, leader_action)
         follower = self.layout.moved(self.follower_cell, action)
@@ -115,8 +116,7 @@ class GridworldEnv(gym.Env):
         return "\n".join("".join(row) for row in grid)
 
     def _consistent(self, action):
-        """Whether the follower's action moves it closer to, or completes, an incomplete
-        station other than the leader's target under the belief's most likely plan."""
+        """The consistency test of documents/environment.md, Reward."""
         target = self.belief.inferred_target(self.leader_cell)
         stations = [
             s for s, done in enumerate(self.complete) if not done and s != target

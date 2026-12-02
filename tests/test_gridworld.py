@@ -181,18 +181,25 @@ TERMS_OFF = {
     "consistency_bonus": 0.0,
 }
 
-
-def episode_rewards(env, seed):
-    env.reset(seed=seed)
-    env.action_space.seed(seed)
-    return [env.step(env.action_space.sample())[1] for _ in range(100)]
+# Steps with reward 1 under beta = 1, rho = 0.1 and seeded random follower actions,
+# recorded at commit 1fb2a7f, before the reward terms existed.
+DEFAULT_REWARD_STEPS = [
+    [11, 12, 15, 19, 29, 36, 39, 46, 62, 63],
+    [19, 22, 50, 59, 75, 83, 91, 98],
+    [17, 25, 52, 76, 79],
+    [15, 18, 31, 35, 43, 52, 64],
+    [29, 33, 45, 47, 59, 70, 71, 96],
+]
 
 
 @pytest.mark.parametrize("seed", range(5))
 def test_rewards_with_every_term_off_match_the_default_reward(seed):
-    default = episode_rewards(GridworldEnv(beta=1.0, rho=0.1), seed)
-    off = episode_rewards(GridworldEnv(beta=1.0, rho=0.1, **TERMS_OFF), seed)
-    assert off == default
+    env = GridworldEnv(beta=1.0, rho=0.1, **TERMS_OFF)
+    env.reset(seed=seed)
+    env.action_space.seed(seed)
+    rewards = [env.step(env.action_space.sample())[1] for _ in range(100)]
+    assert set(rewards) == {0.0, 1.0}
+    assert [t for t, r in enumerate(rewards) if r] == DEFAULT_REWARD_STEPS[seed]
 
 
 @pytest.mark.parametrize(
@@ -225,7 +232,7 @@ def test_same_target_penalty_applies_when_the_follower_completes_the_leaders_tar
         leader=ScriptedLeader(target=leader_target), same_target_penalty=0.5
     )
     env.reset(seed=0)
-    walk_follower_to_station_c(env)
+    assert [env.step(a)[1] for a in (RIGHT, UP, UP)] == [0.0, 0.0, 0.0]
     assert env.step(INTERACT)[1] == reward  # completes C
     assert env.step(INTERACT)[1] == 0.0  # C is already complete
 
@@ -247,3 +254,15 @@ def test_consistency_bonus_rewards_progress_toward_stations_the_inferred_plan_le
     env = GridworldEnv(leader=ScriptedLeader(*leader_actions), consistency_bonus=0.25)
     env.reset(seed=0)
     assert [env.step(a)[1] for a in follower_actions] == rewards
+
+
+def test_consistency_bonus_follows_the_belief_before_this_steps_update():
+    # The leader completes A and B, then stays. With beta = 0 only the specialist stays
+    # surely, so the leader's stay on step 9 makes the specialist the most likely plan.
+    # Moving toward C earns no bonus on step 9, while nearest-first (target C) is still
+    # inferred, and earns it on step 10, once the specialist (no target) is inferred.
+    leader = ScriptedLeader(UP, UP, UP, UP, INTERACT, LEFT, DOWN, INTERACT)
+    env = GridworldEnv(leader=leader, consistency_bonus=0.25)
+    env.reset(seed=0)
+    rewards = [env.step(a)[1] for a in [STAY] * 8 + [UP, UP]]
+    assert rewards == [0, 0, 0, 0, 1, 0, 0, 1, 0, 0.25]

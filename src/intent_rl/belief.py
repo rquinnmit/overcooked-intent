@@ -7,8 +7,7 @@ from intent_rl.leader import PLANS
 
 
 class BeliefFilter:
-    """The posterior over PLANS given the leader's cells and actions; exact when the
-    model's beta and rho equal the leader's."""
+    """Exact only when the model's beta and rho equal the leader's."""
 
     def __init__(self, model):
         self.model = model
@@ -20,14 +19,14 @@ class BeliefFilter:
 
     def update(self, cell, action):
         """Conditions on the leader taking the action from the cell."""
-        b, n = self.probabilities, len(PLANS)
-        b = (1 - self.model.rho) * b + self.model.rho * (1 - b) / (n - 1)
+        rho, prior = self.model.rho, self.probabilities
+        prior = (1 - rho) * prior + rho * (1 - prior) / (len(PLANS) - 1)
         likelihood = [
             self.model.action_probabilities(plan, cell, self.visited)[action]
             for plan in PLANS
         ]
-        b = b * likelihood
-        self.probabilities = b / b.sum()
+        posterior = prior * likelihood
+        self.probabilities = posterior / posterior.sum()
         station = self.model.layout.station_beside(cell)
         if action == INTERACT and station is not None:
             self.visited.add(station)

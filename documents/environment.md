@@ -111,9 +111,11 @@ argument that defaults to off:
   leader's walk to it is wasted;
 - a bonus for follower actions consistent with the inferred plan. The inferred
   plan is the belief's most likely plan, before the update for this step's
-  leader action. An action is consistent when it completes, or shortens the
-  follower's shortest-path distance to, an incomplete station other than the
-  leader's target under that plan. The bonus uses the belief rather than the
+  leader action, with ties going to the plan listed first in the library. An
+  action is consistent when it completes, or shortens the follower's
+  shortest-path distance to, an incomplete station other than the leader's
+  target under that plan. The distance is measured from the cell the action
+  moves toward, so a move that a collision cancels still counts. The bonus uses the belief rather than the
   true plan, so the reward carries no plan information beyond what the
   leader's actions reveal.
 
