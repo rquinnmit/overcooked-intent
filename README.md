@@ -7,6 +7,7 @@ uv run pytest                                   # tests
 uv run python experiments/layout_check.py       # checks the layout conditions of the spec's Grid section
 uv run python experiments/belief_accuracy.py    # saves figures/belief_accuracy.png
 uv run python experiments/value_of_inference.py # saves results/value_of_inference.csv, the fraction-of-oracle table
+uv run python experiments/plan_conditioned_behaviour.py  # saves figures/plan_conditioned_behaviour.png
 ```
 
 The learned oracle follower must reach at least 95 % of the value-iteration

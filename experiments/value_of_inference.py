@@ -1,11 +1,14 @@
 """Value of inference, documents/environment.md, Measurements item 1.
 
 Trains the learned oracle, plan-blind and belief-level followers by Q-learning for each beta and
-rho and training seed, and reports their stations completed per episode as a fraction of
-the value-iteration oracle's score, over the same seeded evaluation episodes. The printed
-table gives the mean and standard deviation over training seeds.
+rho and training seed, runs the most-likely-plan and QMDP rules on the value-iteration Q-table,
+and reports their stations completed per episode as a fraction of the value-iteration oracle's
+score, over the same seeded evaluation episodes. The printed table gives the mean and standard
+deviation over training seeds. --followers recomputes only the named followers and keeps the
+other rows of the saved table.
 
 Usage: uv run python experiments/value_of_inference.py [--episodes 300000] [--eval 1000]
+       [--followers NAME ...]
 """
 
 import argparse
@@ -23,7 +26,12 @@ from intent_rl.wrappers import BeliefLevel, OraclePlan, PlanBlind
 BETAS = (2.0, 5.0, 10.0)
 RHOS = (0.0, 0.02, 0.1)
 VALUE_ITERATION = "value-iteration oracle"
-FOLLOWERS = {
+RULES = {
+    VALUE_ITERATION: Oracle.act,
+    "most-likely-plan rule": Oracle.act_most_likely,
+    "QMDP rule": Oracle.act_qmdp,
+}
+LEARNED = {
     "learned oracle": OraclePlan,
     "belief-level": BeliefLevel,
     "plan-blind": PlanBlind,
@@ -33,13 +41,13 @@ TABLE = Path(__file__).resolve().parents[1] / "results" / "value_of_inference.cs
 
 
 def score(beta, rho, follower, train_seed, episodes, eval_episodes):
-    """Mean stations per evaluation episode of one follower, or of value iteration."""
+    """Mean stations per evaluation episode of one follower or rule."""
     env = GridworldEnv(beta=beta, rho=rho)
-    if follower == VALUE_ITERATION:
+    if follower in RULES:
         oracle = Oracle(env.layout, beta, rho)
-        policy = lambda observation: oracle.act(env)
+        policy = lambda observation: RULES[follower](oracle, env)
     else:
-        env = FOLLOWERS[follower](env)
+        env = LEARNED[follower](env)
         policy = greedy(train(env, episodes, seed=train_seed))
     return (
         beta,
@@ -54,19 +62,25 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--episodes", type=int, default=300_000)
     parser.add_argument("--eval", type=int, default=1000)
+    names = [*LEARNED, *RULES]
+    parser.add_argument("--followers", nargs="+", choices=names, default=names)
     args = parser.parse_args()
+    followers = {VALUE_ITERATION, *args.followers}
     jobs = [
         (beta, rho, follower, seed, args.episodes, args.eval)
         for beta, rho in itertools.product(BETAS, RHOS)
-        for follower, seeds in [(VALUE_ITERATION, [None])]
-        + [(f, TRAIN_SEEDS) for f in FOLLOWERS]
-        for seed in seeds
+        for follower in [*RULES, *LEARNED]
+        if follower in followers
+        for seed in (TRAIN_SEEDS if follower in LEARNED else [None])
     ]
     with Pool() as pool:
         rows = pool.starmap(score, jobs)
-    scores = pd.DataFrame(
-        rows, columns=["beta", "rho", "follower", "train_seed", "stations"]
-    )
+    columns = ["beta", "rho", "follower", "train_seed", "stations"]
+    scores = pd.DataFrame(rows, columns=columns)
+    if TABLE.exists():
+        kept = pd.read_csv(TABLE)
+        kept = kept[~kept.follower.isin(followers)][columns]
+        scores = pd.concat([scores, kept]).sort_values(["beta", "rho"], kind="stable")
     scores.train_seed = scores.train_seed.astype("Int64")
     exact = scores[scores.follower == VALUE_ITERATION][["beta", "rho", "stations"]]
     scores = scores.merge(exact, on=["beta", "rho"], suffixes=("", "_exact"))
@@ -75,10 +89,7 @@ if __name__ == "__main__":
     TABLE.parent.mkdir(exist_ok=True)
     scores.to_csv(TABLE, index=False)
     fractions = scores.groupby(["beta", "rho", "follower"]).fraction_of_oracle
-    table = (
-        fractions.mean().map("{:.3f}".format)
-        + " ± "
-        + fractions.std().map("{:.3f}".format)
-    ).unstack()
-    print(table[list(FOLLOWERS)].to_string())
+    spread = fractions.std().map(lambda s: "" if pd.isna(s) else f" ± {s:.3f}")
+    table = (fractions.mean().map("{:.3f}".format) + spread).unstack()
+    print(table[[f for f in names if f != VALUE_ITERATION]].to_string())
     print(f"Saved {TABLE}")

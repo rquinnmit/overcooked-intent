@@ -93,22 +93,28 @@ class Oracle:
             q = new_q
         raise RuntimeError("value iteration did not converge")
 
-    def q_values(self, follower_cell, leader_cell, complete, visited, plan):
+    def q_values(self, env, visited):
+        """Q(s, a, p) in the env's current state, as an array indexed by plan and action."""
         return self.q[
-            self.index[follower_cell],
-            self.index[leader_cell],
-            bitmask(complete),
+            self.index[env.follower_cell],
+            self.index[env.leader_cell],
+            bitmask(env.complete),
             bitmask(i in visited for i in range(len(STATIONS))),
-            PLANS.index(plan),
         ]
 
     def act(self, env):
         """The greedy action in the env's current state, read from the true leader."""
-        q = self.q_values(
-            env.follower_cell,
-            env.leader_cell,
-            env.complete,
-            env.leader.visited,
-            env.leader.plan,
-        )
+        q = self.q_values(env, env.leader.visited)[PLANS.index(env.leader.plan)]
         return int(np.argmax(q))
+
+    # The rules read the visited stations from the belief filter, which tracks them
+    # from the leader's observed actions, so they use no hidden state.
+    def act_most_likely(self, env):
+        """The most-likely-plan rule: greedy on the oracle Q-table under the belief's top plan."""
+        plan = PLANS.index(env.belief.most_likely())
+        return int(np.argmax(self.q_values(env, env.belief.visited)[plan]))
+
+    def act_qmdp(self, env):
+        """The QMDP rule: maximizes the belief-weighted oracle Q-value."""
+        q = self.q_values(env, env.belief.visited)
+        return int(np.argmax(env.belief.probabilities @ q))

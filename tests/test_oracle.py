@@ -66,3 +66,18 @@ def test_greedy_oracle_scores_at_least_as_well_as_hand_written_followers(oracle,
     oracle_score = mean_score(lambda env, rng: oracle.act(env), plan)
     for name, policy in HAND_WRITTEN.items():
         assert oracle_score >= mean_score(policy, plan), name
+
+
+@pytest.mark.parametrize("plan", PLANS)
+def test_rules_match_the_oracle_when_the_belief_is_certain_of_the_true_plan(
+    oracle, plan
+):
+    env = GridworldEnv(beta=BETA, rho=0.0)
+    rng = np.random.default_rng(0)
+    env.reset(seed=0, options={"plan": plan})
+    for _ in range(env.horizon):
+        env.belief.probabilities = np.eye(len(PLANS))[PLANS.index(plan)]
+        expected = oracle.act(env)
+        assert oracle.act_most_likely(env) == expected
+        assert oracle.act_qmdp(env) == expected
+        env.step(int(rng.integers(N_ACTIONS)))
