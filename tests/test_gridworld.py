@@ -25,6 +25,10 @@ class ScriptedLeader:
     def __init__(self, *actions, target=None):
         self.actions = list(actions)
         self.current_target = target
+        self.visited = set()
+
+    def target(self, plan, cell, visited):
+        return self.current_target
 
     def reset(self, rng, plan=None):
         pass

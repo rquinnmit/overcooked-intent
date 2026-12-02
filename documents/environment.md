@@ -210,20 +210,23 @@ The recording reads only public environment state, so `GridworldEnv.render()`
 and the environment are unchanged. Each frame shows:
 
 - **Grid**: walls, floor and stations; a complete station takes the colour of
-  the agent that completed it, until the round resets. Both agents, a trail of
-  each agent's last 5 cells, each agent's last action (an arrow, ✱ for
-  interact), and a ring on the leader's current target.
+  the agent that completed it, until the frame after the round resets. Both
+  agents, a trail of each agent's last 5 cells, each agent's last action (an
+  arrow, ✱ for interact), and a ring on the leader's target from its current
+  cell.
 - **Belief**: one bar per plan, with the true plan outlined; under ρ > 0 the
   outline moves when the plan switches.
 - **Belief timeline**: each plan's probability over all H steps, a cursor at
   the current step, and a background tinted by the true plan.
-- **Header**: follower, β, ρ, seed, step, and stations completed so far.
 
-Controls: menus for follower, plan, β, ρ and seed, which load that episode at
-step 0; play and pause, single steps back and forward, a step slider, and
-2, 5 or 10 steps per second. **Record clip** captures the frame from the
-current step until it is pressed again or the episode ends, and downloads a
-WebM; `ffmpeg -i clip.webm clip.mp4` converts it for Keynote.
+The frame carries no settings, so a clip needs its caption on the slide. A
+side panel holds menus for follower, starting plan, β, ρ, episode (1 to 5,
+one per episode seed) and speed (2, 5 or 10 steps per second); changing one loads that episode at step 0. Below
+the frame are play and pause (Space) and a step slider (← and →). **Record
+clip** (R) captures the frame from the current step until it is pressed
+again or the episode ends, and downloads a 1920×1080 WebM, or an MP4 in
+browsers without WebM recording; `ffmpeg -i clip.webm clip.mp4` converts a
+WebM for Keynote.
 
 ## Future work
 

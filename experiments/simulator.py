@@ -13,13 +13,19 @@ import json
 from multiprocessing import Pool
 from pathlib import Path
 
-from value_of_inference import BETAS, LEARNED, RHOS, RULES, VALUE_ITERATION
+from value_of_inference import (
+    BETAS,
+    LEARNED,
+    RHOS,
+    RULES,
+    VALUE_ITERATION,
+    followers,
+    train_learned,
+)
 
-from intent_rl.grid import STATIONS
+from intent_rl.grid import INTERACT, MOVES, STATIONS, STAY
 from intent_rl.gridworld import GridworldEnv
 from intent_rl.leader import PLANS
-from intent_rl.learning import greedy, train
-from intent_rl.oracle import Oracle
 from intent_rl.recording import record
 
 TRAIN_SEED, EPISODE_SEEDS = 0, range(5)
@@ -29,33 +35,11 @@ TEMPLATE = HERE / "simulator_template.html"
 PAGE = HERE.parent / "figures" / "simulator.html"
 
 
-def train_learned(follower, beta, rho, episodes):
-    return train(
-        LEARNED[follower](GridworldEnv(beta=beta, rho=rho)), episodes, TRAIN_SEED
-    )
-
-
 def columns(frames):
     """The frames as one list per field, with the belief rounded, to keep the page small."""
     episode = {key: [frame[key] for frame in frames] for key in frames[0]}
     episode["belief"] = [[round(p, 3) for p in b] for b in episode["belief"]]
     return episode
-
-
-def followers(beta, rho, tables):
-    """(env, policy) for every shown follower at this beta and rho."""
-    env = GridworldEnv(beta=beta, rho=rho)
-    oracle = Oracle(env.layout, beta, rho)
-    shown = {
-        name: (env, lambda observation, rule=rule: rule(oracle, env))
-        for name, rule in SHOWN_RULES.items()
-    }
-    for name, wrapper in LEARNED.items():
-        shown[name] = (
-            wrapper(GridworldEnv(beta=beta, rho=rho)),
-            greedy(tables[name, beta, rho]),
-        )
-    return shown
 
 
 if __name__ == "__main__":
@@ -68,20 +52,27 @@ if __name__ == "__main__":
         for follower in LEARNED
     ]
     with Pool() as pool:
-        trained = pool.starmap(train_learned, [(*job, args.episodes) for job in jobs])
+        trained = pool.starmap(
+            train_learned, [(*job, args.episodes, TRAIN_SEED) for job in jobs]
+        )
     tables = dict(zip(jobs, trained))
 
     episodes = {}
     for beta, rho in itertools.product(BETAS, RHOS):
-        for name, (env, policy) in followers(beta, rho, tables).items():
+        learned = {name: tables[name, beta, rho] for name in LEARNED}
+        shown = followers(beta, rho, learned, SHOWN_RULES)
+        for name, (env, policy) in shown.items():
             for plan, seed in itertools.product(PLANS, EPISODE_SEEDS):
                 key = f"{name}|{plan}|{beta:g}|{rho:g}|{seed}"
                 episodes[key] = columns(record(env, policy, plan, seed))
     layout = GridworldEnv().layout
     data = {
         "background": layout.background,
-        "stations": layout.stations,
+        "station_cells": layout.stations,
         "station_names": STATIONS,
+        "moves": MOVES,
+        "stay": STAY,
+        "interact": INTERACT,
         "plans": PLANS,
         "followers": [*LEARNED, *SHOWN_RULES],
         "betas": [f"{b:g}" for b in BETAS],

@@ -40,6 +40,23 @@ TRAIN_SEEDS, EVAL_SEED = (0, 1, 2), 3
 TABLE = Path(__file__).resolve().parents[1] / "results" / "value_of_inference.csv"
 
 
+def train_learned(follower, beta, rho, episodes, seed):
+    return train(LEARNED[follower](GridworldEnv(beta=beta, rho=rho)), episodes, seed)
+
+
+def followers(beta, rho, tables, rules=RULES):
+    """(env, policy) for each rule and each learned follower, given its Q-table by name."""
+    env = GridworldEnv(beta=beta, rho=rho)
+    oracle = Oracle(env.layout, beta, rho)
+    shown = {
+        name: (env, lambda observation, rule=rule: rule(oracle, env))
+        for name, rule in rules.items()
+    }
+    for name, wrapper in LEARNED.items():
+        shown[name] = (wrapper(GridworldEnv(beta=beta, rho=rho)), greedy(tables[name]))
+    return shown
+
+
 def score(beta, rho, follower, train_seed, episodes, eval_episodes):
     """Mean stations per evaluation episode of one follower or rule."""
     env = GridworldEnv(beta=beta, rho=rho)
@@ -65,12 +82,12 @@ if __name__ == "__main__":
     names = [*LEARNED, *RULES]
     parser.add_argument("--followers", nargs="+", choices=names, default=names)
     args = parser.parse_args()
-    followers = {VALUE_ITERATION, *args.followers}
+    recomputed = {VALUE_ITERATION, *args.followers}
     jobs = [
         (beta, rho, follower, seed, args.episodes, args.eval)
         for beta, rho in itertools.product(BETAS, RHOS)
         for follower in [*RULES, *LEARNED]
-        if follower in followers
+        if follower in recomputed
         for seed in (TRAIN_SEEDS if follower in LEARNED else [None])
     ]
     with Pool() as pool:
@@ -79,7 +96,7 @@ if __name__ == "__main__":
     scores = pd.DataFrame(rows, columns=columns)
     if TABLE.exists():
         kept = pd.read_csv(TABLE)
-        kept = kept[~kept.follower.isin(followers)][columns]
+        kept = kept[~kept.follower.isin(recomputed)][columns]
         scores = pd.concat([scores, kept]).sort_values(["beta", "rho"], kind="stable")
     scores.train_seed = scores.train_seed.astype("Int64")
     exact = scores[scores.follower == VALUE_ITERATION][["beta", "rho", "stations"]]

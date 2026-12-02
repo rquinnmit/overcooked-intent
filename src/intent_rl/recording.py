@@ -8,7 +8,7 @@ def record(env, policy, plan, seed):
     observation, _ = env.reset(seed=seed, options={"plan": plan})
     world = env.unwrapped
     owners: list[str | None] = [None] * len(world.complete)
-    frames = [_frame(world, None, owners, [], 0)]
+    frames = [_frame(world, None, None, owners, [], 0)]
     truncated = False
     while not truncated:
         action = policy(observation)
@@ -16,17 +16,19 @@ def record(env, policy, plan, seed):
         observation, _, _, truncated, info = env.step(action)
         # The step that completes a round's last station resets every station.
         reset = info["stations"] > sum(world.complete) - sum(before)
-        completed = [
+        completions = [
             (s, _completer(world, action, s))
             for s, done in enumerate(before)
             if not done and (reset or world.complete[s])
         ]
-        for s, agent in completed:
+        for s, agent in completions:
             owners[s] = agent
+        count = frames[-1]["stations_completed"] + info["stations"]
+        frames.append(
+            _frame(world, action, world.leader_action, owners, completions, count)
+        )
         if reset:
             owners = [None] * len(owners)
-        stations = frames[-1]["stations"] + info["stations"]
-        frames.append(_frame(world, action, owners, completed, stations))
     return frames
 
 
@@ -35,16 +37,17 @@ def _completer(world, follower_action, station):
     return "follower" if follower_action == INTERACT and beside else "leader"
 
 
-def _frame(world, follower_action, owners, completed, stations):
+def _frame(world, follower_action, leader_action, owners, completions, count):
+    leader = world.leader
     return {
         "follower": world.follower_cell,
         "leader": world.leader_cell,
         "follower_action": follower_action,
-        "leader_action": None if follower_action is None else world.leader_action,
-        "plan": world.leader.plan,
-        "target": world.leader.current_target,
+        "leader_action": leader_action,
+        "plan": leader.plan,
+        "target": leader.target(leader.plan, world.leader_cell, leader.visited),
         "belief": world.belief.probabilities.tolist(),
         "owners": list(owners),
-        "completed": completed,
-        "stations": stations,
+        "completions": completions,
+        "stations_completed": count,
     }

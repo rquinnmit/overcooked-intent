@@ -14,25 +14,17 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
-from value_of_inference import LEARNED, RULES
+from value_of_inference import LEARNED, followers, train_learned
 
 from intent_rl.grid import DOWN, INTERACT, LEFT, RIGHT, STATIONS, STAY, UP
 from intent_rl.gridworld import GridworldEnv
 from intent_rl.leader import PLANS
-from intent_rl.learning import greedy, train
-from intent_rl.oracle import Oracle
 
 TRAIN_SEED, EPISODE_SEED = 0, 3
 SYMBOLS = {UP: "↑", DOWN: "↓", LEFT: "←", RIGHT: "→", STAY: "·", INTERACT: "✱"}
 FIGURE = (
     Path(__file__).resolve().parents[1] / "figures" / "plan_conditioned_behaviour.png"
 )
-
-
-def train_learned(follower, beta, rho, episodes):
-    return train(
-        LEARNED[follower](GridworldEnv(beta=beta, rho=rho)), episodes, TRAIN_SEED
-    )
 
 
 def rollout(env, policy, plan, steps):
@@ -74,26 +66,16 @@ if __name__ == "__main__":
     parser.add_argument("--episodes", type=int, default=300_000)
     parser.add_argument("--steps", type=int, default=15)
     args = parser.parse_args()
-    env = GridworldEnv(beta=args.beta, rho=args.rho)
-    oracle = Oracle(env.layout, args.beta, args.rho)
-    followers = {
-        name: (env, lambda observation, rule=rule: rule(oracle, env))
-        for name, rule in RULES.items()
-    }
     with Pool(len(LEARNED)) as pool:
         tables = pool.starmap(
-            train_learned, [(f, args.beta, args.rho, args.episodes) for f in LEARNED]
+            train_learned,
+            [(f, args.beta, args.rho, args.episodes, TRAIN_SEED) for f in LEARNED],
         )
-    for (name, wrapper), q in zip(LEARNED.items(), tables):
-        followers[name] = (
-            wrapper(GridworldEnv(beta=args.beta, rho=args.rho)),
-            greedy(q),
-        )
+    shown = followers(args.beta, args.rho, dict(zip(LEARNED, tables)))
+    env = GridworldEnv(beta=args.beta, rho=args.rho)
 
-    fig, axes = plt.subplots(
-        len(followers), len(PLANS), figsize=(7.5, 2.6 * len(followers))
-    )
-    for row, (name, (follower_env, policy)) in zip(axes, followers.items()):
+    fig, axes = plt.subplots(len(shown), len(PLANS), figsize=(7.5, 2.6 * len(shown)))
+    for row, (name, (follower_env, policy)) in zip(axes, shown.items()):
         for ax, plan in zip(row, PLANS):
             followers_path, leaders_path, actions = rollout(
                 follower_env, policy, plan, args.steps
