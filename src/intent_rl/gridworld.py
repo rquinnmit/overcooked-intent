@@ -7,9 +7,9 @@ from gymnasium import spaces
 from intent_rl.belief import BeliefFilter
 from intent_rl.grid import (
     INTERACT,
+    LAYOUT,
     N_ACTIONS,
     NO_ACTION,
-    PROVISIONAL_LAYOUT,
     STATIONS,
     Layout,
 )
@@ -21,7 +21,7 @@ class GridworldEnv(gym.Env):
 
     def __init__(
         self,
-        layout=PROVISIONAL_LAYOUT,
+        layout=LAYOUT,
         beta=0.0,
         rho=0.0,
         leader=None,

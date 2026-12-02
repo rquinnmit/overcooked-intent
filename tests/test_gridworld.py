@@ -1,4 +1,5 @@
 import pytest
+from layouts import make_env
 
 from intent_rl.grid import (
     DOWN,
@@ -9,7 +10,6 @@ from intent_rl.grid import (
     STAY,
     UP,
 )
-from intent_rl.gridworld import GridworldEnv
 from intent_rl.leader import PLANS
 
 # Observation layout: follower row/col, leader row/col, A/B/C complete, leader's last action.
@@ -40,14 +40,14 @@ class ScriptedLeader:
 
 
 def test_reset_places_agents_at_start_cells_with_no_stations_complete():
-    env = GridworldEnv()
+    env = make_env()
     obs, info = env.reset(seed=0)
     assert list(obs) == [*FOLLOWER_START, *LEADER_START, 0, 0, 0, NO_ACTION]
     assert info["plan"] in PLANS
 
 
 def test_both_agents_move_in_the_same_step():
-    env = GridworldEnv(leader=ScriptedLeader(UP))
+    env = make_env(leader=ScriptedLeader(UP))
     env.reset(seed=0)
     obs, reward, terminated, truncated, _ = env.step(LEFT)
     assert list(obs) == [5, 3, 4, 2, 0, 0, 0, UP]
@@ -56,7 +56,7 @@ def test_both_agents_move_in_the_same_step():
 
 
 def test_moving_into_a_wall_leaves_the_agent_in_place():
-    env = GridworldEnv(leader=ScriptedLeader(STAY))
+    env = make_env(leader=ScriptedLeader(STAY))
     env.reset(seed=0)
     obs, *_ = env.step(DOWN)
     assert tuple(obs[:2]) == FOLLOWER_START
@@ -64,7 +64,7 @@ def test_moving_into_a_wall_leaves_the_agent_in_place():
 
 def test_moving_into_a_station_leaves_the_agent_in_place():
     # The leader walks to (2, 1), next to station B at (2, 0), then moves left into it.
-    env = GridworldEnv(leader=ScriptedLeader(LEFT, UP, UP, UP, LEFT))
+    env = make_env(leader=ScriptedLeader(LEFT, UP, UP, UP, LEFT))
     env.reset(seed=0)
     for _ in range(5):
         obs, *_ = env.step(STAY)
@@ -72,14 +72,14 @@ def test_moving_into_a_station_leaves_the_agent_in_place():
 
 
 def test_agents_entering_the_same_cell_both_stay():
-    env = GridworldEnv(leader=ScriptedLeader(RIGHT))
+    env = make_env(leader=ScriptedLeader(RIGHT))
     env.reset(seed=0)
     obs, *_ = env.step(LEFT)
     assert tuple(obs[:4]) == (*FOLLOWER_START, *LEADER_START)
 
 
 def test_agents_swapping_cells_both_stay():
-    env = GridworldEnv(leader=ScriptedLeader(RIGHT, RIGHT))
+    env = make_env(leader=ScriptedLeader(RIGHT, RIGHT))
     env.reset(seed=0)
     env.step(STAY)  # the leader moves to (5, 3), beside the follower
     obs, *_ = env.step(LEFT)
@@ -87,7 +87,7 @@ def test_agents_swapping_cells_both_stay():
 
 
 def test_moving_into_a_staying_agent_leaves_both_in_place():
-    env = GridworldEnv(leader=ScriptedLeader(RIGHT, RIGHT))
+    env = make_env(leader=ScriptedLeader(RIGHT, RIGHT))
     env.reset(seed=0)
     obs, *_ = env.step(STAY)
     obs, *_ = env.step(STAY)
@@ -101,7 +101,7 @@ def walk_follower_to_station_c(env):
 
 
 def test_interact_beside_a_station_completes_it_for_reward_one():
-    env = GridworldEnv(leader=ScriptedLeader())
+    env = make_env(leader=ScriptedLeader())
     env.reset(seed=0)
     walk_follower_to_station_c(env)
     obs, reward, *_ = env.step(INTERACT)
@@ -110,7 +110,7 @@ def test_interact_beside_a_station_completes_it_for_reward_one():
 
 
 def test_interact_away_from_a_station_does_nothing():
-    env = GridworldEnv(leader=ScriptedLeader())
+    env = make_env(leader=ScriptedLeader())
     env.reset(seed=0)
     obs, reward, *_ = env.step(INTERACT)
     assert list(obs[4:7]) == [0, 0, 0]
@@ -118,7 +118,7 @@ def test_interact_away_from_a_station_does_nothing():
 
 
 def test_interact_at_a_completed_station_does_nothing():
-    env = GridworldEnv(leader=ScriptedLeader())
+    env = make_env(leader=ScriptedLeader())
     env.reset(seed=0)
     walk_follower_to_station_c(env)
     env.step(INTERACT)
@@ -130,7 +130,7 @@ def test_interact_at_a_completed_station_does_nothing():
 def test_stations_reset_after_all_three_are_complete():
     # The leader completes B from (2, 1) and then A from (1, 2); the follower completes C.
     leader = ScriptedLeader(LEFT, UP, UP, UP, INTERACT, UP, RIGHT, INTERACT)
-    env = GridworldEnv(leader=leader)
+    env = make_env(leader=leader)
     env.reset(seed=0)
     walk_follower_to_station_c(env)
     rewards = [env.step(INTERACT)[1]]
@@ -144,7 +144,7 @@ def test_stations_reset_after_all_three_are_complete():
 
 
 def test_random_episode_truncates_after_one_hundred_steps():
-    env = GridworldEnv()
+    env = make_env()
     env.reset(seed=0)
     env.action_space.seed(0)
     truncations = [env.step(env.action_space.sample())[3] for _ in range(100)]
@@ -152,7 +152,7 @@ def test_random_episode_truncates_after_one_hundred_steps():
 
 
 def test_render_shows_agents_and_completed_stations():
-    env = GridworldEnv(leader=ScriptedLeader(UP, UP, UP, UP), render_mode="ansi")
+    env = make_env(leader=ScriptedLeader(UP, UP, UP, UP), render_mode="ansi")
     env.reset(seed=0)
     walk_follower_to_station_c(env)
     env.step(INTERACT)
@@ -163,16 +163,17 @@ def test_render_shows_agents_and_completed_stations():
 
 def test_layout_argument_sets_start_cells_and_stations():
     layout = """
+##A##
+#...#
+#...#
+#...#
+CL.FB
 #####
-#...#
-AL.FB
-#...#
-##C##
 """
-    env = GridworldEnv(layout=layout, leader=ScriptedLeader(), render_mode="ansi")
+    env = make_env(layout=layout, leader=ScriptedLeader(), render_mode="ansi")
     obs, _ = env.reset(seed=0)
-    assert tuple(obs[:4]) == (2, 3, 2, 1)
-    obs, reward, *_ = env.step(INTERACT)  # the follower at (2, 3) is beside B at (2, 4)
+    assert tuple(obs[:4]) == (4, 3, 4, 1)
+    obs, reward, *_ = env.step(INTERACT)  # the follower at (4, 3) is beside B at (4, 4)
     assert reward == 1 and list(obs[4:7]) == [0, 1, 0]
 
 
@@ -195,7 +196,7 @@ DEFAULT_REWARD_STEPS = [
 
 @pytest.mark.parametrize("seed", range(5))
 def test_rewards_with_every_term_off_match_the_default_reward(seed):
-    env = GridworldEnv(beta=1.0, rho=0.0, **TERMS_OFF)
+    env = make_env(beta=1.0, rho=0.0, **TERMS_OFF)
     env.reset(seed=seed, options={"plan": "nearest-first"})
     env.action_space.seed(seed)
     rewards = [env.step(env.action_space.sample())[1] for _ in range(100)]
@@ -220,7 +221,7 @@ def test_rewards_with_every_term_off_match_the_default_reward(seed):
 def test_collision_penalty_applies_only_when_the_agents_block_each_other(
     leader_actions, follower_actions, rewards
 ):
-    env = GridworldEnv(leader=ScriptedLeader(*leader_actions), collision_penalty=0.5)
+    env = make_env(leader=ScriptedLeader(*leader_actions), collision_penalty=0.5)
     env.reset(seed=0)
     assert [env.step(a)[1] for a in follower_actions] == rewards
 
@@ -229,9 +230,7 @@ def test_collision_penalty_applies_only_when_the_agents_block_each_other(
 def test_same_target_penalty_applies_when_the_follower_completes_the_leaders_target(
     leader_target, reward
 ):
-    env = GridworldEnv(
-        leader=ScriptedLeader(target=leader_target), same_target_penalty=0.5
-    )
+    env = make_env(leader=ScriptedLeader(target=leader_target), same_target_penalty=0.5)
     env.reset(seed=0)
     assert [env.step(a)[1] for a in (RIGHT, UP, UP)] == [0.0, 0.0, 0.0]
     assert env.step(INTERACT)[1] == reward  # completes C
@@ -257,7 +256,7 @@ def test_same_target_penalty_applies_when_the_follower_completes_the_leaders_tar
 def test_consistency_bonus_is_shaping_toward_stations_the_inferred_plan_leaves(
     leader_actions, follower_actions, rewards
 ):
-    env = GridworldEnv(leader=ScriptedLeader(*leader_actions), consistency_bonus=0.125)
+    env = make_env(leader=ScriptedLeader(*leader_actions), consistency_bonus=0.125)
     env.reset(seed=0)
     assert [env.step(a)[1] for a in follower_actions] == rewards
 
@@ -268,7 +267,7 @@ def test_consistency_bonus_follows_the_belief():
     # only the specialist stays surely, so the stay on step 9 makes it the most likely
     # plan; it has no target, C becomes allowed again, and phi is -2b, then -1b.
     leader = ScriptedLeader(UP, UP, UP, UP, INTERACT, LEFT, DOWN, INTERACT)
-    env = GridworldEnv(leader=leader, consistency_bonus=0.125)
+    env = make_env(leader=leader, consistency_bonus=0.125)
     env.reset(seed=0)
     rewards = [env.step(a)[1] for a in [STAY] * 8 + [UP, UP]]
     assert rewards == [0, 0, 0, 0, 1, 0, 0, 1.375, -0.25, 0.125]

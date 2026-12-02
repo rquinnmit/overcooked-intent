@@ -27,20 +27,20 @@ A 5×5 floor surrounded by walls. Three stations, A, B and C, are wall cells
 on the border, placed so that no floor cell is adjacent to two stations. Both
 agents start every episode in the same fixed cells, whatever the plan.
 
-Provisional layout (L = leader start, F = follower start):
+Layout (L = leader start, F = follower start):
 
 ```
-# # A # # # #
+# # A # # C #
+# . . F . . #
+# . . . . . B
 # . . . . . #
-B . . . . . #
-# . . . . . C
 # . . . . . #
-# . L . F . #
+# . L . . . #
 # # # # # # #
 ```
 
-The 2×2 square formed by the leader's start cell and the cells above it and to
-its right must be floor, because the circling plan loops on it.
+The rectangle two cells wide and four tall whose bottom-left cell is the
+leader's start must be floor, because the circling plan loops on it.
 
 The final cells must satisfy two conditions, checked with value iteration
 before any training:
@@ -49,6 +49,11 @@ before any training:
    steps, so the follower must observe before it can tell them apart.
 2. The oracle's best response differs between plans, so knowing the plan
    changes what the follower should do.
+
+`experiments/layout_check.py` checks both. All three plans move the leader up
+for its first 3 steps. From the start, the oracle steps left toward A under
+circling and right toward B and C under the other plans, for β ≥ 2. At β = 1
+the leader is noisy enough that the oracle completes A first under every plan.
 
 ## Actions and dynamics
 
@@ -74,7 +79,7 @@ own position, and which stations it has itself visited this round.
 | Plan | What the leader does |
 |---|---|
 | Nearest-first | completes every station alone, always the nearest one it has not visited this round, by shortest-path distance; ties broken A, B, C |
-| Circling | completes no station; loops up, right, down, left around the 2×2 square above and to the right of its start cell |
+| Circling | completes no station; loops up three cells from its start cell, right one, down three and left one |
 | Specialist | completes A, then B, and leaves C to the follower |
 
 **Target**: for nearest-first and the specialist, the next station in the plan
@@ -162,7 +167,10 @@ The belief is exact only when the filter's β and ρ equal the leader's.
 
 ## Learner and decision rules
 
-Tabular Q-learning is the only learning algorithm.
+Tabular Q-learning is the only learning algorithm. The exact oracle Q-table
+Q(s, a, p) comes instead from value iteration over the follower's MDP with the
+plan known, with γ = 0.99; its state adds the leader's visited stations to the
+observation, because they are not observable from the last action alone.
 
 - **Oracle, plan-blind and belief-level followers**: each is a Q-table
   trained on its wrapper's observation.

@@ -1,12 +1,10 @@
-"""The scripted leader of documents/environment.md, section Leader."""
-
 import numpy as np
 
 from intent_rl.grid import DOWN, INTERACT, LEFT, MOVES, N_ACTIONS, RIGHT, STAY, UP
 
 PLANS = ("nearest-first", "circling", "specialist")
 ROUTES = {"nearest-first": (0, 1, 2), "specialist": (0, 1)}
-LOOP_MOVES = (UP, RIGHT, DOWN, LEFT)
+LOOP_MOVES = (UP, UP, UP, RIGHT, DOWN, DOWN, DOWN, LEFT)
 
 
 class Leader:
@@ -20,7 +18,7 @@ class Leader:
 
     @staticmethod
     def _loop(layout):
-        """The circling plan's cells: a 2x2 square entered from the leader's start by UP."""
+        """The circling plan's cells: a 4-row, 2-column loop up from the leader's start."""
         loop, cell = [], layout.leader_start
         for action in LOOP_MOVES:
             loop.append(cell)

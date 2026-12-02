@@ -9,13 +9,13 @@ MOVES = {UP: (-1, 0), DOWN: (1, 0), LEFT: (0, -1), RIGHT: (0, 1)}
 STATIONS = "ABC"
 
 # L and F mark the leader and follower start cells.
-PROVISIONAL_LAYOUT = """
-##A####
+LAYOUT = """
+##A##C#
+#..F..#
+#.....B
 #.....#
-B.....#
-#.....C
 #.....#
-#.L.F.#
+#.L...#
 #######
 """
 

@@ -1,10 +1,11 @@
 import numpy as np
+from layouts import TEST_LAYOUT
 
 from intent_rl.belief import BeliefFilter
-from intent_rl.grid import INTERACT, PROVISIONAL_LAYOUT, STAY, Layout
+from intent_rl.grid import INTERACT, STAY, Layout
 from intent_rl.leader import Leader
 
-LAYOUT = Layout(PROVISIONAL_LAYOUT)
+LAYOUT = Layout(TEST_LAYOUT)
 
 
 def test_belief_starts_uniform():
