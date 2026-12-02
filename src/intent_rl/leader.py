@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from intent_rl.grid import INTERACT, NO_ACTION, STAY
+from intent_rl.grid import INTERACT, N_ACTIONS, STAY
 
 PLANS = ("nearest-first", "fixed-route", "specialist")
 ROUTES = {"nearest-first": (0, 1, 2), "fixed-route": (0, 1, 2), "specialist": (0, 1)}
@@ -25,12 +25,14 @@ class Leader:
 
     def action_probabilities(self, plan, cell, visited):
         """P(action | plan, leader cell, stations the leader has visited this round)."""
-        target = self.target(plan, cell, visited)
+        return self._probabilities(self.target(plan, cell, visited), cell)
+
+    def _probabilities(self, target, cell):
         if target is None:
-            return np.eye(NO_ACTION)[STAY]
+            return np.eye(N_ACTIONS)[STAY]
         dist = self.distances[target]
         scores = np.array(
-            [-dist[self.layout.moved(cell, a)] for a in range(NO_ACTION)], dtype=float
+            [-dist[self.layout.moved(cell, a)] for a in range(N_ACTIONS)], dtype=float
         )
         if dist[cell] == 0:
             scores[INTERACT] = 1.0
@@ -46,15 +48,16 @@ class Leader:
         if rng.random() < self.rho:
             others = [p for p in PLANS if p != self.plan]
             self.plan = others[rng.integers(len(others))]
-        probs = self.action_probabilities(self.plan, cell, self.visited)
         self.current_target = self.target(self.plan, cell, self.visited)
-        action = int(rng.choice(NO_ACTION, p=probs))
-        if action == INTERACT and self.layout.beside(cell, self.current_target):
-            self.visited.add(self.current_target)
+        probs = self._probabilities(self.current_target, cell)
+        action = int(rng.choice(N_ACTIONS, p=probs))
+        station = self.layout.station_beside(cell)
+        if action == INTERACT and station is not None:
+            self.visited.add(station)
         return action
 
     def can_complete(self, station):
-        """Whether this step's interact may complete the station: only its target."""
+        """Whether the interact chosen by the last act may complete the station."""
         return station == self.current_target
 
     def end_round(self):

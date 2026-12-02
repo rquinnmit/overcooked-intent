@@ -75,8 +75,10 @@ own position, and which stations it has itself visited this round.
 | Specialist | A, B; never C |
 
 **Target**: the next station in the plan that the leader has not visited this
-round. Interacting at a station the follower already completed counts as a
-visit and has no other effect. Once the leader has visited every station in
+round. Interacting beside any station counts as a visit, whatever the plan,
+so the visited set follows from the leader's observed cells and actions.
+Interacting at a station the follower already completed counts as a visit
+and has no other effect. Once the leader has visited every station in
 its plan for the round, it stays in place until the round resets.
 
 **Rationality β**: the leader scores each action by −d, where d is the

@@ -3,21 +3,12 @@ from itertools import pairwise
 import numpy as np
 import pytest
 
-from intent_rl.grid import INTERACT, LEFT, RIGHT, STAY, UP, Layout
+from intent_rl.grid import INTERACT, LEFT, PROVISIONAL_LAYOUT, RIGHT, STAY, UP, Layout
 from intent_rl.gridworld import GridworldEnv
 from intent_rl.leader import PLANS, Leader
 
-LAYOUT = Layout(
-    """
-##A####
-#.....#
-B.....#
-#.....C
-#.....#
-#.L.F.#
-#######
-"""
-)
+LAYOUT = Layout(PROVISIONAL_LAYOUT)
+A, B, C = range(3)
 
 
 @pytest.mark.parametrize("plan", PLANS)
@@ -25,9 +16,6 @@ def test_beta_zero_gives_uniform_actions(plan):
     leader = Leader(LAYOUT, beta=0.0, rho=0.0)
     probs = leader.action_probabilities(plan, (3, 3), visited=set())
     assert np.allclose(probs, 1 / 6)
-
-
-A, B, C = range(3)
 
 
 @pytest.mark.parametrize(
@@ -55,18 +43,18 @@ def run(env, plan, steps):
 
 
 @pytest.mark.parametrize(
-    "plan, second_round_first",
+    "plan, next_step, next_flags",
     [
-        ("nearest-first", (15, [0, 0, 1])),  # the round ends beside C, so C is nearest
-        ("fixed-route", (20, [1, 0, 0])),
+        ("nearest-first", 15, [0, 0, 1]),  # the round ends beside C, so C is nearest
+        ("fixed-route", 20, [1, 0, 0]),
     ],
 )
-def test_leader_completes_a_b_c_along_shortest_paths(plan, second_round_first):
+def test_leader_completes_a_b_c_along_shortest_paths(plan, next_step, next_flags):
     observations, rewards = run(GridworldEnv(beta=30.0, rho=0.0), plan, 20)
     completion_steps = [t + 1 for t, r in enumerate(rewards) if r > 0]
-    assert completion_steps == [5, 8, 14, second_round_first[0]]
+    assert completion_steps == [5, 8, 14, next_step]
     flags = [list(observations[t - 1][4:7]) for t in completion_steps]
-    assert flags == [[1, 0, 0], [1, 1, 0], [0, 0, 0], second_round_first[1]]
+    assert flags == [[1, 0, 0], [1, 1, 0], [0, 0, 0], next_flags]
 
 
 def test_specialist_stays_in_place_after_visiting_a_and_b():
@@ -103,3 +91,21 @@ def test_plan_switch_rate_matches_rho():
     rho, n = 0.2, 2000
     standard_error = (rho * (1 - rho) / n) ** 0.5
     assert abs(plan_change_rate(rho) - rho) < 4 * standard_error
+
+
+class ForcedInteract:
+    """A random generator stub under which the leader never switches and always interacts."""
+
+    def random(self):
+        return 1.0
+
+    def choice(self, n, p):
+        return INTERACT
+
+
+def test_interact_beside_a_non_target_station_is_a_visit():
+    leader = Leader(LAYOUT, beta=1.0, rho=0.0)
+    leader.reset(rng=None, plan="fixed-route")  # target A
+    leader.act((2, 1), ForcedInteract())  # beside B
+    assert leader.visited == {B}
+    assert not leader.can_complete(B)

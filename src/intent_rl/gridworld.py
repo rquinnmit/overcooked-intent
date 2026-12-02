@@ -6,6 +6,7 @@ from gymnasium import spaces
 
 from intent_rl.grid import (
     INTERACT,
+    N_ACTIONS,
     NO_ACTION,
     PROVISIONAL_LAYOUT,
     STATIONS,
@@ -33,7 +34,7 @@ class GridworldEnv(gym.Env):
         self.observation_space = spaces.MultiDiscrete(
             [self.layout.size] * 4 + [2] * len(STATIONS) + [NO_ACTION + 1]
         )
-        self.action_space = spaces.Discrete(NO_ACTION)
+        self.action_space = spaces.Discrete(N_ACTIONS)
 
     def reset(self, *, seed=None, options=None):
         super().reset(seed=seed)
@@ -92,8 +93,8 @@ class GridworldEnv(gym.Env):
         return "\n".join("".join(row) for row in grid)
 
     def _interact(self, cell, allowed):
-        for i in range(len(STATIONS)):
-            if self.layout.beside(cell, i) and allowed(i) and not self.complete[i]:
-                self.complete[i] = True
-                return 1.0
-        return 0.0
+        station = self.layout.station_beside(cell)
+        if station is None or not allowed(station) or self.complete[station]:
+            return 0.0
+        self.complete[station] = True
+        return 1.0

@@ -3,7 +3,8 @@
 from collections import deque
 
 UP, DOWN, LEFT, RIGHT, STAY, INTERACT = range(6)
-NO_ACTION = 6
+N_ACTIONS = 6
+NO_ACTION = N_ACTIONS  # the observation's leader action before the first step
 MOVES = {UP: (-1, 0), DOWN: (1, 0), LEFT: (0, -1), RIGHT: (0, 1)}
 STATIONS = "ABC"
 
@@ -39,6 +40,12 @@ class Layout:
     def beside(self, cell, station):
         r, c = self.stations[station]
         return abs(cell[0] - r) + abs(cell[1] - c) == 1
+
+    def station_beside(self, cell):
+        """The station orthogonally adjacent to the cell, or None; layouts allow at most one."""
+        return next(
+            (s for s in range(len(self.stations)) if self.beside(cell, s)), None
+        )
 
     def distances_to(self, station):
         """Shortest-path step counts from every floor cell to a cell beside the station."""
