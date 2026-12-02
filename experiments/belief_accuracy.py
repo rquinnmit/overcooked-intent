@@ -24,14 +24,16 @@ def belief_accuracy(beta, rho, episodes):
     """Mean belief on the true plan at steps 0..H, where step 0 is before any action."""
     env = GridworldEnv(beta=beta, rho=rho)
     env.action_space.seed(0)
-    accuracy = np.zeros((episodes, env.horizon + 1))
+    on_true_plan = np.zeros((episodes, env.horizon + 1))
     for episode in range(episodes):
         env.reset(seed=episode)
-        accuracy[episode, 0] = 1 / len(PLANS)
-        for t in range(1, env.horizon + 1):
-            env.step(env.action_space.sample())
-            accuracy[episode, t] = env.belief.probabilities[PLANS.index(env.leader.plan)]
-    return accuracy.mean(axis=0)
+        for t in range(env.horizon + 1):
+            if t > 0:
+                env.step(env.action_space.sample())
+            on_true_plan[episode, t] = env.belief.probabilities[
+                PLANS.index(env.leader.plan)
+            ]
+    return on_true_plan.mean(axis=0)
 
 
 if __name__ == "__main__":

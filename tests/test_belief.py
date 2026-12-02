@@ -53,8 +53,9 @@ def brute_force_posterior(model, steps):
             if t > 0:
                 weight *= 1 - model.rho if plan == plans[t - 1] else model.rho / (n - 1)
             weight *= model.action_probabilities(PLANS[plan], cell, visited)[action]
-            if action == INTERACT and model.layout.station_beside(cell) is not None:
-                visited = visited | {model.layout.station_beside(cell)}
+            station = model.layout.station_beside(cell)
+            if action == INTERACT and station is not None:
+                visited = visited | {station}
         posterior[plans[-1]] += weight
     return posterior / posterior.sum()
 
@@ -73,9 +74,13 @@ def test_posterior_matches_brute_force_when_the_model_matches_the_leader(seed):
 
 
 @pytest.mark.parametrize("plan", PLANS)
-def test_belief_on_the_true_plan_reaches_one_with_a_large_beta(plan):
+def test_belief_on_the_true_plan_reaches_one_once_the_plans_diverge(plan):
     env = GridworldEnv(beta=30.0, rho=0.0)
     env.reset(seed=0, options={"plan": plan})
-    for _ in range(30):
+    # The spec's layout moves the leader up for 3 steps under every plan.
+    for _ in range(3):
+        env.step(STAY)
+    assert np.allclose(env.belief.probabilities, 1 / 3, atol=0.01)
+    for _ in range(27):
         env.step(STAY)
     assert env.belief.probabilities[PLANS.index(plan)] > 1 - 1e-6
