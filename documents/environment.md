@@ -56,7 +56,8 @@ simultaneously.
 - If both agents would enter the same cell, or swap cells, neither moves.
 - Interact completes a station when the agent is orthogonally adjacent to it
   and the station is not yet complete this round. Otherwise it does nothing.
-  Agents have no facing direction.
+  The leader's interact acts only on its current target, so a specialist
+  never completes C. Agents have no facing direction.
 - When all three stations are complete, they reset and a new round begins.
 - The episode ends by truncation after H = 100 steps.
 
