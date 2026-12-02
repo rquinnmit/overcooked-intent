@@ -69,15 +69,14 @@ def test_greedy_oracle_scores_at_least_as_well_as_hand_written_followers(oracle,
 
 
 @pytest.mark.parametrize("plan", PLANS)
-def test_rules_match_the_oracle_when_the_belief_is_certain_of_the_true_plan(
-    oracle, plan
-):
-    env = GridworldEnv(beta=BETA, rho=0.0)
+def test_rules_act_as_the_oracle_for_the_plan_the_belief_is_certain_of(oracle, plan):
+    env = GridworldEnv(beta=BETA, rho=RHO)
     rng = np.random.default_rng(0)
     env.reset(seed=0, options={"plan": plan})
     for _ in range(env.horizon):
-        env.belief.probabilities = np.eye(len(PLANS))[PLANS.index(plan)]
-        expected = oracle.act(env)
-        assert oracle.act_most_likely(env) == expected
-        assert oracle.act_qmdp(env) == expected
+        for believed in range(len(PLANS)):
+            env.belief.probabilities = np.eye(len(PLANS))[believed]
+            q = oracle.q_values(env, env.leader.visited)[believed]
+            assert oracle.act_most_likely(env) == np.argmax(q)
+            assert oracle.act_qmdp(env) == np.argmax(q)
         env.step(int(rng.integers(N_ACTIONS)))

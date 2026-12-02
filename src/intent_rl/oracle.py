@@ -107,8 +107,7 @@ class Oracle:
         q = self.q_values(env, env.leader.visited)[PLANS.index(env.leader.plan)]
         return int(np.argmax(q))
 
-    # The rules read the visited stations from the belief filter, which tracks them
-    # from the leader's observed actions, so they use no hidden state.
+    # The rules read the leader's visited stations from the filter, which sees only observations.
     def act_most_likely(self, env):
         """The most-likely-plan rule: greedy on the oracle Q-table under the belief's top plan."""
         plan = PLANS.index(env.belief.most_likely())

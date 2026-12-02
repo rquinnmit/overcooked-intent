@@ -62,7 +62,7 @@ def draw(ax, layout, followers, leaders, actions):
             cols, rows, color=color, linewidth=2, marker="o", markersize=3, label=label
         )
         ax.plot(cols[0], rows[0], color=color, marker="s", markersize=7)
-    ax.set_xlabel("".join(SYMBOLS[a] for a in actions), fontsize=9)
+    ax.set_xlabel(actions, fontsize=9)
     ax.set_xticks([])
     ax.set_yticks([])
 
@@ -95,9 +95,12 @@ if __name__ == "__main__":
     )
     for row, (name, (follower_env, policy)) in zip(axes, followers.items()):
         for ax, plan in zip(row, PLANS):
-            path = rollout(follower_env, policy, plan, args.steps)
-            draw(ax, env.layout, *path)
-            print(f"{name:>24} {plan:>14} {ax.get_xlabel()}")
+            followers_path, leaders_path, actions = rollout(
+                follower_env, policy, plan, args.steps
+            )
+            symbols = "".join(SYMBOLS[a] for a in actions)
+            draw(ax, env.layout, followers_path, leaders_path, symbols)
+            print(f"{name:>24} {plan:>14} {symbols}")
         row[0].set_ylabel(name)
     for ax, plan in zip(axes[0], PLANS):
         ax.set_title(plan)

@@ -91,5 +91,5 @@ if __name__ == "__main__":
     fractions = scores.groupby(["beta", "rho", "follower"]).fraction_of_oracle
     spread = fractions.std().map(lambda s: "" if pd.isna(s) else f" ± {s:.3f}")
     table = (fractions.mean().map("{:.3f}".format) + spread).unstack()
-    print(table[[f for f in names if f != VALUE_ITERATION]].to_string())
+    print(table[[f for f in names if f in table and f != VALUE_ITERATION]].to_string())
     print(f"Saved {TABLE}")
