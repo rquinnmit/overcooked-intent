@@ -20,7 +20,7 @@ LEADER_START = (5, 2)
 class ScriptedLeader:
     """A leader that plays the given actions in order, then stays, with a fixed target."""
 
-    plan = "fixed-route"
+    plan = "nearest-first"
 
     def __init__(self, *actions, target=None):
         self.actions = list(actions)
@@ -164,14 +164,15 @@ def test_render_shows_agents_and_completed_stations():
 def test_layout_argument_sets_start_cells_and_stations():
     layout = """
 #####
+#...#
 AL.FB
 #...#
 ##C##
 """
     env = GridworldEnv(layout=layout, leader=ScriptedLeader(), render_mode="ansi")
     obs, _ = env.reset(seed=0)
-    assert tuple(obs[:4]) == (1, 3, 1, 1)
-    obs, reward, *_ = env.step(INTERACT)  # the follower at (1, 3) is beside B at (1, 4)
+    assert tuple(obs[:4]) == (2, 3, 2, 1)
+    obs, reward, *_ = env.step(INTERACT)  # the follower at (2, 3) is beside B at (2, 4)
     assert reward == 1 and list(obs[4:7]) == [0, 1, 0]
 
 
@@ -181,21 +182,21 @@ TERMS_OFF = {
     "consistency_bonus": 0.0,
 }
 
-# Steps with reward 1 under beta = 1, rho = 0.1 and seeded random follower actions,
-# recorded at commit 1fb2a7f, before the reward terms existed.
+# Steps with reward 1 for the nearest-first plan under beta = 1, rho = 0 and seeded
+# random follower actions, recorded at commit 1fb2a7f, before the reward terms existed.
 DEFAULT_REWARD_STEPS = [
-    [11, 12, 15, 19, 29, 36, 39, 46, 62, 63],
-    [19, 22, 50, 59, 75, 83, 91, 98],
-    [17, 25, 52, 76, 79],
-    [15, 18, 31, 35, 43, 52, 64],
-    [29, 33, 45, 47, 59, 70, 71, 96],
+    [11, 18, 32, 33, 38, 68, 70, 75, 81, 85, 91],
+    [11, 14, 34, 51, 54, 91, 94],
+    [6, 11, 20, 26, 41, 59, 62, 65, 73, 74, 82, 92],
+    [12, 20, 30, 31, 46, 53, 58, 65, 75, 77, 88, 94, 95],
+    [6, 13, 20, 30, 48, 53, 56, 59, 65, 67, 84, 94, 98],
 ]
 
 
 @pytest.mark.parametrize("seed", range(5))
 def test_rewards_with_every_term_off_match_the_default_reward(seed):
-    env = GridworldEnv(beta=1.0, rho=0.1, **TERMS_OFF)
-    env.reset(seed=seed)
+    env = GridworldEnv(beta=1.0, rho=0.0, **TERMS_OFF)
+    env.reset(seed=seed, options={"plan": "nearest-first"})
     env.action_space.seed(seed)
     rewards = [env.step(env.action_space.sample())[1] for _ in range(100)]
     assert set(rewards) == {0.0, 1.0}

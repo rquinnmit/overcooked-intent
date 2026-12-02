@@ -2,10 +2,11 @@
 
 import numpy as np
 
-from intent_rl.grid import INTERACT, N_ACTIONS, STAY
+from intent_rl.grid import DOWN, INTERACT, LEFT, MOVES, N_ACTIONS, RIGHT, STAY, UP
 
-PLANS = ("nearest-first", "fixed-route", "specialist")
-ROUTES = {"nearest-first": (0, 1, 2), "fixed-route": (0, 1, 2), "specialist": (0, 1)}
+PLANS = ("nearest-first", "circling", "specialist")
+ROUTES = {"nearest-first": (0, 1, 2), "specialist": (0, 1)}
+LOOP_MOVES = (UP, RIGHT, DOWN, LEFT)
 
 
 class Leader:
@@ -13,9 +14,28 @@ class Leader:
         self.layout = layout
         self.beta = beta
         self.rho = rho
-        self.distances = [layout.distances_to(s) for s in range(len(layout.stations))]
+        self.loop = self._loop(layout)
+        goals = [*range(len(layout.stations)), *self.loop]
+        self.distances = {goal: layout.distances_to(goal) for goal in goals}
+
+    @staticmethod
+    def _loop(layout):
+        """The circling plan's cells: a 2x2 square entered from the leader's start by UP."""
+        loop, cell = [], layout.leader_start
+        for action in LOOP_MOVES:
+            loop.append(cell)
+            dr, dc = MOVES[action]
+            cell = (cell[0] + dr, cell[1] + dc)
+        if not set(loop) <= layout.floor:
+            raise ValueError(f"the circling loop {loop} leaves the floor")
+        return loop
 
     def target(self, plan, cell, visited):
+        """A station index, a loop cell for the circling plan, or None when done."""
+        if plan == "circling":
+            if cell in self.loop:
+                return self.loop[(self.loop.index(cell) + 1) % len(self.loop)]
+            return min(self.loop, key=lambda goal: self.distances[goal][cell])
         remaining = [s for s in ROUTES[plan] if s not in visited]
         if not remaining:
             return None

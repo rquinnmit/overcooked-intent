@@ -7,8 +7,8 @@ and act to maximize the team's reward.
 
 ## Terms
 
-- **Plan**: the order in which the leader intends to complete stations, drawn
-  from a fixed **plan library**. The leader's plan is its **intention**:
+- **Plan**: what the leader intends to do, usually an order in which to
+  complete stations, drawn from a fixed **plan library**. The leader's plan is its **intention**:
   following Bratman (1987), the plan it has committed to; inferring it is plan
   recognition over a library, equivalently type-based reasoning (Albrecht &
   Stone, 2018, §4.2 and §4.4). Code and results use only the word "plan".
@@ -39,6 +39,9 @@ B . . . . . #
 # # # # # # #
 ```
 
+The 2×2 square formed by the leader's start cell and the cells above it and to
+its right must be floor, because the circling plan loops on it.
+
 The final cells must satisfy two conditions, checked with value iteration
 before any training:
 
@@ -66,16 +69,18 @@ simultaneously.
 The leader ignores the follower. Its behaviour depends only on its plan, its
 own position, and which stations it has itself visited this round.
 
-**Plan library** (three named plans):
+**Plan library** (three named plans, in this order):
 
-| Plan | Stations, in order |
+| Plan | What the leader does |
 |---|---|
-| Nearest-first | the nearest station the leader has not visited this round, by shortest-path distance; ties broken A, B, C |
-| Fixed route | A, B, C |
-| Specialist | A, B; never C |
+| Nearest-first | completes every station alone, always the nearest one it has not visited this round, by shortest-path distance; ties broken A, B, C |
+| Circling | completes no station; loops up, right, down, left around the 2×2 square above and to the right of its start cell |
+| Specialist | completes A, then B, and leaves C to the follower |
 
-**Target**: the next station in the plan that the leader has not visited this
-round. Interacting beside any station counts as a visit, whatever the plan,
+**Target**: for nearest-first and the specialist, the next station in the plan
+that the leader has not visited this round. For circling, the next cell of the
+loop, or the nearest loop cell when the leader is off the loop (ties broken in
+loop order, starting from the start cell). Interacting beside any station counts as a visit, whatever the plan,
 so the visited set follows from the leader's observed cells and actions.
 Interacting at a station the follower already completed counts as a visit
 and has no other effect. Once the leader has visited every station in
@@ -83,7 +88,7 @@ its plan for the round, it stays in place until the round resets.
 
 **Rationality β**: the leader scores each action by −d, where d is the
 shortest-path distance from the resulting cell to a cell adjacent to the
-target. Interact scores +1 when the leader is adjacent to the target, and is
+target station, or to the target cell when circling. Interact scores +1 when the leader is adjacent to the target, and is
 scored as stay otherwise. The leader samples an action with probability
 proportional to exp(β · score). β = 0 gives a uniform random walk; large β
 gives a shortest path.

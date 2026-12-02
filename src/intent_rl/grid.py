@@ -8,7 +8,7 @@ NO_ACTION = N_ACTIONS  # the observation's leader action before the first step
 MOVES = {UP: (-1, 0), DOWN: (1, 0), LEFT: (0, -1), RIGHT: (0, 1)}
 STATIONS = "ABC"
 
-# Provisional layout from the spec; L and F mark the leader and follower start cells.
+# L and F mark the leader and follower start cells.
 PROVISIONAL_LAYOUT = """
 ##A####
 #.....#
@@ -47,9 +47,13 @@ class Layout:
             (s for s in range(len(self.stations)) if self.beside(cell, s)), None
         )
 
-    def distances_to(self, station):
-        """Shortest-path step counts from every floor cell to a cell beside the station."""
-        frontier = deque(cell for cell in self.floor if self.beside(cell, station))
+    def distances_to(self, goal):
+        """Shortest-path step counts from every floor cell to the goal: a floor cell,
+        or a station index, meaning any cell beside that station."""
+        if isinstance(goal, tuple):
+            frontier = deque([goal])
+        else:
+            frontier = deque(cell for cell in self.floor if self.beside(cell, goal))
         dist = dict.fromkeys(frontier, 0)
         while frontier:
             cell = frontier.popleft()

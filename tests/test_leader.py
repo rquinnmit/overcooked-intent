@@ -3,7 +3,16 @@ from itertools import pairwise
 import numpy as np
 import pytest
 
-from intent_rl.grid import INTERACT, LEFT, PROVISIONAL_LAYOUT, RIGHT, STAY, UP, Layout
+from intent_rl.grid import (
+    DOWN,
+    INTERACT,
+    LEFT,
+    PROVISIONAL_LAYOUT,
+    RIGHT,
+    STAY,
+    UP,
+    Layout,
+)
 from intent_rl.gridworld import GridworldEnv
 from intent_rl.leader import PLANS, Leader
 
@@ -21,12 +30,18 @@ def test_beta_zero_gives_uniform_actions(plan):
 @pytest.mark.parametrize(
     "plan, cell, visited, best",
     [
-        ("fixed-route", (3, 2), set(), UP),  # toward A, beside it at (1, 2)
-        ("fixed-route", (1, 2), set(), INTERACT),
-        ("fixed-route", (2, 3), {A}, LEFT),  # toward B, beside it at (2, 1)
+        ("specialist", (3, 2), set(), UP),  # toward A, beside it at (1, 2)
+        ("specialist", (1, 2), set(), INTERACT),
+        ("specialist", (2, 3), {A}, LEFT),  # toward B, beside it at (2, 1)
         ("nearest-first", (3, 4), set(), RIGHT),  # C is 1 step away; A and B are 4
         ("nearest-first", (2, 2), set(), UP),  # A and B tie at 1 step; ties go to A
         ("specialist", (3, 4), {A, B}, STAY),
+        # The circling loop is (5, 2) -> (4, 2) -> (4, 3) -> (5, 3) -> (5, 2).
+        ("circling", (5, 2), set(), UP),
+        ("circling", (4, 2), set(), RIGHT),
+        ("circling", (4, 3), set(), DOWN),
+        ("circling", (5, 3), set(), LEFT),
+        ("circling", (3, 3), set(), DOWN),  # off the loop, toward its nearest cell
     ],
 )
 def test_large_beta_takes_the_shortest_path_to_the_target(plan, cell, visited, best):
@@ -46,7 +61,6 @@ def run(env, plan, steps):
     "plan, next_step, next_flags",
     [
         ("nearest-first", 15, [0, 0, 1]),  # the round ends beside C, so C is nearest
-        ("fixed-route", 20, [1, 0, 0]),
     ],
 )
 def test_leader_completes_a_b_c_along_shortest_paths(plan, next_step, next_flags):
@@ -62,6 +76,18 @@ def test_specialist_stays_in_place_after_visiting_a_and_b():
     assert [t + 1 for t, r in enumerate(rewards) if r > 0] == [5, 8]
     leader_cells = {tuple(obs[2:4]) for obs in observations[8:]}
     assert leader_cells == {(2, 1)}
+
+
+def test_circling_leader_stays_on_its_loop_and_completes_nothing():
+    observations, rewards = run(GridworldEnv(beta=30.0, rho=0.0), "circling", 100)
+    assert sum(rewards) == 0
+    assert [tuple(obs[2:4]) for obs in observations[:5]] == [
+        (4, 2),
+        (4, 3),
+        (5, 3),
+        (5, 2),
+        (4, 2),
+    ]
 
 
 def test_random_walking_specialist_never_completes_c():
@@ -105,7 +131,7 @@ class ForcedInteract:
 
 def test_interact_beside_a_non_target_station_is_a_visit():
     leader = Leader(LAYOUT, beta=1.0, rho=0.0)
-    leader.reset(rng=None, plan="fixed-route")  # target A
+    leader.reset(rng=None, plan="specialist")  # target A
     leader.act((2, 1), ForcedInteract())  # beside B
     assert leader.visited == {B}
     assert not leader.can_complete(B)
