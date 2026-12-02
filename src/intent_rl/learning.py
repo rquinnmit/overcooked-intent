@@ -1,14 +1,10 @@
-"""Tabular Q-learning and evaluation, from documents/environment.md, Learner and decision rules."""
-
 import numpy as np
 
 
 def train(
     env, episodes, seed, gamma=0.99, omega=0.8, min_alpha=0.01, final_epsilon=0.05
 ):
-    """Epsilon-greedy Q-learning on the env's observations; returns the Q-table indexed by
-    observation. Epsilon decays linearly from 1 to final_epsilon over the episodes, and the
-    learning rate is max(min_alpha, n^-omega) after the n-th visit to a state and action."""
+    """Epsilon-greedy Q-learning; returns the Q-table indexed by observation and action."""
     rng = np.random.default_rng(seed)
     q = np.zeros((*env.observation_space.nvec, env.action_space.n))
     visits = np.zeros(q.shape)

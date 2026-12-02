@@ -8,3 +8,6 @@ uv run python experiments/layout_check.py       # checks the layout conditions o
 uv run python experiments/belief_accuracy.py    # saves figures/belief_accuracy.png
 uv run python experiments/value_of_inference.py # saves results/value_of_inference.csv, the fraction-of-oracle table
 ```
+
+The learned oracle follower must reach at least 95 % of the value-iteration
+oracle's stations per episode at β = 5, ρ = 0 (`tests/test_learning.py`).
