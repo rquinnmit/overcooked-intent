@@ -1,49 +1,72 @@
+import numpy as np
 import pytest
 from layouts import make_env
 
 from intent_rl.grid import (
+    COOKED,
     DOWN,
     INTERACT,
     LEFT,
     NO_ACTION,
+    NOTHING,
+    RAW,
     RIGHT,
+    SERVE,
     STAY,
     UP,
 )
 from intent_rl.leader import PLANS
 
-# Observation layout: follower row/col, leader row/col, A/B/C complete, leader's last action.
+# Observation layout: follower row/col, leader row/col, follower item, leader item,
+# grill full, leader's last action.
 FOLLOWER_START = (5, 4)
-LEADER_START = (5, 2)
+LEADER_START = (5, 1)
+TO_FRIDGE = (
+    UP,
+    UP,
+    UP,
+    UP,
+    LEFT,
+    LEFT,
+    LEFT,
+)  # follower start to (1, 1), below the fridge
+FRIDGE_TO_GRILL = (RIGHT,)  # (1, 1) to (1, 2), above the grill
+GRILL_TO_SERVE = (RIGHT, DOWN, DOWN, RIGHT, RIGHT)  # (1, 2) to (3, 5), left of serve
+
+
+class _AnyStation:
+    def __eq__(self, other):
+        return True
+
+    def __hash__(self):
+        return 0
+
+
+ANY_STATION = _AnyStation()
 
 
 class ScriptedLeader:
-    """A leader that plays the given actions in order, then stays, with a fixed target."""
+    """A leader that plays the given actions in order, then stays; by default its interact
+    acts at any station."""
 
-    plan = "nearest-first"
+    plan = "full cook"
 
-    def __init__(self, *actions, target=None):
+    def __init__(self, *actions, target=ANY_STATION):
         self.actions = list(actions)
         self.current_target = target
-        self.visited = set()
-
-    def target(self, plan, cell, visited):
-        return self.current_target
 
     def reset(self, rng, plan=None):
         pass
 
-    def act(self, cell, rng):
+    def act(self, cell, held, grill_full, rng):
         return self.actions.pop(0) if self.actions else STAY
 
-    def can_complete(self, station):
-        return True
 
-    def end_round(self):
-        pass
+def steps(env, actions):
+    return [env.step(a) for a in actions]
 
 
-def test_reset_places_agents_at_start_cells_with_no_stations_complete():
+def test_reset_places_agents_at_start_cells_with_empty_hands_and_grill():
     env = make_env()
     obs, info = env.reset(seed=0)
     assert list(obs) == [*FOLLOWER_START, *LEADER_START, 0, 0, 0, NO_ACTION]
@@ -54,97 +77,94 @@ def test_both_agents_move_in_the_same_step():
     env = make_env(leader=ScriptedLeader(UP))
     env.reset(seed=0)
     obs, reward, terminated, truncated, _ = env.step(LEFT)
-    assert list(obs) == [5, 3, 4, 2, 0, 0, 0, UP]
+    assert list(obs) == [5, 3, 4, 1, 0, 0, 0, UP]
     assert reward == 0
     assert not terminated and not truncated
 
 
-def test_moving_into_a_wall_leaves_the_agent_in_place():
-    env = make_env(leader=ScriptedLeader(STAY))
+def test_moving_into_a_wall_or_a_counter_leaves_the_agent_in_place():
+    # The leader tries the counter at (4, 2), then walks up to (2, 1) and tries the grill.
+    env = make_env(leader=ScriptedLeader(UP, RIGHT, UP, UP, RIGHT))
     env.reset(seed=0)
     obs, *_ = env.step(DOWN)
     assert tuple(obs[:2]) == FOLLOWER_START
-
-
-def test_moving_into_a_station_leaves_the_agent_in_place():
-    # The leader walks to (2, 1), next to station B at (2, 0), then moves left into it.
-    env = make_env(leader=ScriptedLeader(LEFT, UP, UP, UP, LEFT))
-    env.reset(seed=0)
-    for _ in range(5):
-        obs, *_ = env.step(STAY)
+    obs = steps(env, [STAY])[-1][0]
+    assert tuple(obs[2:4]) == (4, 1)
+    obs = steps(env, [STAY] * 3)[-1][0]
     assert tuple(obs[2:4]) == (2, 1)
 
 
 def test_agents_entering_the_same_cell_both_stay():
-    env = make_env(leader=ScriptedLeader(RIGHT))
+    env = make_env(leader=ScriptedLeader(RIGHT, RIGHT))
     env.reset(seed=0)
-    obs, *_ = env.step(LEFT)
-    assert tuple(obs[:4]) == (*FOLLOWER_START, *LEADER_START)
+    env.step(STAY)  # the leader moves to (5, 2)
+    obs, *_ = env.step(LEFT)  # both would enter (5, 3)
+    assert tuple(obs[:4]) == (5, 4, 5, 2)
 
 
 def test_agents_swapping_cells_both_stay():
-    env = make_env(leader=ScriptedLeader(RIGHT, RIGHT))
+    env = make_env(leader=ScriptedLeader(RIGHT, RIGHT, RIGHT))
     env.reset(seed=0)
-    env.step(STAY)  # the leader moves to (5, 3), beside the follower
+    steps(env, [STAY, STAY])  # the leader moves to (5, 3), beside the follower
     obs, *_ = env.step(LEFT)
     assert tuple(obs[:4]) == (5, 4, 5, 3)
 
 
-def test_moving_into_a_staying_agent_leaves_both_in_place():
-    env = make_env(leader=ScriptedLeader(RIGHT, RIGHT))
-    env.reset(seed=0)
-    obs, *_ = env.step(STAY)
-    obs, *_ = env.step(STAY)
-    assert tuple(obs[:4]) == (5, 4, 5, 3)
-
-
-def walk_follower_to_station_c(env):
-    """Moves the follower from its start to (3, 5), beside station C at (3, 6)."""
-    for action in (RIGHT, UP, UP):
-        env.step(action)
-
-
-def test_interact_beside_a_station_completes_it_for_reward_one():
+def test_follower_cooks_and_serves_a_burger_alone_for_reward_one():
     env = make_env(leader=ScriptedLeader())
     env.reset(seed=0)
-    walk_follower_to_station_c(env)
+    steps(env, TO_FRIDGE)
     obs, reward, *_ = env.step(INTERACT)
-    assert list(obs[4:7]) == [0, 0, 1]
-    assert reward == 1
+    assert obs[4] == RAW and reward == 0
+    obs, *_ = steps(env, [INTERACT, *FRIDGE_TO_GRILL])[-1]
+    assert obs[4] == RAW  # the fridge gives nothing to a full hand
+    obs, *_ = env.step(INTERACT)
+    assert obs[4] == NOTHING and obs[6] == 1  # the patty is on the grill
+    obs, *_ = env.step(INTERACT)
+    assert obs[4] == COOKED and obs[6] == 0
+    steps(env, GRILL_TO_SERVE)
+    obs, reward, *_, info = env.step(INTERACT)
+    assert obs[4] == NOTHING and reward == 1 and info["served"] == 1
+    _, reward, *_ = env.step(INTERACT)  # nothing left to serve
+    assert reward == 0
 
 
 def test_interact_away_from_a_station_does_nothing():
     env = make_env(leader=ScriptedLeader())
     env.reset(seed=0)
     obs, reward, *_ = env.step(INTERACT)
-    assert list(obs[4:7]) == [0, 0, 0]
-    assert reward == 0
+    assert list(obs[4:7]) == [NOTHING, NOTHING, 0] and reward == 0
 
 
-def test_interact_at_a_completed_station_does_nothing():
-    env = make_env(leader=ScriptedLeader())
+def test_leader_loads_the_grill_and_the_follower_takes_the_patty_and_serves():
+    # The leader walks to (1, 1), takes a patty, steps down to (2, 1) and loads the grill;
+    # the follower waits at (2, 3), right of the grill.
+    env = make_env(leader=ScriptedLeader(UP, UP, UP, UP, INTERACT, DOWN, INTERACT))
     env.reset(seed=0)
-    walk_follower_to_station_c(env)
-    env.step(INTERACT)
-    obs, reward, *_ = env.step(INTERACT)
-    assert list(obs[4:7]) == [0, 0, 1]
-    assert reward == 0
+    obs = steps(env, [UP, UP, UP, LEFT, STAY, STAY, STAY])[-1][0]
+    assert obs[5] == NOTHING and obs[6] == 1
+    obs, *_ = env.step(INTERACT)
+    assert obs[4] == COOKED and obs[6] == 0
+    _, reward, *_ = steps(env, [DOWN, RIGHT, RIGHT, INTERACT])[-1]
+    assert reward == 1
 
 
-def test_stations_reset_after_all_three_are_complete():
-    # The leader completes B from (2, 1) and then A from (1, 2); the follower completes C.
-    leader = ScriptedLeader(LEFT, UP, UP, UP, INTERACT, UP, RIGHT, INTERACT)
+def test_follower_interact_resolves_before_the_leaders_at_the_grill():
+    # Both wait at the grill holding patties; on the same step the follower loads it, so
+    # the leader's load finds it full and the leader keeps its patty.
+    env = make_env(leader=ScriptedLeader(UP, UP, UP, UP, INTERACT, DOWN, INTERACT))
+    env.reset(seed=0)
+    env.follower_held = RAW
+    obs = steps(env, [UP, UP, UP, LEFT, STAY, STAY, INTERACT])[-1][0]
+    assert list(obs[4:7]) == [NOTHING, RAW, 1]
+
+
+def test_leader_interact_acts_only_at_its_target():
+    leader = ScriptedLeader(UP, UP, UP, UP, INTERACT, target=SERVE)
     env = make_env(leader=leader)
     env.reset(seed=0)
-    walk_follower_to_station_c(env)
-    rewards = [env.step(INTERACT)[1]]
-    for _ in range(3):
-        obs, reward, *_ = env.step(STAY)
-        rewards.append(reward)
-    assert list(obs[4:7]) == [0, 1, 1]
-    obs, reward, *_ = env.step(STAY)
-    assert list(obs[4:7]) == [0, 0, 0]
-    assert sum(rewards) + reward == 3
+    obs = steps(env, [STAY] * 5)[-1][0]
+    assert obs[5] == NOTHING  # beside the fridge, but serving
 
 
 def test_random_episode_truncates_after_one_hundred_steps():
@@ -155,69 +175,32 @@ def test_random_episode_truncates_after_one_hundred_steps():
     assert truncations == [False] * 99 + [True]
 
 
-def test_render_shows_agents_and_completed_stations():
-    env = make_env(leader=ScriptedLeader(UP, UP, UP, UP), render_mode="ansi")
+def test_render_shows_agents_items_and_a_full_grill():
+    env = make_env(leader=ScriptedLeader(), render_mode="ansi")
     env.reset(seed=0)
-    walk_follower_to_station_c(env)
-    env.step(INTERACT)
+    steps(env, [*TO_FRIDGE, INTERACT, *FRIDGE_TO_GRILL, INTERACT, LEFT])
     assert env.render() == (
-        "##A####\n#.L...#\nB.....#\n#....Fc\n#.....#\n#.....#\n#######"
+        "#R#####\n#F....#\n#.g...#\n#.#...S\n#.#...#\n#L....#\n#######\n"
+        "L holds nothing; F holds nothing"
     )
 
 
-def test_layout_argument_sets_start_cells_and_stations():
-    layout = """
-##A##
-#...#
-#...#
-#...#
-CL.FB
-#####
-"""
-    env = make_env(layout=layout, leader=ScriptedLeader(), render_mode="ansi")
-    obs, _ = env.reset(seed=0)
-    assert tuple(obs[:4]) == (4, 3, 4, 1)
-    obs, reward, *_ = env.step(INTERACT)  # the follower at (4, 3) is beside B at (4, 4)
-    assert reward == 1 and list(obs[4:7]) == [0, 1, 0]
-
-
-TERMS_OFF = {
-    "collision_penalty": 0.0,
-    "same_target_penalty": 0.0,
-    "consistency_bonus": 0.0,
-}
-
-# Steps with reward 1 for the nearest-first plan under beta = 1, rho = 0 and seeded
-# random follower actions, recorded at commit 1fb2a7f, before the reward terms existed.
-DEFAULT_REWARD_STEPS = [
-    [11, 18, 32, 33, 38, 68, 70, 75, 81, 85, 91],
-    [11, 14, 34, 51, 54, 91, 94],
-    [6, 11, 20, 26, 41, 59, 62, 65, 73, 74, 82, 92],
-    [12, 20, 30, 31, 46, 53, 58, 65, 75, 77, 88, 94, 95],
-    [6, 13, 20, 30, 48, 53, 56, 59, 65, 67, 84, 94, 98],
-]
-
-
-@pytest.mark.parametrize("seed", range(5))
-def test_rewards_with_every_term_off_match_the_default_reward(seed):
-    env = make_env(beta=1.0, rho=0.0, **TERMS_OFF)
-    env.reset(seed=seed, options={"plan": "nearest-first"})
+@pytest.mark.parametrize("seed", range(3))
+def test_reward_with_every_term_off_is_the_number_served(seed):
+    env = make_env(beta=2.0, rho=0.1)
+    env.reset(seed=seed)
     env.action_space.seed(seed)
-    rewards = [env.step(env.action_space.sample())[1] for _ in range(100)]
-    assert set(rewards) == {0.0, 1.0}
-    assert [t for t, r in enumerate(rewards) if r] == DEFAULT_REWARD_STEPS[seed]
+    for _ in range(100):
+        _, reward, *_, info = env.step(env.action_space.sample())
+        assert reward == info["served"]
 
 
 @pytest.mark.parametrize(
     "leader_actions, follower_actions, rewards",
     [
-        ((RIGHT,), (LEFT,), [-0.5]),  # both would enter (5, 3)
-        ((RIGHT, RIGHT), (STAY, LEFT), [0.0, -0.5]),  # swap
-        (
-            (RIGHT, RIGHT),
-            (STAY, STAY),
-            [0.0, -0.5],
-        ),  # the leader enters the follower's cell
+        ((RIGHT, RIGHT), (STAY, LEFT), [0.0, -0.5]),  # both would enter (5, 3)
+        ((RIGHT, RIGHT, RIGHT), (STAY, STAY, LEFT), [0.0, 0.0, -0.5]),  # swap
+        ((RIGHT, RIGHT, RIGHT), (STAY, STAY, STAY), [0.0, 0.0, -0.5]),  # into a stayer
         ((UP,), (LEFT,), [0.0]),  # both move without conflict
         ((STAY,), (DOWN,), [0.0]),  # a wall, not the leader, blocks the follower
     ],
@@ -230,48 +213,42 @@ def test_collision_penalty_applies_only_when_the_agents_block_each_other(
     assert [env.step(a)[1] for a in follower_actions] == rewards
 
 
-@pytest.mark.parametrize("leader_target, reward", [(2, 0.5), (0, 1.0), (None, 1.0)])
-def test_same_target_penalty_applies_when_the_follower_completes_the_leaders_target(
-    leader_target, reward
-):
-    env = make_env(leader=ScriptedLeader(target=leader_target), same_target_penalty=0.5)
-    env.reset(seed=0)
-    assert [env.step(a)[1] for a in (RIGHT, UP, UP)] == [0.0, 0.0, 0.0]
-    assert env.step(INTERACT)[1] == reward  # completes C
-    assert env.step(INTERACT)[1] == 0.0  # C is already complete
+B = 0.125
 
 
-# The consistency bonus b = 0.125 is the shaping F = phi(s') - phi(s), where
-# phi = -b * (follower's distance to the nearest incomplete station other than the
-# leader's target under the most likely plan). With beta = 0 the belief stays uniform
-# while the leader's actions fit every plan, so nearest-first is the most likely plan.
 @pytest.mark.parametrize(
-    "leader_actions, follower_actions, rewards",
+    "inferred, rewards",
     [
-        # The leader's target stays A; the follower closes on C (3, 2, 1, 0 steps away),
-        # then completing C leaves only B, 5 steps away.
-        ((), (RIGHT, UP, UP, INTERACT), [0.125, 0.125, 0.125, 1 - 5 * 0.125]),
-        # On step 2 the leader's target becomes C, so the nearest allowed station jumps
-        # from C (2 steps away) to A or B (6), then to 5; completing C changes nothing.
-        ((UP, RIGHT, RIGHT), (RIGHT, UP, UP, INTERACT), [0.125, -0.5, 0.125, 1.0]),
-        ((), (STAY, DOWN), [0.0, 0.0]),  # neither action moves the follower
+        # Under full cook the follower's role is its own chain, from the fridge, whose
+        # access cell (1, 1) is 7, 6, 5, 4, 3, then 4 steps away.
+        ("full cook", [B, B, B, B, -B]),
+        # Under server the follower's role is prep cook, which also starts at the fridge.
+        ("server", [B, B, B, B, -B]),
+        # Under prep cook the follower's role is server, which waits at the grill: its
+        # nearest access cell is 4, 3, 2, 1, 2, then 1 step away.
+        ("prep cook", [B, B, B, -B, B]),
     ],
 )
-def test_consistency_bonus_is_shaping_toward_stations_the_inferred_plan_leaves(
-    leader_actions, follower_actions, rewards
+def test_consistency_bonus_is_shaping_toward_the_role_the_inferred_plan_leaves(
+    inferred, rewards
 ):
-    env = make_env(leader=ScriptedLeader(*leader_actions), consistency_bonus=0.125)
+    # With beta = 0 and rho = 0 every plan explains every action equally, so a certain
+    # belief stays certain.
+    env = make_env(beta=0.0, leader=ScriptedLeader(), consistency_bonus=B)
     env.reset(seed=0)
-    assert [env.step(a)[1] for a in follower_actions] == rewards
+    env.belief.probabilities = np.eye(len(PLANS))[PLANS.index(inferred)]
+    env.potential = env._potential()
+    assert [env.step(a)[1] for a in (UP, UP, UP, UP, DOWN)] == rewards
 
 
-def test_consistency_bonus_follows_the_belief():
-    # The leader completes A (step 5) and B (step 8), then stays. After B no station is
-    # allowed under nearest-first (target C), so phi rises from -3b to 0. With beta = 0
-    # only the specialist stays surely, so the stay on step 9 makes it the most likely
-    # plan; it has no target, C becomes allowed again, and phi is -2b, then -1b.
-    leader = ScriptedLeader(UP, UP, UP, UP, INTERACT, LEFT, DOWN, INTERACT)
-    env = make_env(leader=leader, consistency_bonus=0.125)
+def test_consistency_bonus_moves_its_target_along_the_follower_role():
+    # Inferred full cook: fridge, then grill once holding a patty, then serve once cooked.
+    env = make_env(beta=0.0, leader=ScriptedLeader(), consistency_bonus=B)
     env.reset(seed=0)
-    rewards = [env.step(a)[1] for a in [STAY] * 8 + [UP, UP]]
-    assert rewards == [0, 0, 0, 0, 1, 0, 0, 1.375, -0.25, 0.125]
+    rewards = [env.step(a)[1] for a in (*TO_FRIDGE, INTERACT, *FRIDGE_TO_GRILL)]
+    # Taking a patty at (1, 1) puts the grill 1 step away; (1, 2) is beside it.
+    assert rewards == [B] * 7 + [-B, B]
+    rewards = [env.step(a)[1] for a in (INTERACT, INTERACT)]
+    # Loading leaves the grill full, so the target stays the grill; taking the cooked
+    # patty moves it to serve, 5 steps away.
+    assert rewards == [0.0, -5 * B]

@@ -2,18 +2,24 @@
 
 import numpy as np
 
-from intent_rl.grid import INTERACT, N_ACTIONS, STATIONS
-from intent_rl.leader import PLANS, Leader
-
-N_SUBSETS = 2 ** len(STATIONS)  # complete and visited stations are bitmasks
+from intent_rl.grid import INTERACT, ITEMS, N_ACTIONS, STATIONS, interact
+from intent_rl.leader import PLANS, Leader, target
 
 
-def bitmask(stations):
-    return sum(1 << s for s, present in enumerate(stations) if present)
+def _station_rules():
+    """interact() as arrays indexed by (station, held, grill_full); station -1 is no station."""
+    shape = (len(STATIONS) + 1, len(ITEMS), 2)
+    held, grill, served = np.zeros(shape, int), np.zeros(shape, int), np.zeros(shape)
+    for s in range(-1, len(STATIONS)):
+        for h in range(len(ITEMS)):
+            for g in (0, 1):
+                out = interact(s, h, bool(g)) if s >= 0 else (h, bool(g), False)
+                held[s, h, g], grill[s, h, g], served[s, h, g] = out
+    return held, grill, served
 
 
 class Oracle:
-    """State: follower cell, leader cell, complete stations, leader's visited stations, plan."""
+    """State: follower cell, leader cell, follower item, leader item, grill state, plan."""
 
     def __init__(self, layout, beta, rho, gamma=0.99, tol=1e-6):
         self.layout = layout
@@ -24,7 +30,7 @@ class Oracle:
         self.q, self.iterations = self._iterate(tol)
 
     def _build(self, leader, rho):
-        n, s, p, a = len(self.cells), N_SUBSETS, len(PLANS), N_ACTIONS
+        n, h, p, a = len(self.cells), len(ITEMS), len(PLANS), N_ACTIONS
         move = np.array(
             [
                 [self.index[self.layout.moved(c, act)] for act in range(a)]
@@ -37,42 +43,38 @@ class Oracle:
                 for c in self.cells
             ]
         )
-        visited_sets = [
-            {i for i in range(len(STATIONS)) if v >> i & 1} for v in range(s)
-        ]
-        pi = np.empty((p, n, s, a))
-        allowed = np.full((p, n, s), -1)
+        pi = np.empty((p, n, h, 2, a))
+        goal = np.empty((p, h, 2), int)
         for k, plan in enumerate(PLANS):
-            for li, cell in enumerate(self.cells):
-                for v, visited in enumerate(visited_sets):
-                    pi[k, li, v] = leader.action_probabilities(plan, cell, visited)
-                    target = leader.target(plan, cell, visited)
-                    if isinstance(target, int):
-                        allowed[k, li, v] = target
+            for held in range(h):
+                for g in (0, 1):
+                    goal[k, held, g] = target(plan, held, bool(g))
+                    for li, cell in enumerate(self.cells):
+                        pi[k, li, held, g] = leader.action_probabilities(
+                            plan, cell, held, bool(g)
+                        )
+        rule_held, rule_grill, rule_served = _station_rules()
 
-        # Axes: follower cell, leader cell, complete, visited, plan after the switch
-        # that precedes each leader action, follower action, leader action.
-        f, l, c, v, nxt, af, al = np.ix_(*map(np.arange, (n, n, s, s, p, a, a)))
+        # Axes: follower cell, leader cell, follower item, leader item, grill, plan after the
+        # switch that precedes each leader action, follower action, leader action.
+        f, l, fh, lh, g, nxt, af, al = np.ix_(*map(np.arange, (n, n, h, h, 2, p, a, a)))
         f1, l1 = move[f, af], move[l, al]
         blocked = (f1 == l1) | ((f1 == l) & (l1 == f))
         f2, l2 = np.where(blocked, f, f1), np.where(blocked, l, l1)
-        fs = beside[f2]
-        fbit = np.where(fs >= 0, 1 << np.maximum(fs, 0), 0)
-        f_done = (af == INTERACT) & (fs >= 0) & (c & fbit == 0)
-        c1 = c | np.where(f_done, fbit, 0)
-        ls = beside[l]  # an interacting leader has not moved
-        lbit = np.where(ls >= 0, 1 << np.maximum(ls, 0), 0)
-        l_interacts = (al == INTERACT) & (ls >= 0)
-        l_done = l_interacts & (allowed[nxt, l, v] == ls) & (c1 & lbit == 0)
-        c2 = c1 | np.where(l_done, lbit, 0)
-        v2 = v | np.where(l_interacts, lbit, 0)
-        round_over = c2 == N_SUBSETS - 1
-        c2, v2 = np.where(round_over, 0, c2), np.where(round_over, 0, v2)
+        # The follower's interact resolves first; the leader acts only at its target.
+        fs = np.where(af == INTERACT, beside[f2], -1)
+        fh1, g1 = rule_held[fs, fh, g], rule_grill[fs, fh, g]
+        ls = np.where(
+            (al == INTERACT) & (beside[l2] == goal[nxt, lh, g]), beside[l2], -1
+        )
+        lh1, g2 = rule_held[ls, lh, g1], rule_grill[ls, lh, g1]
+        served = rule_served[fs, fh, g] + rule_served[ls, lh, g1]
 
-        self.weights = pi[nxt, l, v, al]
-        self.next_state = np.ravel_multi_index((f2, l2, c2, v2, nxt), (n, n, s, s, p))
+        self.weights = pi[nxt, l, lh, g, al]
+        shape = (n, n, h, h, 2, p)
+        self.next_state = np.ravel_multi_index((f2, l2, fh1, lh1, g2, nxt), shape)
         self.next_state = self.next_state.astype(np.int32)
-        self.reward = (self.weights * (f_done.astype(float) + l_done)).sum(-1)
+        self.reward = (self.weights * served).sum(-1)
         self.switch = np.full((p, p), rho / (p - 1))
         np.fill_diagonal(self.switch, 1 - rho)
 
@@ -82,7 +84,7 @@ class Oracle:
         after_switch = self.reward + self.gamma * (
             self.weights * values[self.next_state]
         ).sum(-1)
-        return np.einsum("flcvqa,pq->flcvpa", after_switch, self.switch)
+        return np.einsum("flxygqa,pq->flxygpa", after_switch, self.switch)
 
     def _iterate(self, tol):
         q = np.zeros(self.reward.shape)
@@ -93,27 +95,25 @@ class Oracle:
             q = new_q
         raise RuntimeError("value iteration did not converge")
 
-    def q_values(self, env, visited):
+    def q_values(self, env):
         """Q(s, a, p) in the env's current state, as an array indexed by plan and action."""
         return self.q[
             self.index[env.follower_cell],
             self.index[env.leader_cell],
-            bitmask(env.complete),
-            bitmask(i in visited for i in range(len(STATIONS))),
+            env.follower_held,
+            env.leader_held,
+            int(env.grill_full),
         ]
 
     def act(self, env):
         """The greedy action in the env's current state, read from the true leader."""
-        q = self.q_values(env, env.leader.visited)[PLANS.index(env.leader.plan)]
-        return int(np.argmax(q))
+        return int(np.argmax(self.q_values(env)[PLANS.index(env.leader.plan)]))
 
-    # The rules read the leader's visited stations from the filter, which sees only observations.
     def act_most_likely(self, env):
         """The most-likely-plan rule: greedy on the oracle Q-table under the belief's top plan."""
         plan = PLANS.index(env.belief.most_likely())
-        return int(np.argmax(self.q_values(env, env.belief.visited)[plan]))
+        return int(np.argmax(self.q_values(env)[plan]))
 
     def act_qmdp(self, env):
         """The QMDP rule: maximizes the belief-weighted oracle Q-value."""
-        q = self.q_values(env, env.belief.visited)
-        return int(np.argmax(env.belief.probabilities @ q))
+        return int(np.argmax(env.belief.probabilities @ self.q_values(env)))

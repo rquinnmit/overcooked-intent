@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from intent_rl.grid import INTERACT, LAYOUT, LEFT, STAY, Layout
+from intent_rl.grid import INTERACT, LAYOUT, LEFT, RIGHT, STAY, UP, Layout
 from intent_rl.gridworld import GridworldEnv
 from intent_rl.leader import Leader
 from intent_rl.learning import evaluate, greedy, train
@@ -12,15 +12,16 @@ BETA = 5.0
 TRAINING_EPISODES = 100_000
 
 
-class CirclingLeader(Leader):
+class ServerLeader(Leader):
     def reset(self, rng, plan=None):
-        super().reset(rng, plan="circling")
+        super().reset(rng, plan="server")
 
 
-def test_evaluate_counts_stations_completed_per_episode():
-    # The circling leader completes nothing, and the follower steps beside A and completes it.
-    env = GridworldEnv(leader=CirclingLeader(Layout(LAYOUT), beta=50.0, rho=0.0))
-    script = [LEFT, INTERACT]
+def test_evaluate_counts_burgers_served_per_episode():
+    # The server leader waits left of the grill. The follower takes a patty from the fridge,
+    # loads the grill from above and steps out of the way; the leader takes it and serves.
+    env = GridworldEnv(leader=ServerLeader(Layout(LAYOUT), beta=50.0, rho=0.0))
+    script = [UP] * 4 + [LEFT] * 3 + [INTERACT, RIGHT, INTERACT] + [RIGHT] * 3
 
     def policy(observation):
         t = env.unwrapped.t

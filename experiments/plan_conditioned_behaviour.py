@@ -44,7 +44,7 @@ def draw(ax, layout, followers, leaders, actions):
     walls = np.array([[ch == "#" for ch in row] for row in layout.background])
     ax.imshow(walls, cmap="Greys", vmin=0, vmax=2.5)
     for (r, c), name in zip(layout.stations, STATIONS):
-        ax.text(c, r, name, ha="center", va="center", fontweight="bold")
+        ax.text(c, r, name[0].upper(), ha="center", va="center", fontweight="bold")
     for cells, color, label in [
         (leaders, "0.55", "leader"),
         (followers, "C0", "follower"),

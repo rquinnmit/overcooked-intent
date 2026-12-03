@@ -34,13 +34,13 @@ def greedy(q):
 
 
 def evaluate(env, policy, episodes, seed):
-    """Mean stations completed per episode by both agents, with policy(observation) -> action."""
+    """Mean burgers served per episode by both agents, with policy(observation) -> action."""
     total = 0
     observation, _ = env.reset(seed=seed)
     for _ in range(episodes):
         truncated = False
         while not truncated:
             observation, _, _, truncated, info = env.step(policy(observation))
-            total += info["stations"]
+            total += info["served"]
         observation, _ = env.reset()
     return total / episodes
