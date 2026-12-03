@@ -6,4 +6,3 @@ __pycache__/
 paper/build/
 documents/*
 !documents/environment.md
-results/simulator_tables/

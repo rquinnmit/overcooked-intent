@@ -44,15 +44,18 @@ def served(env, act, seed):
     return total
 
 
+def episode_seeds(episodes):
+    return range(EVAL_SEED * 10**6, EVAL_SEED * 10**6 + episodes)
+
+
 def scores(beta, rho, episodes):
     """One row per follower and episode; every follower sees the same episode seeds."""
     env = GridworldEnv(beta=beta, rho=rho)
     q = PlanAwareQ(env.layout, beta, rho)
-    seeds = range(EVAL_SEED * 10**6, EVAL_SEED * 10**6 + episodes)
     return [
         (beta, rho, name, seed, served(env, lambda world, act=act: act(q, world), seed))
         for name, act in FOLLOWERS.items()
-        for seed in seeds
+        for seed in episode_seeds(episodes)
     ]
 
 

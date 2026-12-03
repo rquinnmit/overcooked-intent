@@ -22,7 +22,7 @@ and act to maximize the team's reward.
 - **Plan-aware**: a follower, or the value-iteration Q-table, that is given
   the true plan. Notes written before 2026-12-03 call it the oracle.
 - **Belief**: the follower's posterior probability over the plan library,
-  given the leader's actions so far.
+  given the leader's actions so far and what its interacts did.
 - **Confidence**: the belief's largest probability, that is, the posterior
   probability of the most likely plan.
 
@@ -194,6 +194,10 @@ above as its likelihood. Before each update, it applies the switching
 transition:
 
 b'(p) = (1 − ρ) b(p) + ρ (1 − b(p)) / (n − 1), for n plans.
+
+After each step it also conditions on the outcome of the leader's interact:
+a leader interacts only at its own plan's target, so whether its item and the
+grill changed rules out the plans whose target is elsewhere.
 
 The belief is exact only when the filter's β and ρ equal the leader's.
 

@@ -26,5 +26,10 @@ class BeliefFilter:
         posterior = prior * likelihood
         self.probabilities = posterior / posterior.sum()
 
+    def condition(self, consistent):
+        """Keeps only the plans whose predicted outcome of the leader's interact was observed."""
+        posterior = self.probabilities * consistent
+        self.probabilities = posterior / posterior.sum()
+
     def most_likely(self):
         return PLANS[int(np.argmax(self.probabilities))]
