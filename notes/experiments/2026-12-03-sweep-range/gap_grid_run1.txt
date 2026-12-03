@@ -1,0 +1,30 @@
+beta=0.2  rho=0     aware=  5.38 qmdp=  5.38 blind=  5.34 gap= 0.03 frac= 1.00
+beta=0.2  rho=0.02  aware=  5.41 qmdp=  5.39 blind=  5.39 gap= 0.02 frac=-0.33
+beta=0.2  rho=0.05  aware=  5.38 qmdp=  5.41 blind=  5.42 gap=-0.04 frac= 0.22
+beta=0.2  rho=0.1   aware=  5.39 qmdp=  5.40 blind=  5.39 gap= 0.00 frac=  nan
+beta=0.2  rho=0.3   aware=  5.37 qmdp=  5.38 blind=  5.38 gap=-0.00 frac=-0.00
+beta=0.5  rho=0     aware=  5.61 qmdp=  5.57 blind=  5.46 gap= 0.14 frac= 0.71
+beta=0.5  rho=0.02  aware=  5.48 qmdp=  5.41 blind=  5.45 gap= 0.04 frac=-1.14
+beta=0.5  rho=0.05  aware=  5.46 qmdp=  5.39 blind=  5.44 gap= 0.02 frac=-1.80
+beta=0.5  rho=0.1   aware=  5.43 qmdp=  5.42 blind=  5.43 gap=-0.00 frac= 4.00
+beta=0.5  rho=0.3   aware=  5.33 qmdp=  5.34 blind=  5.34 gap=-0.00 frac=-0.00
+beta=1    rho=0     aware=  7.12 qmdp=  6.97 blind=  6.74 gap= 0.38 frac= 0.61
+beta=1    rho=0.02  aware=  6.75 qmdp=  6.53 blind=  6.46 gap= 0.29 frac= 0.25
+beta=1    rho=0.05  aware=  6.46 qmdp=  6.44 blind=  6.46 gap= 0.00 frac=  nan
+beta=1    rho=0.1   aware=  6.34 qmdp=  6.29 blind=  6.33 gap= 0.00 frac=-8.00
+beta=1    rho=0.3   aware=  6.18 qmdp=  6.17 blind=  6.19 gap=-0.01 frac= 3.00
+beta=2    rho=0     aware=  9.52 qmdp=  9.49 blind=  8.31 gap= 1.21 frac= 0.98
+beta=2    rho=0.02  aware=  9.06 qmdp=  8.92 blind=  8.24 gap= 0.82 frac= 0.82
+beta=2    rho=0.05  aware=  8.53 qmdp=  8.41 blind=  8.21 gap= 0.31 frac= 0.65
+beta=2    rho=0.1   aware=  8.23 qmdp=  8.15 blind=  8.13 gap= 0.10 frac= 0.25
+beta=2    rho=0.3   aware=  8.09 qmdp=  8.07 blind=  8.05 gap= 0.04 frac= 0.57
+beta=5    rho=0     aware= 10.71 qmdp= 10.71 blind=  7.71 gap= 3.00 frac= 1.00
+beta=5    rho=0.02  aware= 10.54 qmdp= 10.52 blind=  8.09 gap= 2.46 frac= 0.99
+beta=5    rho=0.05  aware= 10.40 qmdp= 10.34 blind=  8.97 gap= 1.43 frac= 0.95
+beta=5    rho=0.1   aware= 10.07 qmdp=  9.94 blind=  9.10 gap= 0.97 frac= 0.87
+beta=5    rho=0.3   aware=  9.82 qmdp=  9.83 blind=  9.77 gap= 0.05 frac= 1.18
+beta=10   rho=0     aware= 10.70 qmdp= 10.70 blind=  7.80 gap= 2.89 frac= 1.00
+beta=10   rho=0.02  aware= 10.61 qmdp= 10.59 blind=  8.12 gap= 2.49 frac= 0.99
+beta=10   rho=0.05  aware= 10.46 qmdp= 10.43 blind=  9.12 gap= 1.34 frac= 0.98
+beta=10   rho=0.1   aware= 10.11 qmdp= 10.04 blind=  9.17 gap= 0.94 frac= 0.93
+beta=10   rho=0.3   aware=  9.84 qmdp=  9.85 blind=  9.79 gap= 0.05 frac= 1.30

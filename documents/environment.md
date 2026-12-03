@@ -220,15 +220,25 @@ depend on.
 
 The study assumes the Bayesian belief and asks which environment factors make
 it pay off (researcher's decision of 2026-12-03,
-`notes/decisions/0002-environment-factors-framing.md`). The plan-blind and
-plan-aware followers are references within each setting, and the proposed
-primary measure is the fraction of the gap between them that the Bayesian
-follower closes. The items below predate that decision; which of them stay,
-and in what form, is open in issue #10.
+`notes/decisions/0002-environment-factors-framing.md`). The main followers all
+act on the plan-aware value-iteration Q-table, so no training noise enters
+(`notes/decisions/0006-qmdp-followers.md`):
 
-1. **Value of inference**: burgers served per episode, as a fraction of
-   the plan-aware follower's score, for each follower and decision rule, across β and ρ. Plan-blind versus belief-based shows what inference gains.
-   Belief-based versus plan-aware shows what uncertainty costs.
+- **Plan-aware**: greedy under the leader's true plan.
+- **Bayesian**: the QMDP rule on the exact filter's belief.
+- **Plan-blind**: the QMDP rule with the belief fixed at 1/3 per plan.
+
+The sweep is β ∈ {1, 1.5, 2, 5} × ρ ∈ {0, 0.02, 0.05, 0.1}
+(`notes/decisions/0007-sweep-grid.md`; four values each decided, the values
+proposed). The proposed primary measure is the fraction of the plan-blind to
+plan-aware gap that the Bayesian follower closes,
+(Bayesian − plan-blind) / (plan-aware − plan-blind), within each setting. The
+learned followers stay in the code as a secondary question and are not main
+results. Which secondary measures stay is open in issue #10; the candidates
+are:
+
+1. **Value of plan information**: plan-aware − plan-blind in burgers per
+   episode, which the fraction needs wherever it is near zero.
 2. **Plan-conditioned behaviour**: from the same start state, the follower's
    actions under each plan. A follower that uses the plan acts differently.
 3. **Belief accuracy over time**: the belief's probability on the true plan at

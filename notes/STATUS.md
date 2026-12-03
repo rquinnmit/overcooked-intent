@@ -17,10 +17,11 @@ The environment became a burger kitchen on 2026-12-03 ([decision 0001](decisions
 
 ## Next steps
 
-- No kitchen measurement runs until issue #10 is settled. Decided so far: study environment factors with the Bayesian belief assumed ([decision 0002](decisions/0002-environment-factors-framing.md)); one reward, +1 per burger served ([decision 0003](decisions/0003-single-reward.md)); the training budget is chosen later from learning curves (issue #10 comment).
-- The value-iteration plan-blind follower that decision 0002's gap fraction needs does not exist yet.
-- The grill cooks a patty for 3 steps in the standard kitchen ([decision 0005](decisions/0005-cooking-time.md)). The kitchen-budget and kitchen-learning-fixes results used instant cooking.
+- The main followers are plan-aware, Bayesian (QMDP) and plan-blind (QMDP with the belief fixed at the prior), all from value iteration ([decision 0006](decisions/0006-qmdp-followers.md)); the plan-blind follower is not in the code yet. Learned followers are secondary and come off the simulator page.
+- The sweep is four values of β and four of ρ ([decision 0007](decisions/0007-sweep-grid.md)); a scratch estimate puts the informative region at β ≈ 1–2, ρ ≈ 0.02–0.1 ([sweep-range](experiments/2026-12-03-sweep-range/README.md)).
+- One reward, +1 per burger served ([decision 0003](decisions/0003-single-reward.md)); cooking time 3 steps ([decision 0005](decisions/0005-cooking-time.md)). The kitchen-budget and kitchen-learning-fixes results used instant cooking.
 
 ## Decisions waiting on the researcher
 
-- Issue #10, still open: which rule is the Bayesian follower (QMDP or most-likely-plan); which β and ρ values are swept; whether the consistency bonus is a training aid for the learned followers. Blocks every kitchen measurement.
+- Confirm the sweep values proposed in decision 0007: β ∈ {1, 1.5, 2, 5}, ρ ∈ {0, 0.02, 0.05, 0.1}.
+- Issue #10, still open: which secondary measures stay (value of plan information, plan-conditioned behaviour, belief accuracy); whether the consistency bonus is a training aid for the learned followers.
