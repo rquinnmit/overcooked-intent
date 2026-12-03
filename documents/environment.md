@@ -274,7 +274,10 @@ Google DeepMind's site) and Google Sans Flex. Each 1280×720 frame shows:
 - **Counters**: the episode and the step. The frame does not show the
   follower, β or ρ, so a clip needs its caption on the slide.
 - **Belief**: one bar per plan; the true plan's bar is in the leader's colour,
-  and under ρ > 0 the highlight moves when the plan switches.
+  and under ρ > 0 the highlight moves when the plan switches. The filter runs
+  in every episode, so for the plan-aware and plan-blind followers, which do
+  not act on it, the bars are dimmed and a line says the follower does not use
+  the belief.
 - **Legend** for the chefs, initial cells, target outline, items, cooking
   marks and actions.
 
