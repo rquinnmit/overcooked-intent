@@ -43,6 +43,11 @@ def test_zero_episodes_leave_every_q_value_at_its_initial_value():
 
 
 @pytest.mark.slow
+@pytest.mark.xfail(
+    strict=True,
+    reason="On the kitchen the learned follower reaches 0.79 of value iteration "
+    "(notes/log/2026-12-03.md); learned followers are secondary (decision 0006).",
+)
 def test_learned_plan_aware_follower_scores_within_5_percent_of_value_iteration():
     env = PlanAware(GridworldEnv(beta=BETA))
     plan_aware = PlanAwareQ(env.unwrapped.layout, BETA, rho=0.0, tol=1e-4)

@@ -22,7 +22,7 @@ from intent_rl.grid import (
     interact,
     tick,
 )
-from intent_rl.leader import ROLE, Leader, target
+from intent_rl.leader import PLANS, ROLE, Leader, target
 
 
 class GridworldEnv(gym.Env):
@@ -105,11 +105,18 @@ class GridworldEnv(gym.Env):
                 served += done
         if leader_action == INTERACT:
             station = self.layout.station_beside(self.leader_cell)
-            if station is not None and station == self.leader.current_target:
-                self.leader_held, self.grill, done = interact(
-                    station, self.leader_held, self.grill, self.cook_time
-                )
-                served += done
+
+            def outcome(goal):
+                if station is None or station != goal:
+                    return self.leader_held, self.grill, False
+                return interact(station, self.leader_held, self.grill, self.cook_time)
+
+            result = outcome(self.leader.current_target)
+            self.belief.condition(
+                [outcome(target(p, *state[1:]))[:2] == result[:2] for p in PLANS]
+            )
+            self.leader_held, self.grill, done = result
+            served += done
         reward += served
         potential, self.potential = self.potential, self._potential()
         reward += self.potential - potential

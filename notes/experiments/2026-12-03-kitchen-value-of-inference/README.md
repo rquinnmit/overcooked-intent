@@ -2,9 +2,9 @@
 
 **Question:** In the kitchen with a 3-step cooking time, how does the fraction of the value of plan information that the QMDP follower recovers, (QMDP − plan-blind) / (plan-aware − plan-blind), change with leader rationality β and plan-switch probability ρ (issue #11; decisions 0006–0008)?
 
-**Answer:** Both factors change it, by the Plan's criterion of non-overlapping intervals. Raising ρ lowers the fraction at β = 1.5, 2 and 5 (for example 0.985 at ρ = 0 against 0.781 at ρ = 0.02, β = 2), and raising β raises it at ρ = 0 (0.633, 0.925, 0.985, 0.995 for β = 1, 1.5, 2, 5) and at ρ = 0.05 (0.653 at β = 2 against 0.961 at β = 5). It is not monotone everywhere: at β = 1.5 it is 0.538 at ρ = 0.05 and 0.734 at ρ = 0.1, with overlapping intervals. Across the 15 resolved settings it ranges from 0.463 (β = 1, ρ = 0.02) to 0.995 (β = 5, ρ = 0). The value of plan information falls with ρ at every β and rises with β at every ρ, from 0.018 to 3.72 burgers per episode.
+**Answer:** Both factors change it, by the Plan's criterion of non-overlapping intervals. Raising ρ lowers the fraction at β = 1.5, 2 and 5 (for example 0.985 at ρ = 0 against 0.781 at ρ = 0.02, β = 2), and raising β raises it at ρ = 0 (0.633, 0.925, 0.985, 0.995 for β = 1, 1.5, 2, 5) and at ρ = 0.05 (0.653 at β = 2 against 0.961 at β = 5). It is not monotone everywhere: at β = 1.5 it is 0.538 at ρ = 0.05 and 0.734 at ρ = 0.1, with overlapping intervals. Across the 15 resolved settings it ranges from 0.463 (β = 1, ρ = 0.02) to 0.995 (β = 5, ρ = 0). The value of plan information falls with ρ at every β and rises with β at every ρ, from 0.018 to 3.72 burgers per episode. These are the first run's numbers; the current result is the rerun in the second addendum, with the belief also conditioned on the leader's interact outcomes, which gives the same verdict and fractions from 0.551 to 0.995.
 
-**Evidence:** 1000 paired episodes per follower and setting; [results/value_of_inference_kitchen.csv](../../../results/value_of_inference_kitchen.csv), the printed [table.txt](table.txt), [figures/value_of_inference.png](../../../figures/value_of_inference.png).
+**Evidence:** 1000 paired episodes per follower and setting; first run (belief conditioned on actions only): [results/value_of_inference_kitchen_actions_only.csv](../../../results/value_of_inference_kitchen_actions_only.csv), [table.txt](table.txt), [figures/value_of_inference_actions_only.png](../../../figures/value_of_inference_actions_only.png); rerun with the belief also conditioned on the leader's interact outcomes (second addendum): [results/value_of_inference_kitchen.csv](../../../results/value_of_inference_kitchen.csv), [table_outcome_belief.txt](table_outcome_belief.txt), [figures/value_of_inference.png](../../../figures/value_of_inference.png).
 
 **Status:** finished
 
@@ -24,7 +24,7 @@
 - Grid: β ∈ {1, 1.5, 2, 5} × ρ ∈ {0, 0.02, 0.05, 0.1}; 1000 episodes per follower and setting, episode seeds 3 000 000 to 3 000 999, shared by the three followers.
 - Statistics: paired standard error of the per-episode gap; the fraction's interval from 2000 bootstrap resamples of episodes, generator seed 0.
 - Command: `uv run python experiments/value_of_inference.py`
-- Outputs: `results/value_of_inference_kitchen.csv` (one row per follower, setting and episode), `figures/value_of_inference.png`.
+- Outputs: `results/value_of_inference_kitchen.csv` (one row per follower, setting and episode), `figures/value_of_inference.png`; renamed with the suffix `_actions_only` on 2026-12-03 when the rerun took these paths.
 
 ## Results
 
@@ -67,5 +67,13 @@ The design meets its criterion: β and ρ each change how much of the plan's val
 ## Addendum 2026-12-03
 
 The Answer line was rewritten after a review found it overstated the trends against this note's own table: it read "falls as ρ rises at β = 1.5, 2 and 5 … and rises with β", but the fraction is equal at ρ = 0.02 and 0.05 for β = 5, rises from ρ = 0.05 to 0.1 at β = 1.5, and is lower at β = 2 than at β = 1.5 for ρ = 0.1. The table and Observations are unchanged.
+
+## Addendum 2026-12-03 (second): rerun with the belief conditioned on interact outcomes
+
+A code review found that the filter used only the leader's actions, not what its interacts did, although a leader interacts only at its own plan's target (for example, at the fridge a prep cook picks up a patty while a full cook does nothing). The researcher chose to condition on both. The rerun ran at 16:28 EST on branch `explain-inference`, with the same command, seeds and statistics; the first run's outputs were renamed with the suffix `_actions_only`. The plan-aware and plan-blind episodes are identical in the two runs (checked); only QMDP changes.
+
+Fraction recovered, first run → rerun, from [table.txt](table.txt) and [table_outcome_belief.txt](table_outcome_belief.txt): β = 1: 0.633 → 0.739, 0.463 → 0.551, 0.481 → 0.583 (ρ = 0, 0.02, 0.05); β = 1.5: 0.925 → 0.939, 0.744 → 0.767, 0.538 → 0.564, 0.734 → 0.780; β = 2: 0.985 → 0.988, 0.781 → 0.786, 0.653 → 0.681, 0.494 → 0.551; β = 5: unchanged to three decimals. β = 1, ρ = 0.1 stays unresolved.
+
+The Plan's criterion gives the same verdict: ρ lowers the fraction at β = 1.5 (ρ = 0 [0.916, 0.960] against 0.05 [0.423, 0.702]), 2 (ρ = 0 [0.973, 1.003] against 0.02 [0.723, 0.847]) and 5; β raises it at ρ = 0 (β = 1 [0.663, 0.819] < 1.5 [0.916, 0.960] < 2 [0.973, 1.003]) and at ρ = 0.05 (β = 2 [0.583, 0.783] < 5 [0.942, 0.980]). The resolved fractions now range from 0.551 (β = 1, ρ = 0.02, and β = 2, ρ = 0.1) to 0.995 (β = 5, ρ = 0). The rerun is the current result.
 
 Provenance: Claude Opus 5.5 (agent), 2026-12-03, branch `value-iteration-measure`, draft.
