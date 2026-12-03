@@ -1,6 +1,9 @@
 """Where does the greedy learned oracle lose burgers against value iteration? beta=5, rho=0."""
+
 import collections
+
 import numpy as np
+
 from intent_rl.gridworld import GridworldEnv
 from intent_rl.learning import greedy, train
 from intent_rl.oracle import Oracle
@@ -25,4 +28,14 @@ for seed in range(200):
     by_plan[info["plan"]].append((served, still))
 for plan, rows in by_plan.items():
     a = np.array(rows)
-    print(plan, "served", a[:, 0].mean().round(2), "follower unchanged steps", a[:, 1].mean().round(1), "episodes with <5 served", (a[:, 0] < 5).sum(), "of", len(a))
+    print(
+        plan,
+        "served",
+        a[:, 0].mean().round(2),
+        "follower unchanged steps",
+        a[:, 1].mean().round(1),
+        "episodes with <5 served",
+        (a[:, 0] < 5).sum(),
+        "of",
+        len(a),
+    )
