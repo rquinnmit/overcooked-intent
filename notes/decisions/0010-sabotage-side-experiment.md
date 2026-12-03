@@ -28,4 +28,8 @@ Agent's list, not decided: whether sabotage lasts the whole episode or the leade
 
 The side experiment's results start to change the main study's conclusions.
 
+## Addendum 2026-12-03: design choices
+
+The researcher chose, in the selection dialog: both conditions, sabotage for the whole episode and the leader switching into sabotage at a random step (the agent's recommendation); a saboteur that walks straight to the blocking cell and stands still (the agent had recommended a Boltzmann saboteur); one setting, β = 5 and ρ = 0 (the agent had recommended the full grid); and no reference follower (the agent had recommended keeping it). Issue #13 states these.
+
 Provenance: Claude Opus 5.5 (agent), 2026-12-03, commit `8f813ae`, draft.
