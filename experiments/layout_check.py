@@ -41,10 +41,11 @@ def best_responses(env, oracle):
         first, stations = oracle.act(env), []
         for _ in range(STEPS):
             action = oracle.act(env)
-            before = (env.follower_held, env.grill_full)
+            before = env.follower_held
             env.step(action)
             station = env.layout.station_beside(env.follower_cell)
-            if action == INTERACT and (env.follower_held, env.grill_full) != before:
+            # Every effective follower interact changes its item; the leader can change the grill.
+            if action == INTERACT and env.follower_held != before:
                 stations.append(STATIONS[station])
         out[plan] = (ACTION_NAMES[first], stations)
     return out

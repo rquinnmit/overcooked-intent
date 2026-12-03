@@ -1,8 +1,9 @@
 """The simulator page of documents/environment.md, Visualization.
 
 Trains the learned followers for each beta and rho with one training seed, records one episode
-for every follower, plan, beta, rho and episode seed, and writes them into figures/simulator.html,
-built from experiments/simulator_template.html. Trained Q-tables are cached in
+for every follower, plan, beta, rho and episode seed, and writes them to figures/simulator_data.js.
+figures/simulator.html, a copy of experiments/simulator_template.html, loads that file, so the two
+must stay side by side. Trained Q-tables are cached in
 results/simulator_tables/, so later runs only record; delete the cache after changing training.
 
 Usage: uv run python experiments/simulator.py [--episodes 300000]
@@ -35,6 +36,7 @@ SHOWN_RULES = {name: rule for name, rule in RULES.items() if name != VALUE_ITERA
 HERE = Path(__file__).resolve().parent
 TEMPLATE = HERE / "simulator_template.html"
 PAGE = HERE.parent / "figures" / "simulator.html"
+DATA = PAGE.with_name("simulator_data.js")
 TABLES = HERE.parent / "results" / "simulator_tables"
 
 
@@ -92,7 +94,7 @@ if __name__ == "__main__":
         "seeds": list(EPISODE_SEEDS),
         "episodes": episodes,
     }
-    page = TEMPLATE.read_text().replace("/*DATA*/null", json.dumps(data))
     PAGE.parent.mkdir(exist_ok=True)
-    PAGE.write_text(page)
-    print(f"Saved {PAGE} ({PAGE.stat().st_size / 1e6:.1f} MB)")
+    PAGE.write_text(TEMPLATE.read_text())
+    DATA.write_text(f"const DATA = {json.dumps(data)};\n")
+    print(f"Saved {PAGE} and {DATA} ({DATA.stat().st_size / 1e6:.1f} MB)")

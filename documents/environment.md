@@ -218,8 +218,9 @@ into the presentation. `experiments/simulator.py` trains the learned followers
 (one training seed, as in the measurements), runs one episode for every
 combination of follower (the three learned followers and the most-likely-plan
 and QMDP rules), plan, β ∈ {2, 5, 10}, ρ ∈ {0, 0.02, 0.1} and five episode
-seeds, all under the default reward, and writes them into the self-contained
-page `figures/simulator.html`. The page cannot simulate new parameters, because
+seeds, all under the default reward, and writes them to
+`figures/simulator_data.js`, which the page `figures/simulator.html` loads;
+the two files must stay side by side. The page cannot simulate new parameters, because
 a learned follower needs minutes of training for each β and ρ.
 
 The recording reads only public environment state, so `GridworldEnv.render()`
@@ -230,19 +231,19 @@ Google DeepMind's site) and Google Sans Flex. Each 1280×720 frame shows:
   their names; the grill shows its patty while it holds one. Both chefs are
   pixel art: the leader is older, taller and moustached with a green hat; the
   follower is younger and shorter with a blue hat. Each chef carries its item,
-  and a dashed outline in its colour marks its start cell. A trail of each
-  agent's last 5 cells, its last action (an arrow for a move, a ring for
-  interact), a dashed outline on the leader's target station, and a yellow
-  outline with +1 on the serve station when a burger is served.
-- **Settings**: the follower, β and ρ with their meanings, the episode, the
-  step and the burgers served so far, so a clip needs no caption.
-- **Belief**: one bar per plan with what the plan does; the true plan's bar is
-  in the leader's colour and labelled, and under ρ > 0 the label moves when
-  the plan switches.
-- **Legend** for the chefs, start cells, target outline, items and actions.
+  and a dashed outline in its colour marks its initial cell. A trail of each
+  agent's last 5 cells, its last action (an arrow for a move, a ring for an
+  interact that changed its item), a solid outline on the leader's target
+  station, a yellow outline with +1 on the serve station when a burger is
+  served, and the burgers served so far in a pixel font on the bottom wall.
+- **Settings**: the follower, β and ρ with their meanings, the episode and the
+  step, so a clip needs no caption.
+- **Belief**: one bar per plan; the true plan's bar is in the leader's colour,
+  and under ρ > 0 the highlight moves when the plan switches.
+- **Legend** for the chefs, initial cells, target outline, items and actions.
 
 The canvas is centred on the page. Below it are play and pause (Space), a
-step slider (← and →) and **Record clip** (R), then menus for the follower's
+round **Record clip** button (R) and a step slider (← and →), then menus for the follower's
 policy, the leader's plan at step 0, β, ρ, episode (1 to 5, one per episode
 seed) and speed (2, 5 or 10 steps per second); changing a menu loads that
 episode at step 0. Record clip captures the frame from the current step until

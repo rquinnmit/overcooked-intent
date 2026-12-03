@@ -6,7 +6,7 @@
 <title>Kitchen simulator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
   :root {
     --page: #121317;
@@ -51,23 +51,22 @@
   }
   select:hover { border-color: var(--rule); }
   .record {
-    display: flex; align-items: center; gap: 8px;
-    font: 500 15px var(--font); color: var(--ink); background: none; cursor: pointer;
-    border: 1px solid var(--rule); border-radius: 8px; padding: 8px 14px;
+    width: 40px; height: 40px; border-radius: 50%; cursor: pointer; flex: none;
+    display: grid; place-items: center; background: none; border: 1px solid var(--rule);
   }
-  .record::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--record); }
-  .record[aria-pressed=true] { color: var(--page); background: var(--record); border-color: var(--record); }
-  .record[aria-pressed=true]::before { background: var(--page); }
+  .record::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--record); }
+  .record[aria-pressed=true] { border-color: var(--record); }
+  .record[aria-pressed=true]::before { border-radius: 2px; width: 12px; height: 12px; }
 </style>
 </head>
 <body>
 <main>
   <canvas id="view" aria-label="The kitchen and the follower's belief at the current step"></canvas>
   <div class="transport">
-    <button class="play" id="play" aria-label="Play" title="Space"></button>
+    <button class="play" id="play" aria-label="Play" title="Play (Space)"></button>
+    <button class="record" id="record" aria-label="Record clip" aria-pressed="false" title="Record clip (R)"></button>
     <input id="slider" type="range" min="0" value="0" aria-label="Step" title="← and →">
     <span class="readout" id="readout"></span>
-    <button class="record" id="record" aria-pressed="false" title="R">Record clip</button>
   </div>
   <div class="controls">
     <label>Follower's Policy <select id="follower"></select></label>
@@ -82,11 +81,12 @@
     </select></label>
   </div>
 </main>
+<script src="simulator_data.js"></script>
 <script>
-const DATA = /*DATA*/null;
 
 // Logical size 1280x720 (16:9 for slides), drawn at 1.5x so clips are 1920x1080.
 const W = 1280, H = 720, SCALE = 1.5;
+const PIXEL_FONT = '"Press Start 2P", monospace';
 const FONT = '"Google Sans Flex", "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
 const C = {
   surface: "#18191d", floor: "#212226", tile: "#26272c", wall: "#2f3034", counter: "#3a3c43",
@@ -100,11 +100,6 @@ const FOLLOWERS = {
   "plan-blind": "plan-blind (no plan information)",
   "learned oracle": "learned oracle (told the true plan)",
   "belief-level": "belief-level (most likely plan and confidence)",
-};
-const PLAN_ROLES = {
-  "full cook": "fetches, grills and serves alone",
-  "prep cook": "fetches and grills, leaves serving",
-  "server": "waits at the grill and serves",
 };
 const TRAIL = 5;
 const ICONS = {
@@ -226,8 +221,13 @@ function drawKitchen(x0, y0, size) {
   DATA.background.forEach((row, r) => [...row].forEach((ch, c) => {
     const [x, y] = corner([r, c]);
     const border = r === 0 || c === 0 || r === rows - 1 || c === cols - 1;
-    ctx.fillStyle = ch === "." ? ((r + c) % 2 ? C.floor : C.tile) : border ? C.wall : C.counter;
+    ctx.fillStyle = ch === "." ? C.floor : border ? C.wall : C.counter;
     ctx.fillRect(x, y, size, size);
+    if (ch === ".") {
+      ctx.strokeStyle = C.tile;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(x + 0.5, y + 0.5, size - 1, size - 1);
+    }
   }));
 
   const px = size / 16;
@@ -239,7 +239,7 @@ function drawKitchen(x0, y0, size) {
     if (DATA.station_names[s] === "grill" && episode.grill_full[step]) {
       sprite(PATTY[2].rows, PATTY[2].colors, x + 4 * px, y + 4 * px, px);
     }
-    text(DATA.station_names[s], x + size / 2, y + size - 6, { size: 13, color: C.ink2, align: "center" });
+    text(DATA.station_names[s], x + size / 2, y + size - 8, { size: 13, color: C.ink2, align: "center" });
   });
 
   // Each agent's start cell keeps a dashed outline for the whole episode.
@@ -252,13 +252,11 @@ function drawKitchen(x0, y0, size) {
     ctx.setLineDash([]);
   }
 
-  // Dashed outline on the station the leader works at next.
+  // Solid outline on the station the leader works at next.
   const [tx, ty] = corner(DATA.station_cells[episode.target[step]]);
-  ctx.setLineDash([10, 6]);
   ctx.lineWidth = 3;
   ctx.strokeStyle = AGENT.leader.color;
-  ctx.strokeRect(tx + 2, ty + 2, size - 4, size - 4);
-  ctx.setLineDash([]);
+  ctx.strokeRect(tx + 1.5, ty + 1.5, size - 3, size - 3);
 
   const serveCell = DATA.station_cells[DATA.station_names.indexOf("serve")];
   for (const agent of episode.servers[step]) {
@@ -266,8 +264,15 @@ function drawKitchen(x0, y0, size) {
     ctx.lineWidth = 4;
     ctx.strokeStyle = C.served;
     ctx.strokeRect(x + 2, y + 2, size - 4, size - 4);
-    text("+1", x + size / 2, y - 10, { size: 22, weight: 700, color: AGENT[agent].color, align: "center" });
+    text("+1", x + size - 8, y + 22, { size: 18, weight: 700, color: AGENT[agent].color, align: "right" });
   }
+
+  // Burgers served so far, on the bottom wall.
+  ctx.font = `28px ${PIXEL_FONT}`;
+  ctx.fillStyle = C.served;
+  ctx.textAlign = "right";
+  ctx.textBaseline = "middle";
+  ctx.fillText(String(episode.served[step]), x0 + cols * size - 16, y0 + (rows - 0.5) * size + 2);
 
   for (const agent of ["leader", "follower"]) {
     const cells = episode[agent];
@@ -283,8 +288,12 @@ function drawKitchen(x0, y0, size) {
     ctx.globalAlpha = 1;
 
     const [x, y] = corner(cells[step]);
-    drawChef(agent, x + size * 0.1, y + size * 0.02, size * 0.8 / 16, episode[agent + "_held"][step]);
-    drawAction(episode[agent + "_action"][step], ...center(cells[step]), size, color);
+    const held = episode[agent + "_held"];
+    drawChef(agent, x + size * 0.18, y + size * 0.2, (size * 0.64) / 16, held[step]);
+    // Every interact that does something changes the agent's item.
+    const action = episode[agent + "_action"][step];
+    const acted = action !== DATA.interact || held[step] !== held[step - 1];
+    if (acted) drawAction(action, ...center(cells[step]), size, color);
   }
 }
 
@@ -301,7 +310,7 @@ function drawAction(action, x, y, size, color) {
   if (action === DATA.interact) {
     ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.arc(x, y, size * 0.47, 0, 2 * Math.PI);
+    ctx.arc(x, y, size * 0.42, 0, 2 * Math.PI);
     ctx.stroke();
     return;
   }
@@ -322,7 +331,6 @@ function drawPanel(x0, y0, width) {
   text(`β = ${beta} (leader rationality)`, x0, y0 + 32, { size: 16, color: C.ink2 });
   text(`ρ = ${rho} (per-step probability of changing plans)`, x0, y0 + 56, { size: 16, color: C.ink2 });
   text(`Episode ${Number(seed) + 1}, step ${step} of ${last()}`, x0, y0 + 92, { size: 16 });
-  text(`Burgers served: ${episode.served[step]}`, x0 + width, y0 + 92, { size: 16, align: "right", weight: 500 });
 
   drawBelief(x0, y0 + 136, width);
   drawLegend(x0, y0 + 432, width);
@@ -333,20 +341,17 @@ function drawBelief(x0, y0, width) {
   ctx.fillRect(x0, y0, width, 1);
   text("Follower's belief about the leader's plan", x0, y0 + 30, { size: 16, color: C.ink2 });
   const truePlan = episode.plan[step];
-  const barW = width - 64, barH = 10;
+  const barH = 10;
   DATA.plans.forEach((plan, i) => {
-    const y = y0 + 64 + i * 72;
+    const y = y0 + 72 + i * 64;
     const p = episode.belief[step][i];
     const isTrue = plan === truePlan;
     text(plan, x0, y, { size: 18, weight: isTrue ? 600 : 400 });
-    const nameW = ctx.measureText(plan).width;
-    text(PLAN_ROLES[plan], x0 + nameW + 10, y, { size: 14, color: C.ink2 });
-    if (isTrue) text("leader's plan", x0 + width, y, { size: 14, color: AGENT.leader.color, align: "right" });
+    text(p.toFixed(2), x0 + width, y, { size: 16, align: "right", weight: isTrue ? 600 : 400 });
     ctx.fillStyle = C.floor;
-    ctx.fillRect(x0, y + 14, barW, barH);
+    ctx.fillRect(x0, y + 12, width, barH);
     ctx.fillStyle = isTrue ? AGENT.leader.color : C.ink2;
-    ctx.fillRect(x0, y + 14, barW * p, barH);
-    text(p.toFixed(2), x0 + width, y + 24, { size: 16, align: "right", weight: 500 });
+    ctx.fillRect(x0, y + 12, width * p, barH);
   });
 }
 
@@ -355,17 +360,17 @@ function drawLegend(x0, y0, width) {
   ctx.fillRect(x0, y0, width, 1);
   const half = width / 2, rowH = 34;
   const items = [
-    [(x, y) => drawChef("leader", x, y - 14, 1.75, 0), "Leader, follows a hidden plan"],
-    [(x, y) => drawChef("follower", x, y - 14, 1.75, 0), "Follower, the learner"],
+    [(x, y) => drawChef("leader", x + 2, y - 14, 1.75, 0), "Leader"],
+    [(x, y) => drawChef("follower", x + 2, y - 14, 1.75, 0), "Follower"],
     [(x, y) => {
       dashed(AGENT.leader.color, [4, 3], 2); ctx.strokeRect(x, y - 8, 14, 16);
       dashed(AGENT.follower.color, [4, 3], 2); ctx.strokeRect(x + 16, y - 8, 14, 16);
-    }, "Start cells"],
-    [(x, y) => { dashed(AGENT.leader.color, [7, 4], 3); ctx.strokeRect(x + 1, y - 13, 26, 26); }, "Leader's next station"],
-    [(x, y) => { sprite(PATTY[1].rows, PATTY[1].colors, x, y - 4, 3.5); }, "Raw patty"],
-    [(x, y) => { sprite(PATTY[2].rows, PATTY[2].colors, x, y - 4, 3.5); }, "Cooked patty"],
-    [(x, y) => { ctx.setLineDash([]); ctx.lineWidth = 3; ctx.strokeStyle = C.ink2; ctx.beginPath(); ctx.arc(x + 14, y, 12, 0, 2 * Math.PI); ctx.stroke(); }, "Interact this step"],
-    [(x, y) => { ctx.fillStyle = C.ink2; ctx.beginPath(); ctx.moveTo(x + 24, y); ctx.lineTo(x + 8, y - 8); ctx.lineTo(x + 8, y + 8); ctx.fill(); }, "Move this step"],
+    }, "Initial cells"],
+    [(x, y) => { dashed(AGENT.leader.color, [], 3); ctx.strokeRect(x + 2, y - 12, 26, 24); }, "Leader's next station"],
+    [(x, y) => sprite(PATTY[1].rows, PATTY[1].colors, x + 1, y - 7, 3.5), "Raw patty"],
+    [(x, y) => sprite(PATTY[2].rows, PATTY[2].colors, x + 1, y - 7, 3.5), "Cooked patty"],
+    [(x, y) => { dashed(C.ink2, [], 3); ctx.beginPath(); ctx.arc(x + 15, y, 12, 0, 2 * Math.PI); ctx.stroke(); }, "Interaction"],
+    [(x, y) => { ctx.fillStyle = C.ink2; ctx.beginPath(); ctx.moveTo(x + 24, y); ctx.lineTo(x + 8, y - 8); ctx.lineTo(x + 8, y + 8); ctx.fill(); }, "Movement direction"],
   ];
   items.forEach(([mark, label], i) => {
     const x = x0 + (i % 2) * half, y = y0 + 34 + Math.floor(i / 2) * rowH;
@@ -421,7 +426,7 @@ function startRecording() {
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
   recorder.start();
-  $("record").textContent = "Stop recording";
+  $("record").setAttribute("aria-label", "Stop recording");
   $("record").setAttribute("aria-pressed", "true");
   draw();
   play();
@@ -431,7 +436,7 @@ function stopRecording() {
   if (!recorder) return;
   recorder.stop();
   recorder = null;
-  $("record").textContent = "Record clip";
+  $("record").setAttribute("aria-label", "Record clip");
   $("record").setAttribute("aria-pressed", "false");
 }
 
@@ -455,7 +460,7 @@ document.addEventListener("keydown", (e) => {
 
 load();
 // Redraw once the web font is in, since canvas text does not reflow; offline, the fallback stays.
-document.fonts.load(`500 16px ${FONT}`).then(draw, () => {});
+Promise.all([document.fonts.load(`500 16px ${FONT}`), document.fonts.load(`28px ${PIXEL_FONT}`)]).then(draw, () => {});
 </script>
 </body>
 </html>
