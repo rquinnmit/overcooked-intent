@@ -16,7 +16,9 @@ and act to maximize the team's reward.
   it: the fridge, the grill and the serve station.
 - **Burger**: a patty taken from the fridge, cooked on the grill and served at
   the serve station. Each burger served scores for the team.
-- **Episode**: a fixed horizon of H steps.
+- **Step**: one tick of the game, in which both agents act once.
+- **Episode**: a fixed horizon of H steps. Training budgets are counted in
+  episodes, never in steps.
 - **Plan-aware**: a follower, or the value-iteration Q-table, that is given
   the true plan. Notes written before 2026-12-03 call it the oracle.
 - **Belief**: the follower's posterior probability over the plan library,
