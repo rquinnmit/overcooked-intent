@@ -8,7 +8,7 @@
 
 **Status:** decided
 
-**Next:** design the full experiment (open choices below), after the 150-step switch of [decision 0009](0009-episode-length-150.md).
+**Next:** issue #13, which lists the open choices below for the researcher to decide.
 
 ## Situation
 
