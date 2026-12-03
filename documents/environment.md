@@ -264,7 +264,8 @@ Google DeepMind's site) and Google Sans Flex. Each 1280×720 frame shows:
   follower, β or ρ, so a clip needs its caption on the slide.
 - **Belief**: one bar per plan; the true plan's bar is in the leader's colour,
   and under ρ > 0 the highlight moves when the plan switches.
-- **Legend** for the chefs, initial cells, target outline, items and actions.
+- **Legend** for the chefs, initial cells, target outline, items, cooking
+  marks and actions.
 
 The canvas is centred on the page. Below it are play and pause (Space), a
 round **Record clip** button (R) and a step slider (← and →), then menus for the follower's

@@ -41,6 +41,11 @@ def interact(station, held, grill, cook_time):
     return held, grill, False
 
 
+def grill_states(cook_time):
+    """How many values the grill takes: empty, ready, and each count of steps left."""
+    return READY + cook_time + 1
+
+
 def tick(grill):
     """The grill one step later: a cooking patty has one step fewer left."""
     return grill - 1 if grill > READY else grill

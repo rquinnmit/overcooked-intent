@@ -21,7 +21,7 @@ from intent_rl.gridworld import GridworldEnv
 from intent_rl.leader import PLANS
 
 # Observation layout: follower row/col, leader row/col, follower item, leader item,
-# grill full, leader's last action.
+# grill state, leader's last action.
 FOLLOWER_START = (5, 4)
 LEADER_START = (5, 1)
 TO_FRIDGE = (
@@ -252,7 +252,7 @@ def test_consistency_bonus_moves_its_target_along_the_follower_role():
     # Taking a patty at (1, 1) puts the grill 1 step away; (1, 2) is beside it.
     assert rewards == [B] * 7 + [-B, B]
     rewards = [env.step(a)[1] for a in (INTERACT, INTERACT)]
-    # Loading leaves the grill full, so the target stays the grill; taking the cooked
+    # Loading leaves a patty on the grill, so the target stays the grill; taking the cooked
     # patty moves it to serve, 5 steps away.
     assert rewards == [0.0, -5 * B]
 

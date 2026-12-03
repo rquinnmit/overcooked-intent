@@ -91,6 +91,7 @@ if __name__ == "__main__":
         "stay": STAY,
         "interact": INTERACT,
         "ready": READY,
+        "cook_time": COOK_TIME,
         "plans": PLANS,
         "followers": [*LEARNED, *SHOWN_RULES],
         "betas": [f"{b:g}" for b in BETAS],

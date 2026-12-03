@@ -99,6 +99,17 @@ def test_full_cook_serves_alone_along_shortest_paths(seed):
     assert {b - a for a, b in pairwise(served)} <= {16, 18}
 
 
+@pytest.mark.parametrize("seed", range(6))
+def test_full_cook_waits_three_steps_for_its_patty(seed):
+    # The same route as with instant cooking, but the patty is taken 3 steps after
+    # loading instead of 1: each burger takes 2 steps longer.
+    env = make_env(beta=30.0, rho=0.0, cook_time=3)
+    env.reset(seed=seed, options={"plan": "full cook"})
+    served = [t + 1 for t in range(60) if env.step(STAY)[1] > 0]
+    assert served[0] in (16, 18)
+    assert {b - a for a, b in pairwise(served)} <= {18, 20}
+
+
 def test_prep_cook_loads_the_grill_then_waits_beside_it_with_a_second_patty():
     observations, rewards = run(make_env(beta=30.0, rho=0.0), "prep cook", 40)
     assert sum(rewards) == 0

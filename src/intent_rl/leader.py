@@ -56,7 +56,7 @@ class Leader:
         if rng.random() < self.rho:
             others = [p for p in PLANS if p != self.plan]
             self.plan = others[rng.integers(len(others))]
-        # Chosen from the state before this step; the follower's interact may change the grill.
+        # Chosen before the grill's countdown and the follower's interact change the grill.
         self.current_target = target(self.plan, held, grill)
         probs = self.action_probabilities(self.plan, cell, held, grill)
         return int(rng.choice(N_ACTIONS, p=probs))

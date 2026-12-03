@@ -18,6 +18,7 @@ from intent_rl.grid import (
     READY,
     STATION_CHARS,
     Layout,
+    grill_states,
     interact,
     tick,
 )
@@ -50,7 +51,7 @@ class GridworldEnv(gym.Env):
         n_items = len(ITEMS)
         self.observation_space = spaces.MultiDiscrete(
             [self.layout.size] * 4
-            + [n_items, n_items, READY + cook_time + 1, NO_ACTION + 1]
+            + [n_items, n_items, grill_states(cook_time), NO_ACTION + 1]
         )
         self.action_space = spaces.Discrete(N_ACTIONS)
 
@@ -94,8 +95,6 @@ class GridworldEnv(gym.Env):
         else:
             reward -= self.collision_penalty
         self.leader_action = leader_action
-        # The grill counts down, then the follower's interact resolves before the leader's,
-        # which acts only at its target.
         self.grill = tick(self.grill)
         if action == INTERACT:
             station = self.layout.station_beside(self.follower_cell)
