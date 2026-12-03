@@ -23,4 +23,4 @@ The environment became a burger kitchen on 2026-12-03 ([decision 0001](decisions
 
 ## Decisions waiting on the researcher
 
-- None.
+- What the kitchen experiment measures: primary question, swept and fixed variables, and whether the consistency bonus is a training aid or an axis (issue #10). Blocks every kitchen rerun.
