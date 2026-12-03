@@ -120,19 +120,19 @@ def summary(rows):
 
 def plot(episodes, table):
     fig, (left, right) = plt.subplots(1, 2, figsize=(10, 3.6))
-    colors = {"QMDP": "#1f5fa8", "plan-blind": "#9bbbe0"}
-    width = 0.35
+    colors = {"QMDP": "#257de0", "plan-blind": "#f47230"}
+    width = 0.34
     for i, follower in enumerate(FOLLOWERS_UNDER_TEST):
         rows = table.xs(follower, level="follower").loc[list(CONDITIONS)]
-        x = np.arange(len(CONDITIONS)) + (i - 0.5) * width
-        left.bar(
+        x = np.arange(len(CONDITIONS)) + (i - 0.5) * (width + 0.02)
+        left.bar(x, rows.burgers, width, color=colors[follower], label=follower)
+        left.errorbar(
             x,
             rows.burgers,
-            width,
             yerr=1.96 * rows.burgers_se,
+            fmt="none",
+            ecolor="0.2",
             capsize=3,
-            color=colors[follower],
-            label=follower,
         )
         switched = episodes[
             (episodes.condition == "switch-in") & (episodes.follower == follower)
@@ -146,17 +146,24 @@ def plot(episodes, table):
             yerr=1.96 * binned.sem(),
             color=colors[follower],
             marker="o",
-            markersize=4,
+            markersize=5,
             capsize=3,
             linewidth=2,
             label=follower,
         )
+    whole = table.loc["whole episode"]
+    if (whole.share_zero == 1).all():
+        left.text(
+            0, 0.3, "0 burgers in\nevery episode", ha="center", va="bottom", color="0.3"
+        )
     left.axhline(LONG_ROUTE, color="0.4", linestyle="--", linewidth=1)
-    left.text(1.45, LONG_ROUTE, "long route", va="bottom", ha="right", color="0.4")
+    left.text(-0.5, LONG_ROUTE + 0.1, "long route", va="bottom", color="0.4")
     left.set_xticks(
         range(len(CONDITIONS)), ["Saboteur all episode", "Switches into sabotage"]
     )
+    left.set_xlim(-0.6, 1.6)
     left.set_ylabel("Burgers per episode")
+    left.legend(frameon=False, loc="upper left", bbox_to_anchor=(0, 0.9))
     steps = np.arange(0, 150)
     right.plot(
         steps,
@@ -170,6 +177,7 @@ def plot(episodes, table):
     right.set_ylabel("Burgers after the switch")
     for ax in (left, right):
         ax.grid(color="0.9", axis="y")
+        ax.set_axisbelow(True)
         ax.spines[["top", "right"]].set_visible(False)
     right.legend(frameon=False)
     fig.tight_layout()

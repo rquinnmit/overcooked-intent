@@ -1,0 +1,9 @@
+(5, 1) {'full cook': ('right', 11.27, 0.0), 'prep cook': ('right', 11.7, 0.0), 'server': ('up', 10.98, 0.11)} blind: down
+(4, 1) {'full cook': ('down', 11.27, 0.074), 'prep cook': ('down', 11.7, 0.108), 'server': ('up', 11.09, 0.111)} blind: down
+(3, 1) {'full cook': ('down', 11.2, 0.004), 'prep cook': ('down', 11.59, 0.115), 'server': ('up', 11.2, 0.112)} blind: down
+(2, 1) {'full cook': ('down', 11.2, 0.0), 'prep cook': ('down', 11.47, 0.115), 'server': ('up', 11.32, 0.113)} blind: down
+(5, 2) {'full cook': ('right', 11.27, 0.0), 'prep cook': ('right', 11.7, 0.0), 'server': ('left', 10.87, 0.109)} blind: left
+P(leader action | plan) at (1,2), empty, grill empty:
+full cook {'up': np.float64(0.007), 'down': np.float64(0.007), 'left': np.float64(0.974), 'right': np.float64(0.0), 'stay': np.float64(0.007), 'interact': np.float64(0.007)}
+prep cook {'up': np.float64(0.007), 'down': np.float64(0.007), 'left': np.float64(0.974), 'right': np.float64(0.0), 'stay': np.float64(0.007), 'interact': np.float64(0.007)}
+server {'up': np.float64(0.007), 'down': np.float64(0.007), 'left': np.float64(0.0), 'right': np.float64(0.0), 'stay': np.float64(0.007), 'interact': np.float64(0.98)}

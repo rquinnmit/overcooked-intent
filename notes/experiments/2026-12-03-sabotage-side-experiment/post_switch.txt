@@ -1,0 +1,14 @@
+QMDP: 513 burgers after the switch in 1000 episodes
+  served within 10 steps of the switch: 0.827
+  served within 20 steps of the switch: 1.000
+  served within 30 steps of the switch: 1.000
+  served within 50 steps of the switch: 1.000
+  delay quantiles 50/90/99 %: [ 5. 10. 11.], max 11
+  before the switch: 7863 burgers in 75560 steps = 15.61 per 150 steps
+plan-blind: 431 burgers after the switch in 1000 episodes
+  served within 10 steps of the switch: 0.891
+  served within 20 steps of the switch: 1.000
+  served within 30 steps of the switch: 1.000
+  served within 50 steps of the switch: 1.000
+  delay quantiles 50/90/99 %: [ 5. 10. 10.], max 10
+  before the switch: 5406 burgers in 75560 steps = 10.73 per 150 steps
