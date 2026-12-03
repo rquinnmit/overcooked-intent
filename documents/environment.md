@@ -123,8 +123,7 @@ with a different plan drawn uniformly from the rest of the library. The plan
 otherwise persists for the whole episode.
 
 The plan is sampled uniformly at the start of each episode. β and ρ are fixed
-within an experiment and swept across experiments over β ∈ {2, 5, 10} and
-ρ ∈ {0, 0.02, 0.1}.
+within an experiment and swept across experiments (Measurements).
 
 ## Reward
 
@@ -228,7 +227,7 @@ act on the plan-aware value-iteration Q-table, so no training noise enters
 
 - **Plan-aware**: greedy under the leader's true plan.
 - **Bayesian**: the QMDP rule on the exact filter's belief.
-- **Plan-blind**: the QMDP rule with the belief fixed at 1/3 per plan.
+- **Plan-blind**: the plan-blind rule (Learner and decision rules).
 
 The sweep is β ∈ {1, 1.5, 2, 5} × ρ ∈ {0, 0.02, 0.05, 0.1}
 (`notes/decisions/0007-sweep-grid.md`). Within each setting, the study reports
@@ -251,7 +250,7 @@ combination of the three main followers (plan-aware, QMDP and plan-blind, see
 Measurements), plan, β and ρ of the sweep, and five episode seeds, and writes
 them to `figures/simulator_data.js`, which the page `figures/simulator.html`
 loads; the two files must stay side by side. No follower is trained, so the
-export takes minutes. The page cannot simulate new parameters, because each β
+export takes under a minute. The page cannot simulate new parameters, because each β
 and ρ needs its own value-iteration Q-table.
 
 The recording reads only public environment state, so `GridworldEnv.render()`

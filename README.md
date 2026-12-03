@@ -22,5 +22,5 @@ uv run python experiments/plan_conditioned_behaviour.py  # saves figures/plan_co
 The slow test in `tests/test_learning.py` checks the secondary learned followers:
 the learned plan-aware follower must reach at least 95 % of the value-iteration
 plan-aware follower's burgers served per episode at β = 5, ρ = 0. On the kitchen it
-fails: 8.425 against 10.615 burgers (0.79) on 2026-12-03, and 0.70–0.76 with instant
-cooking (`notes/experiments/2026-12-03-kitchen-budget`).
+fails: 8.425 against 10.615 burgers (0.79) on 2026-12-03 (`notes/log/2026-12-03.md`),
+and 0.70–0.76 with instant cooking (`notes/experiments/2026-12-03-kitchen-budget`).

@@ -4,7 +4,7 @@
 
 - Kitchen, cooking time 3, value-iteration followers: β and ρ each change how much of the plan's value QMDP recovers, from 0.995 at β = 5, ρ = 0 to 0.494 at β = 2, ρ = 0.1; the value of plan information is 0.018–3.72 burgers per episode ([kitchen-value-of-inference](experiments/2026-12-03-kitchen-value-of-inference/README.md)).
 
-The environment became a burger kitchen on 2026-12-03 ([decision 0001](decisions/0001-kitchen-environment.md)). The results below are from the station-completion environment and are superseded; kitchen results are pending ([kitchen-budget](experiments/2026-12-03-kitchen-budget/README.md)).
+The environment became a burger kitchen on 2026-12-03 ([decision 0001](decisions/0001-kitchen-environment.md)). The kitchen result is the first bullet; the bullets after it are from the station-completion environment and are superseded.
 
 - Value of inference: belief-level reaches 0.84–0.94 of the value-iteration oracle against 0.46–0.76 for plan-blind at ρ ≤ 0.02; at ρ = 0.1 the two are within 0.06 of each other at every β ([value-of-inference](experiments/2026-12-02-value-of-inference/README.md)).
 - Decision rules on the value-iteration Q-table: the most-likely-plan and QMDP rules reach 0.973–0.992 of the oracle at every β and ρ, above every learned follower ([decision-rules](experiments/2026-12-02-decision-rules/README.md)).

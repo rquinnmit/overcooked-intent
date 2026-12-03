@@ -50,37 +50,29 @@ def scores(beta, rho, episodes):
     q = PlanAwareQ(env.layout, beta, rho)
     seeds = range(EVAL_SEED * 10**6, EVAL_SEED * 10**6 + episodes)
     return [
-        (beta, rho, name, seed, served(env, lambda env, act=act: act(q, env), seed))
+        (beta, rho, name, seed, served(env, lambda world, act=act: act(q, world), seed))
         for name, act in FOLLOWERS.items()
         for seed in seeds
     ]
 
 
-def summary(setting):
+def summary(episodes):
     """Value of plan information with its paired standard error; fraction with a bootstrap interval."""
-    by = setting.pivot(index="seed", columns="follower", values="served")
-    gain, gap = (
-        (by["QMDP"] - by["plan-blind"]).values,
-        (by["plan-aware"] - by["plan-blind"]).values,
-    )
+    served = episodes.pivot(index="seed", columns="follower", values="served")
+    recovered = (served["QMDP"] - served["plan-blind"]).values
+    gap = (served["plan-aware"] - served["plan-blind"]).values
     gap_se = gap.std(ddof=1) / np.sqrt(len(gap))
+    row = {**served.mean().to_dict(), "gap": gap.mean(), "gap_se": gap_se}
+    row |= dict.fromkeys(["fraction", "fraction_low", "fraction_high"], float("nan"))
+    if gap.mean() - 1.96 * gap_se <= 0:
+        return pd.Series(row)
     resampled = np.random.default_rng(0).integers(len(gap), size=(BOOTSTRAP, len(gap)))
-    with np.errstate(
-        invalid="ignore", divide="ignore"
-    ):  # a resample whose gap is 0 leaves the interval undefined
-        fractions = gain[resampled].mean(axis=1) / gap[resampled].mean(axis=1)
-    resolved = gap.mean() - 1.96 * gap_se > 0
-    nan = float("nan")
-    return pd.Series(
-        {
-            **by.mean().to_dict(),
-            "gap": gap.mean(),
-            "gap_se": gap_se,
-            "fraction": gain.mean() / gap.mean() if resolved else nan,
-            "fraction_low": np.percentile(fractions, 2.5) if resolved else nan,
-            "fraction_high": np.percentile(fractions, 97.5) if resolved else nan,
-        }
-    )
+    # A resample whose gap is 0 leaves the interval undefined (NaN).
+    with np.errstate(invalid="ignore", divide="ignore"):
+        fractions = recovered[resampled].mean(axis=1) / gap[resampled].mean(axis=1)
+    row["fraction"] = recovered.mean() / gap.mean()
+    row["fraction_low"], row["fraction_high"] = np.percentile(fractions, [2.5, 97.5])
+    return pd.Series(row)
 
 
 def plot(table):
@@ -124,12 +116,12 @@ if __name__ == "__main__":
     args = parser.parse_args()
     settings = [(beta, rho, args.eval) for beta, rho in itertools.product(BETAS, RHOS)]
     with Pool() as pool:
-        rows = [row for setting in pool.starmap(scores, settings) for row in setting]
+        rows = [row for part in pool.starmap(scores, settings) for row in part]
     episodes = pd.DataFrame(rows, columns=["beta", "rho", "follower", "seed", "served"])
     TABLE.parent.mkdir(exist_ok=True)
     episodes.to_csv(TABLE, index=False)
     table = pd.DataFrame(
-        {setting: summary(rows) for setting, rows in episodes.groupby(["beta", "rho"])}
+        {key: summary(group) for key, group in episodes.groupby(["beta", "rho"])}
     ).T
     print(table.round(3).to_string())
     plot(table)

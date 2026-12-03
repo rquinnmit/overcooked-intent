@@ -41,6 +41,10 @@ Fails the success criterion at both budgets. Scores mostly fall from 100k to 300
 
 ## Failed attempts
 
+## Addendum 2026-12-03
+
+The Q-learning measurement moved from `experiments/value_of_inference.py` to `experiments/learned_followers.py` (issue #11), so this note's script now finds `LEARNED`, `VALUE_ITERATION` and `score` there; change its import to rerun it.
+
 Provenance: Claude Opus 5.5 (agent), 2026-12-03, branch `kitchen`, draft.
 
 ## Addendum 2026-12-03: losses by plan

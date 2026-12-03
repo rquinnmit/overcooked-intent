@@ -3,8 +3,8 @@
 Trains the learned plan-aware, plan-blind and belief-level followers by Q-learning for each beta and
 rho and training seed on the default reward, runs the most-likely-plan and QMDP rules on the
 value-iteration Q-table, and reports their burgers served per episode as a fraction of the
-value-iteration plan-aware follower's score, over the same seeded evaluation episodes. The printed table gives the mean and standard deviation over training seeds. --followers
-recomputes only the named followers and keeps the other rows of the saved table.
+value-iteration plan-aware follower's score, over the same seeded evaluation episodes. The
+printed table gives the mean and standard deviation over training seeds. --followers recomputes only the named followers and keeps the other rows of the saved table.
 
 Usage: uv run python experiments/learned_followers.py [--episodes 300000] [--eval 1000]
        [--followers NAME ...]
@@ -43,13 +43,13 @@ def train_learned(follower, beta, rho, episodes, seed):
     return train(LEARNED[follower](GridworldEnv(beta=beta, rho=rho)), episodes, seed)
 
 
-def followers(beta, rho, tables, rules=RULES):
+def followers(beta, rho, tables):
     """(env, policy) for each rule and each learned follower, given its Q-table by name."""
     env = GridworldEnv(beta=beta, rho=rho)
     plan_aware = PlanAwareQ(env.layout, beta, rho)
     shown = {
         name: (env, lambda observation, rule=rule: rule(plan_aware, env))
-        for name, rule in rules.items()
+        for name, rule in RULES.items()
     }
     for name, wrapper in LEARNED.items():
         shown[name] = (wrapper(GridworldEnv(beta=beta, rho=rho)), greedy(tables[name]))

@@ -41,6 +41,10 @@ The per-visit learning rate meets the 95 % tolerance at β = 5, ρ = 0. The 100k
 - Constant α ∈ {0.1, 0.3} up to 200k episodes: does not reach 95 % reliably and is not monotonic in budget.
 - Final ε = 0.01 with the per-visit rate (100k, seed 0): 73.475 stations, 94.8 % (from the failing test's assertion message, not saved).
 
+## Addendum 2026-12-03
+
+The Q-learning measurement moved from `experiments/value_of_inference.py` to `experiments/learned_followers.py` (issue #11), so this note's script now finds `score` there; change its import to rerun it.
+
 Provenance: Claude Opus 5.5 (agent), 2026-12-02, commits `8217679`–`bfbe75e`, draft.
 
 ## Addendum 2026-12-03: superseded
