@@ -26,4 +26,8 @@ The researcher, in the selection dialog: "Make 150 the standard."
 
 Results at 150 steps differ from those at 100 and 200 in a way the horizon check does not predict.
 
+## Addendum 2026-12-03
+
+Implemented on branch `horizon-150`: `GridworldEnv`'s default horizon is 150, and every kitchen measurement was rerun ([rerun-150-steps](../experiments/2026-12-03-rerun-150-steps/README.md)). The 100-step outputs are kept with the suffix `_h100`.
+
 Provenance: Claude Opus 5.5 (agent), 2026-12-03, commit `c498591`, draft.

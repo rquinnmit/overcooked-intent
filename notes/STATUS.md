@@ -2,7 +2,7 @@
 
 ## Best current results
 
-- Kitchen, cooking time 3, value-iteration followers: β and ρ each change how much of the plan's value QMDP recovers, from 0.995 at β = 5, ρ = 0 to 0.551 at β = 1, ρ = 0.02, though not monotonically in every row (belief conditioned on the leader's actions and interact outcomes); the value of plan information is 0.018–3.72 burgers per episode ([kitchen-value-of-inference](experiments/2026-12-03-kitchen-value-of-inference/README.md)).
+- Kitchen, 150-step episodes, cooking time 3, value-iteration followers, belief conditioned on the leader's actions and interact outcomes: β and ρ each change how much of the plan's value QMDP recovers, from 0.998 at β = 5, ρ = 0 to 0.610 at β = 1.5, ρ = 0.05 (0.359 at β = 1, ρ = 0.1, with a wide interval), not monotonically in every row; the value of plan information is 0.064–6.118 burgers per episode ([rerun-150-steps](experiments/2026-12-03-rerun-150-steps/README.md); the 100-step runs in [kitchen-value-of-inference](experiments/2026-12-03-kitchen-value-of-inference/README.md) reach the same conclusions).
 
 The environment became a burger kitchen on 2026-12-03 ([decision 0001](decisions/0001-kitchen-environment.md)). The kitchen result is the first bullet; the bullets after it are from the station-completion environment and are superseded.
 
@@ -22,8 +22,8 @@ The environment became a burger kitchen on 2026-12-03 ([decision 0001](decisions
 
 - Issue #10 is settled. The study sweeps β ∈ {1, 1.5, 2, 5} × ρ ∈ {0, 0.02, 0.05, 0.1} ([decision 0007](decisions/0007-sweep-grid.md)) with three value-iteration followers: plan-aware, Bayesian (QMDP) and plan-blind (QMDP with the belief at the prior) ([decision 0006](decisions/0006-qmdp-followers.md)). It reports the fraction recovered by inference and the value of plan information ([decision 0008](decisions/0008-measures.md)). A scratch estimate puts the informative region at β ≈ 1–2, ρ ≈ 0.02–0.1 ([sweep-range](experiments/2026-12-03-sweep-range/README.md)).
 - Issues #11 (plan-blind follower, main measurement) and #12 (simulator page with the three followers) are merged into main (`8f24212`).
-- Episodes become 150 steps ([decision 0009](decisions/0009-episode-length-150.md)); not yet implemented, and every result above uses 100.
-- Planned figure (researcher's choice): one panel of burgers served against value-iteration iterations, with one curve per β ∈ {1, 1.5, 2, 5} at ρ = 0, beside the Bellman residual on a log scale. Proposed by the agent, not yet confirmed: raw burgers per episode, QMDP follower. A scratch check at β = 5, ρ = 0 found the score flat from about 20 iterations while the values need about 1000 to converge (log of 2026-12-03).
+- Episodes are 150 steps ([decision 0009](decisions/0009-episode-length-150.md)); every kitchen measurement was rerun at 150 ([rerun-150-steps](experiments/2026-12-03-rerun-150-steps/README.md)).
+- The value-iteration figure is built (`figures/value_iteration.png`, `experiments/value_iteration_curve.py`): scores jump between 5 and 15 iterations and are within 0.06 of final from 50, while the residual needs about 1000 iterations. It plots raw burgers for QMDP, the agent's proposal, not yet confirmed.
 - Side experiment ([decision 0010](decisions/0010-sabotage-side-experiment.md)): a hidden saboteur outside the belief's library; the follower knows only the three plans. A quick check found QMDP and plan-blind serve 0 burgers at β = 5 ([sabotage-check](experiments/2026-12-03-sabotage-check/README.md)). Its design is open.
 - One reward, +1 per burger served ([decision 0003](decisions/0003-single-reward.md)); cooking time 3 steps ([decision 0005](decisions/0005-cooking-time.md)). The kitchen-budget and kitchen-learning-fixes results used instant cooking and learned followers, which are now secondary.
 

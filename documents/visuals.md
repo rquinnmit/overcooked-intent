@@ -2,7 +2,7 @@
 
 This document records which figures the kitchen study plans to show, why each one is there, and who decided what. The study and its terms are defined in `environment.md`. Decisions are the researcher's; ideas the agent proposed that the researcher has not confirmed are marked as proposals.
 
-The example figures in `figures/drafts/` come from `figures/drafts/make_drafts.py`, run on 2026-12-03 at commit `537916a` with 100-step episodes. Final figures will use 150-step episodes (decision 0009, `notes/decisions/0009-episode-length-150.md`), so the examples show each figure's form, not its final numbers.
+The example figures in `figures/drafts/` come from `figures/drafts/make_drafts.py`, regenerated on 2026-12-03 with 150-step episodes (decision 0009, `notes/decisions/0009-episode-length-150.md`). They show each figure's intended form; a figure becomes final when a script in `experiments/` produces it.
 
 ## What the figures must do
 
@@ -23,7 +23,7 @@ The figures are chosen so that a reader can:
 | 5 | Raw scores of the three followers | trust | proposed as essential | `figures/drafts/5_raw_scores.png` |
 | 6 | Fraction recovered and value of plan information against ρ | trust | exists | `figures/value_of_inference.png` |
 | 7 | Belief recovery after a plan switch | why | proposed as essential | `figures/drafts/6_belief_recovery.png` |
-| 8 | Score against value-iteration iterations | why (the planner) | chosen by the researcher | `figures/drafts/7_value_iteration.png` |
+| 8 | Score against value-iteration iterations | why (the planner) | chosen by the researcher; built | `figures/value_iteration.png` |
 | 9 | Burgers served over an episode | why | proposed, optional | `figures/drafts/8_cumulative_burgers.png` |
 | 10 | Value of knowing the plan, by kitchen cell | why | proposed, optional | `figures/drafts/9_information_map.png` |
 
@@ -53,7 +53,7 @@ The belief on the leader's new plan, averaged over every switch followed by at l
 
 Chosen by the researcher on 2026-12-03: one panel of burgers per episode against value-iteration iterations, with one curve per β ∈ {1, 1.5, 2, 5} at ρ = 0, beside a second panel with the Bellman residual (the largest change in Q per iteration) on a log scale. Two panels, never two y-axes on one plot.
 
-The researcher asked whether the score curve would be linear. A check at β = 5, ρ = 0 (log of 2026-12-03) found a step instead: 0.95 burgers after 1 iteration, 5.30 after 10, 10.38 after 15, and flat from about 20 on, while the residual needs about 1000 iterations to fall below 1e-4. After k iterations the follower plans k steps ahead, and one burger takes about 10–15 steps, so the greedy policy is nearly optimal once the lookahead covers a burger cycle. The example figure shows the same step for all four β.
+The researcher asked whether the score curve would be linear. A check at β = 5, ρ = 0 (log of 2026-12-03) found a step instead: 0.95 burgers after 1 iteration, 5.30 after 10, 10.38 after 15, and flat from about 20 on, while the residual needs about 1000 iterations to fall below 1e-4. After k iterations the follower plans k steps ahead, and one burger takes about 10–15 steps, so the greedy policy is nearly optimal once the lookahead covers a burger cycle. The built figure (`experiments/value_iteration_curve.py`, 150-step episodes, 500 episodes per checkpoint) shows the same step for all four β: scores jump between 5 and 15 iterations and are within 0.06 burgers of their final values from 50 iterations on, while the residual needs about 1000 iterations to fall below 1e-4.
 
 Proposals for this figure, not confirmed: plot raw burgers per episode rather than a fraction of the converged score, and plot the QMDP follower, which stayed within 0.08 burgers of plan-aware at every checkpoint in the check.
 
