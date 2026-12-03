@@ -1,4 +1,4 @@
-# Learning Collaborative Policies from Uncertain Intentions
+# Overcooked-Intent: learning collaborative policies from uncertain intentions
 
 The environment is specified in `documents/environment.md`.
 

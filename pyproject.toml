@@ -1,5 +1,5 @@
 [project]
-name = "intent-rl"
+name = "overcooked-intent"
 version = "0.1.0"
 description = "Learning collaborative policies from uncertain intentions"
 readme = "README.md"
