@@ -208,6 +208,14 @@ depend on.
 
 ## Measurements
 
+The study assumes the Bayesian belief and asks which environment factors make
+it pay off (researcher's decision of 2026-12-03,
+`notes/decisions/0002-environment-factors-framing.md`). The plan-blind and
+plan-aware followers are references within each setting, and the proposed
+primary measure is the fraction of the gap between them that the Bayesian
+follower closes. The items below predate that decision; which of them stay,
+and in what form, is open in issue #10.
+
 1. **Value of inference**: burgers served per episode, as a fraction of
    the plan-aware follower's score, for each follower and decision rule, across β and ρ. Plan-blind versus belief-based shows what inference gains.
    Belief-based versus plan-aware shows what uncertainty costs.
