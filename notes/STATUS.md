@@ -29,4 +29,4 @@ The environment became a burger kitchen on 2026-12-03 ([decision 0001](decisions
 
 ## Decisions waiting on the researcher
 
-- Deleting the leftovers of the discarded decision 0004: two comments on issues #9 and #10, the local branch `cook-time` and its stash.
+- Final figure selection, including whether a simulator clip replaces the static belief plot and whether figure 8 keeps raw QMDP scores ([visuals](../documents/visuals.md)).
