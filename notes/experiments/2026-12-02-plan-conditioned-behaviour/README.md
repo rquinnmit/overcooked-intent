@@ -46,3 +46,7 @@ Under nearest-first and specialist, the value-iteration oracle steps right twice
 - One episode per plan shows that the behaviour can differ, not how often or how much.
 
 Provenance: Claude Opus 5.5 (agent), 2026-12-02, code at `f580c8d`; draft.
+
+## Addendum 2026-12-03: superseded
+
+These results are from the station-completion environment, which the burger kitchen replaced on 2026-12-03 ([decision 0001](../../decisions/0001-kitchen-environment.md)). They do not describe the current environment.

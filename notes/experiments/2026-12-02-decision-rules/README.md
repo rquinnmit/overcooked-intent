@@ -44,3 +44,7 @@ Fraction of the value-iteration oracle's stations per episode, from [table.txt](
 - QMDP is below the most-likely-plan rule at ρ = 0 for β = 5 (0.976 vs 0.989) and β = 10 (0.975 vs 0.992), and above it at ρ = 0.1 for β = 5 (0.983 vs 0.973). Unexplained. Evaluation noise is not measured (one evaluation seed), so differences of about 0.01 between the rules may be noise.
 
 Provenance: Claude Opus 5.5 (agent), 2026-12-02, code at `3722386` plus the uncommitted issue #7 changes, committed with this note; draft.
+
+## Addendum 2026-12-03: superseded
+
+These results are from the station-completion environment, which the burger kitchen replaced on 2026-12-03 ([decision 0001](../../decisions/0001-kitchen-environment.md)). They do not describe the current environment.

@@ -42,3 +42,7 @@ The per-visit learning rate meets the 95 % tolerance at β = 5, ρ = 0. The 100k
 - Final ε = 0.01 with the per-visit rate (100k, seed 0): 73.475 stations, 94.8 % (from the failing test's assertion message, not saved).
 
 Provenance: Claude Opus 5.5 (agent), 2026-12-02, commits `8217679`–`bfbe75e`, draft.
+
+## Addendum 2026-12-03: superseded
+
+These results are from the station-completion environment, which the burger kitchen replaced on 2026-12-03 ([decision 0001](../../decisions/0001-kitchen-environment.md)). They do not describe the current environment.

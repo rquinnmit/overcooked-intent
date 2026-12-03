@@ -53,3 +53,7 @@ Against the plan's criterion (a gap counts when it exceeds the larger of the two
 Three seeds give a rough estimate of the standard deviation, so gaps near the criterion (β = 10, ρ = 0.1; β = 5, ρ = 0.02 oracle vs belief-level) are weak evidence either way.
 
 Provenance: Claude Opus 5.5 (agent), 2026-12-02, code at `2c18947` plus the uncommitted seed changes to `experiments/value_of_inference.py`, committed with this note; draft.
+
+## Addendum 2026-12-03: superseded
+
+These results are from the station-completion environment, which the burger kitchen replaced on 2026-12-03 ([decision 0001](../../decisions/0001-kitchen-environment.md)). They do not describe the current environment.
