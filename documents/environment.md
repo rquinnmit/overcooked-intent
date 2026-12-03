@@ -123,8 +123,7 @@ with a different plan drawn uniformly from the rest of the library. The plan
 otherwise persists for the whole episode.
 
 The plan is sampled uniformly at the start of each episode. β and ρ are fixed
-within an experiment and swept across experiments over β ∈ {2, 5, 10} and
-ρ ∈ {0, 0.02, 0.1}.
+within an experiment and swept across experiments (Measurements).
 
 ## Reward
 
@@ -207,14 +206,16 @@ objective rather than for exactly H steps. Its state is the observation
 without the leader's last action, which the leader's next action does not
 depend on.
 
-- **Plan-aware, plan-blind and belief-level followers**: each is a Q-table
-  trained on its wrapper's observation.
+- **Learned plan-aware, plan-blind and belief-level followers** (secondary):
+  each is a Q-table trained on its wrapper's observation.
 - **Most-likely-plan rule**: act greedily on the plan-aware Q-table, using the
   most likely plan.
 - **QMDP rule**: choose the action that maximizes Σ_p b(p) Q(s, a, p), using
   the plan-aware Q-table. QMDP never chooses to wait in order to learn more about
   the plan. The belief-level follower is the condition that can learn to
   wait.
+- **Plan-blind rule**: the QMDP rule with the belief fixed at 1/3 per plan.
+  The main results' plan-blind follower is this rule, not the learned one.
 
 ## Measurements
 
@@ -226,7 +227,7 @@ act on the plan-aware value-iteration Q-table, so no training noise enters
 
 - **Plan-aware**: greedy under the leader's true plan.
 - **Bayesian**: the QMDP rule on the exact filter's belief.
-- **Plan-blind**: the QMDP rule with the belief fixed at 1/3 per plan.
+- **Plan-blind**: the plan-blind rule (Learner and decision rules).
 
 The sweep is β ∈ {1, 1.5, 2, 5} × ρ ∈ {0, 0.02, 0.05, 0.1}
 (`notes/decisions/0007-sweep-grid.md`). Within each setting, the study reports
@@ -244,14 +245,13 @@ not main results.
 ## Visualization
 
 An interactive page plays recorded episodes one at a time, and clips from it go
-into the presentation. `experiments/simulator.py` trains the learned followers
-(one training seed, as in the measurements), runs one episode for every
-combination of follower (the three learned followers and the most-likely-plan
-and QMDP rules), plan, β ∈ {2, 5, 10}, ρ ∈ {0, 0.02, 0.1} and five episode
-seeds, all under the default reward, and writes them to
-`figures/simulator_data.js`, which the page `figures/simulator.html` loads;
-the two files must stay side by side. The page cannot simulate new parameters, because
-a learned follower needs minutes of training for each β and ρ.
+into the presentation. `experiments/simulator.py` runs one episode for every
+combination of the three main followers (plan-aware, QMDP and plan-blind, see
+Measurements), plan, β and ρ of the sweep, and five episode seeds, and writes
+them to `figures/simulator_data.js`, which the page `figures/simulator.html`
+loads; the two files must stay side by side. No follower is trained, so the
+export takes under a minute. The page cannot simulate new parameters, because each β
+and ρ needs its own value-iteration Q-table.
 
 The recording reads only public environment state, so `GridworldEnv.render()`
 and the environment are unchanged. The page uses a dark palette (greys from

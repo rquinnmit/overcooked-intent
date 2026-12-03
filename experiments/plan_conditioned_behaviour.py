@@ -1,8 +1,8 @@
-"""Plan-conditioned behaviour, documents/environment.md, Measurements item 2.
+"""Plan-conditioned behaviour, a measure in documents/environment.md, Future work.
 
 Starts one seeded episode under each plan from the same start state and plots the first
 steps of every follower's path and actions, next to the leader's path. Learned followers are
-trained as in experiments/value_of_inference.py, with one training seed.
+trained as in experiments/learned_followers.py, with one training seed.
 
 Usage: uv run python experiments/plan_conditioned_behaviour.py [--beta 5] [--rho 0]
        [--episodes 300000] [--steps 15]
@@ -14,7 +14,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
-from value_of_inference import LEARNED, followers, train_learned
+from learned_followers import LEARNED, followers, train_learned
 
 from intent_rl.grid import DOWN, INTERACT, LEFT, RIGHT, STATIONS, STAY, UP
 from intent_rl.gridworld import GridworldEnv

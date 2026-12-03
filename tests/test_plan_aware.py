@@ -74,6 +74,21 @@ def test_rules_act_as_the_plan_aware_follower_for_the_plan_the_belief_is_certain
         env.step(int(rng.integers(N_ACTIONS)))
 
 
+def test_plan_blind_follower_ignores_the_belief_and_the_true_plan(plan_aware):
+    env = GridworldEnv(beta=BETA, rho=RHO)
+    rng = np.random.default_rng(0)
+    env.reset(seed=0)
+    for _ in range(env.horizon):
+        env.belief.probabilities = np.full(len(PLANS), 1 / len(PLANS))
+        blind = plan_aware.act_blind(env)
+        assert blind == plan_aware.act_qmdp(env)
+        for plan in PLANS:
+            env.leader.plan = plan
+            env.belief.probabilities = rng.dirichlet(np.ones(len(PLANS)))
+            assert plan_aware.act_blind(env) == blind
+        env.step(int(rng.integers(N_ACTIONS)))
+
+
 class FixedLeader:
     """A leader on a fixed plan that plays a fixed action, so one joint action can be stepped."""
 
