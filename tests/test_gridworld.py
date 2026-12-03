@@ -170,12 +170,12 @@ def test_leader_interact_acts_only_at_its_target():
     assert obs[5] == NOTHING  # beside the fridge, but serving
 
 
-def test_random_episode_truncates_after_one_hundred_steps():
+def test_random_episode_truncates_after_150_steps():
     env = make_env()
     env.reset(seed=0)
     env.action_space.seed(0)
-    truncations = [env.step(env.action_space.sample())[3] for _ in range(100)]
-    assert truncations == [False] * 99 + [True]
+    truncations = [env.step(env.action_space.sample())[3] for _ in range(150)]
+    assert truncations == [False] * 149 + [True]
 
 
 def test_render_shows_agents_items_and_a_full_grill():
