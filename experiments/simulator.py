@@ -2,7 +2,8 @@
 
 Trains the learned followers for each beta and rho with one training seed, records one episode
 for every follower, plan, beta, rho and episode seed, and writes them into figures/simulator.html,
-built from experiments/simulator_template.html.
+built from experiments/simulator_template.html. Trained Q-tables are cached in
+results/simulator_tables/, so later runs only record; delete the cache after changing training.
 
 Usage: uv run python experiments/simulator.py [--episodes 300000]
 """
@@ -13,6 +14,7 @@ import json
 from multiprocessing import Pool
 from pathlib import Path
 
+import numpy as np
 from value_of_inference import (
     BETAS,
     LEARNED,
@@ -33,6 +35,17 @@ SHOWN_RULES = {name: rule for name, rule in RULES.items() if name != VALUE_ITERA
 HERE = Path(__file__).resolve().parent
 TEMPLATE = HERE / "simulator_template.html"
 PAGE = HERE.parent / "figures" / "simulator.html"
+TABLES = HERE.parent / "results" / "simulator_tables"
+
+
+def cached_table(follower, beta, rho, episodes):
+    path = TABLES / f"{follower}_beta{beta:g}_rho{rho:g}_{episodes}.npz"
+    if path.exists():
+        return np.load(path)["q"]
+    q = train_learned(follower, beta, rho, episodes, TRAIN_SEED)
+    TABLES.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(path, q=q)
+    return q
 
 
 def columns(frames):
@@ -52,9 +65,7 @@ if __name__ == "__main__":
         for follower in LEARNED
     ]
     with Pool() as pool:
-        trained = pool.starmap(
-            train_learned, [(*job, args.episodes, TRAIN_SEED) for job in jobs]
-        )
+        trained = pool.starmap(cached_table, [(*job, args.episodes) for job in jobs])
     tables = dict(zip(jobs, trained))
 
     episodes = {}

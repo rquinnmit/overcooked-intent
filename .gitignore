@@ -4,4 +4,6 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 paper/build/
-documents/
+documents/*
+!documents/environment.md
+results/simulator_tables/

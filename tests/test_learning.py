@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 
 from intent_rl.grid import INTERACT, LAYOUT, LEFT, STAY, Layout
 from intent_rl.gridworld import GridworldEnv
@@ -35,6 +36,7 @@ def test_training_with_a_fixed_seed_is_reproducible():
     assert np.array_equal(q(), q())
 
 
+@pytest.mark.slow
 def test_learned_oracle_follower_scores_within_5_percent_of_value_iteration():
     env = OraclePlan(GridworldEnv(beta=BETA))
     oracle = Oracle(env.unwrapped.layout, BETA, rho=0.0, tol=1e-4)

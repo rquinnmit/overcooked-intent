@@ -98,7 +98,7 @@ if __name__ == "__main__":
         kept = pd.read_csv(TABLE)
         kept = kept[~kept.follower.isin(recomputed)][columns]
         scores = pd.concat([scores, kept]).sort_values(["beta", "rho"], kind="stable")
-    scores.train_seed = scores.train_seed.astype("Int64")
+    scores["train_seed"] = scores["train_seed"].astype("Int64")
     exact = scores[scores.follower == VALUE_ITERATION][["beta", "rho", "stations"]]
     scores = scores.merge(exact, on=["beta", "rho"], suffixes=("", "_exact"))
     scores["fraction_of_oracle"] = (scores.stations / scores.stations_exact).round(4)

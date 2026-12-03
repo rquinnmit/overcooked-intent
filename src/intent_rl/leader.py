@@ -68,6 +68,7 @@ class Leader:
         if rng.random() < self.rho:
             others = [p for p in PLANS if p != self.plan]
             self.plan = others[rng.integers(len(others))]
+        # Chosen from the cell before this step's move; it lags the cell after the step.
         self.current_target = self.target(self.plan, cell, self.visited)
         probs = self._probabilities(self.current_target, cell)
         action = int(rng.choice(N_ACTIONS, p=probs))
