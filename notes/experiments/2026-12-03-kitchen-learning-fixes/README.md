@@ -37,7 +37,7 @@ Value iteration served 11.860 (full cook), 11.853 (prep cook) and 10.897 (server
 | explore half | 0.761 | 0.644 | 0.760 | 0.646 |
 | optimistic 20 | 0.219 | 0.524 | 0.251 | 0.193 |
 
-Full-cook score: 5.357 in all 4 baseline and all 4 explore-half runs; 10.927–11.000 in 7 of 8 bonus runs (bonus 0.1, seed 1, 100k: 5.357). Prep-cook score: 10.887–10.987 in 5 of the 10 runs at 100k outside the optimistic arm, against 9.590–9.793 at 300k for baseline and bonus and 8.000 for explore half.
+Full-cook score: 5.357 in all 4 baseline and all 4 explore-half runs; 10.927–11.000 in 7 of 8 bonus runs (bonus 0.1, seed 1, 100k: 5.357). Prep-cook score: 10.927–10.987 in 5 of the 8 runs at 100k outside the optimistic arm, against 9.590–9.793 at 300k for baseline and bonus and 8.000 for explore half.
 
 ## Verdict
 
