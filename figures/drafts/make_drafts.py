@@ -1,4 +1,4 @@
-"""Example figures for documents/visuals.md (100-step episodes), saved to figures/drafts/.
+"""Example figures for documents/visuals.md, at the default episode length, saved to figures/drafts/.
 
 Run from the project root: uv run python figures/drafts/make_drafts.py
 """
@@ -266,7 +266,7 @@ def fig_cumulative():
                 *_, truncated, info = env.step(act(env))
                 per_step.append(info["served"])
             totals.append(np.cumsum(per_step))
-        ax.plot(np.arange(1, 101), np.mean(totals, axis=0), color=FOLLOWER_COLOR[name], lw=2, label=name)
+        ax.plot(np.arange(1, env.horizon + 1), np.mean(totals, axis=0), color=FOLLOWER_COLOR[name], lw=2, label=name)
     ax.set_xlabel(f"Step (β = {beta:g}, ρ = {rho:g}, 300 episodes)")
     ax.set_ylabel("Burgers served so far")
     ax.legend(frameon=False, fontsize=8)

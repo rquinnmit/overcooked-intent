@@ -1,0 +1,8 @@
+beta = 5, rho = 0 (belief model), sabotage leader, 300 episodes
+  ceiling    burgers  5.00 ± 0.00  episodes with 0 burgers 0.00  mean belief: full cook 0.38, prep cook 0.37, server 0.25
+  QMDP       burgers  0.00 ± 0.00  episodes with 0 burgers 1.00  mean belief: full cook 0.37, prep cook 0.37, server 0.25
+  plan-blind burgers  0.00 ± 0.00  episodes with 0 burgers 1.00  mean belief: full cook 0.34, prep cook 0.34, server 0.32
+beta = 2, rho = 0.05 (belief model), sabotage leader, 300 episodes
+  ceiling    burgers  5.07 ± 0.01  episodes with 0 burgers 0.00  mean belief: full cook 0.27, prep cook 0.27, server 0.45
+  QMDP       burgers  2.06 ± 0.06  episodes with 0 burgers 0.09  mean belief: full cook 0.24, prep cook 0.21, server 0.55
+  plan-blind burgers  0.74 ± 0.03  episodes with 0 burgers 0.27  mean belief: full cook 0.22, prep cook 0.20, server 0.58

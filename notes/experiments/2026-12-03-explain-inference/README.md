@@ -4,7 +4,7 @@
 
 **Answer:** Partly. Most of QMDP's regret (71–98 % in every resolved setting except β = 5, ρ = 0) falls on steps where its belief on the true plan is below 0.5, and within β = 2 and β = 5 the fraction lost rises with the share of such steps. But the share of low-belief steps does not rank the fraction lost across β (Spearman 0.514 against the predicted ≥ 0.8): at about 0.55 of steps with low belief, β = 5 loses 0.11 of the plan's value and β = 2 loses 0.45. Plan information's value tracks how often plan-blind acts differently only loosely (Spearman 0.744 against ≥ 0.8). Four of the five predictions failed their thresholds; the β trend is unexplained.
 
-**Evidence:** 1000 episodes per setting, played by QMDP and by the plan-aware follower; [results/explain_inference.csv](../../../results/explain_inference.csv), [results/explain_inference_regret_by_belief.csv](../../../results/explain_inference_regret_by_belief.csv), the printed [output.txt](output.txt), [figures/explain_inference.png](../../../figures/explain_inference.png).
+**Evidence:** 1000 episodes per setting, played by QMDP and by the plan-aware follower; [results/explain_inference_h100.csv](../../../results/explain_inference_h100.csv), [results/explain_inference_regret_by_belief_h100.csv](../../../results/explain_inference_regret_by_belief_h100.csv), the printed [output.txt](output.txt), [figures/explain_inference_h100.png](../../../figures/explain_inference_h100.png).
 
 **Status:** finished
 
@@ -35,7 +35,7 @@ What would refute: 1a or 1b failing means belief lag does not account for QMDP's
 
 ## Results
 
-Run 2026-12-03 at 16:31 EST, 23 s on 16 processes, from `fac6fbd` plus the uncommitted script, committed with these results. All numbers from [results/explain_inference.csv](../../../results/explain_inference.csv) and [results/explain_inference_regret_by_belief.csv](../../../results/explain_inference_regret_by_belief.csv); fraction and gap from the sweep's rerun.
+Run 2026-12-03 at 16:31 EST, 23 s on 16 processes, from `fac6fbd` plus the uncommitted script, committed with these results. All numbers from [results/explain_inference_h100.csv](../../../results/explain_inference_h100.csv) and [results/explain_inference_regret_by_belief_h100.csv](../../../results/explain_inference_regret_by_belief_h100.csv); fraction and gap from the sweep's rerun.
 
 | β | ρ | steps with b_true < 0.5 | share of QMDP's regret on them | plans unidentified | informative steps | fraction lost | plan-blind acts differently | gap |
 |---|---|---|---|---|---|---|---|---|
@@ -77,5 +77,9 @@ Hypothesis 1 is supported in form but not in its tested strength. QMDP loses val
 ## Failed attempts
 
 - Plan-blind's disagreement with plan-aware on the plan-aware follower's trajectory as the driver of the gap: rules out this measure, not the hypothesis. By the performance-difference identity, plan-blind's shortfall is its regret summed along its own trajectory; at β = 5, ρ = 0 it rarely errs on plan-aware's states (0.013 costly steps) yet loses 3.720 burgers, so it must reach states plan-aware avoids.
+
+## Addendum 2026-12-03 (episode length)
+
+Episodes became 150 steps ([decision 0009](../../decisions/0009-episode-length-150.md)). This note's 100-step outputs were renamed with the suffix `_h100` and its links updated; the 150-step rerun is [rerun-150-steps](../2026-12-03-rerun-150-steps/README.md).
 
 Provenance: Claude Opus 5.5 (agent), 2026-12-03, branch `explain-inference`; script checked by a fresh-context review (plan indices, timing, join and rank correlation correct); draft.

@@ -4,7 +4,7 @@
 
 **Answer:** Both factors change it, by the Plan's criterion of non-overlapping intervals. Raising ρ lowers the fraction at β = 1.5, 2 and 5 (for example 0.985 at ρ = 0 against 0.781 at ρ = 0.02, β = 2), and raising β raises it at ρ = 0 (0.633, 0.925, 0.985, 0.995 for β = 1, 1.5, 2, 5) and at ρ = 0.05 (0.653 at β = 2 against 0.961 at β = 5). It is not monotone everywhere: at β = 1.5 it is 0.538 at ρ = 0.05 and 0.734 at ρ = 0.1, with overlapping intervals. Across the 15 resolved settings it ranges from 0.463 (β = 1, ρ = 0.02) to 0.995 (β = 5, ρ = 0). The value of plan information falls with ρ at every β and rises with β at every ρ, from 0.018 to 3.72 burgers per episode. These are the first run's numbers; the current result is the rerun in the second addendum, with the belief also conditioned on the leader's interact outcomes, which gives the same verdict and fractions from 0.551 to 0.995.
 
-**Evidence:** 1000 paired episodes per follower and setting; first run (belief conditioned on actions only): [results/value_of_inference_kitchen_actions_only.csv](../../../results/value_of_inference_kitchen_actions_only.csv), [table.txt](table.txt), [figures/value_of_inference_actions_only.png](../../../figures/value_of_inference_actions_only.png); rerun with the belief also conditioned on the leader's interact outcomes (second addendum): [results/value_of_inference_kitchen.csv](../../../results/value_of_inference_kitchen.csv), [table_outcome_belief.txt](table_outcome_belief.txt), [figures/value_of_inference.png](../../../figures/value_of_inference.png).
+**Evidence:** 1000 paired episodes per follower and setting; first run (belief conditioned on actions only): [results/value_of_inference_kitchen_actions_only.csv](../../../results/value_of_inference_kitchen_actions_only.csv), [table.txt](table.txt), [figures/value_of_inference_actions_only.png](../../../figures/value_of_inference_actions_only.png); rerun with the belief also conditioned on the leader's interact outcomes (second addendum): [results/value_of_inference_kitchen_h100.csv](../../../results/value_of_inference_kitchen_h100.csv), [table_outcome_belief.txt](table_outcome_belief.txt), [figures/value_of_inference_h100.png](../../../figures/value_of_inference_h100.png).
 
 **Status:** finished
 
@@ -75,5 +75,9 @@ A code review found that the filter used only the leader's actions, not what its
 Fraction recovered, first run → rerun, from [table.txt](table.txt) and [table_outcome_belief.txt](table_outcome_belief.txt): β = 1: 0.633 → 0.739, 0.463 → 0.551, 0.481 → 0.583 (ρ = 0, 0.02, 0.05); β = 1.5: 0.925 → 0.939, 0.744 → 0.767, 0.538 → 0.564, 0.734 → 0.780; β = 2: 0.985 → 0.988, 0.781 → 0.786, 0.653 → 0.681, 0.494 → 0.551; β = 5: unchanged to three decimals. β = 1, ρ = 0.1 stays unresolved.
 
 The Plan's criterion gives the same verdict: ρ lowers the fraction at β = 1.5 (ρ = 0 [0.916, 0.960] against 0.05 [0.423, 0.702]), 2 (ρ = 0 [0.973, 1.003] against 0.02 [0.723, 0.847]) and 5; β raises it at ρ = 0 (β = 1 [0.663, 0.819] < 1.5 [0.916, 0.960] < 2 [0.973, 1.003]) and at ρ = 0.05 (β = 2 [0.583, 0.783] < 5 [0.942, 0.980]). The resolved fractions now range from 0.551 (β = 1, ρ = 0.02, and β = 2, ρ = 0.1) to 0.995 (β = 5, ρ = 0). The rerun is the current result.
+
+## Addendum 2026-12-03 (episode length)
+
+Episodes became 150 steps ([decision 0009](../../decisions/0009-episode-length-150.md)). This note's 100-step outputs were renamed with the suffix `_h100` and its links updated; the 150-step rerun is [rerun-150-steps](../2026-12-03-rerun-150-steps/README.md).
 
 Provenance: Claude Opus 5.5 (agent), 2026-12-03, branch `value-iteration-measure`, draft.

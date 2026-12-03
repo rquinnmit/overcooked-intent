@@ -87,7 +87,8 @@ simultaneously.
   nothing.
 - Each step, the grill counts down first, then the follower's interact
   resolves, then the leader's, which acts only on its current target.
-- The episode ends by truncation after H = 100 steps.
+- The episode ends by truncation after H = 150 steps (decision 0009); results
+  recorded before that change use 100.
 
 ## Leader
 

@@ -34,7 +34,7 @@ class GridworldEnv(gym.Env):
         beta=0.0,
         rho=0.0,
         leader=None,
-        horizon=100,
+        horizon=150,
         render_mode=None,
         cook_time=COOK_TIME,
         collision_penalty=0.0,
