@@ -46,3 +46,7 @@ Provenance: Claude Opus 5.5 (agent), 2026-12-03, branch `kitchen`, draft.
 ## Addendum 2026-12-03: losses by plan
 
 `by_plan.py` trained one learned oracle follower (100k episodes, seed 0, β = 5, ρ = 0, commit `1af53b0`) and ran its greedy policy for 200 episodes (seeds 0–199) ([by_plan.txt](by_plan.txt)). Burgers served per episode, by the leader's plan: server 9.93 (74 episodes), prep cook 10.94 (71), full cook 5.29 (55). The follower's cell and item were unchanged on 46.9 of 100 steps under full cook and 8.1 under prep cook. So the shortfall is almost all under full cook, where the follower contributes about nothing: a full cook alone with a follower that stays served 6.00 in the smoke test of 2026-12-03 (log). Candidate cause, untested: under full cook the best response is the follower's own fridge → grill → serve chain, about 15 steps before any reward, which ε-greedy exploration rarely completes; under the other plans the follower's part pays off within about 5 steps. The consistency bonus targets exactly this chain, so the bonus setups are a test of this explanation.
+
+## Addendum 2026-12-03: instant cooking
+
+These runs used instant cooking. The standard kitchen now cooks a patty for 3 steps ([decision 0005](../../decisions/0005-cooking-time.md)), so these numbers describe the instant-cooking kitchen only.

@@ -15,4 +15,5 @@ TEST_LAYOUT = """
 #######
 """
 
-make_env = partial(GridworldEnv, layout=TEST_LAYOUT)
+# The dynamics tests were written for instant cooking; cooking-time tests pass their own.
+make_env = partial(GridworldEnv, layout=TEST_LAYOUT, cook_time=0)

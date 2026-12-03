@@ -236,8 +236,13 @@ function drawKitchen(x0, y0, size) {
     ctx.fillStyle = C.counter;
     ctx.fillRect(x, y, size, size);
     sprite(SPRITES[DATA.station_names[s]], SPRITE_COLORS, x, y, px);
-    if (DATA.station_names[s] === "grill" && episode.grill_full[step]) {
-      sprite(PATTY[2].rows, PATTY[2].colors, x + 4 * px, y + 4 * px, px);
+    const grill = episode.grill[step];
+    if (DATA.station_names[s] === "grill" && grill >= DATA.ready) {
+      // Cooking: a raw patty with one mark per step left; ready: the cooked patty.
+      const patty = PATTY[grill === DATA.ready ? 2 : 1];
+      sprite(patty.rows, patty.colors, x + 4 * px, y + 4 * px, px);
+      ctx.fillStyle = C.ink;
+      for (let k = 0; k < grill - DATA.ready; k++) ctx.fillRect(x + (5 + 2 * k) * px, y + px, px, px);
     }
     text(DATA.station_names[s], x + size / 2, y + size - 8, { size: 13, color: C.ink2, align: "center" });
   });
@@ -374,6 +379,7 @@ function drawLegend(x0, y0, width) {
     [(x, y) => { dashed(AGENT.leader.color, [], 3); ctx.strokeRect(x + 2, y - 12, 26, 24); }, "Leader's next station"],
     [(x, y) => sprite(PATTY[1].rows, PATTY[1].colors, x + 1, y - 7, 3.5), "Raw patty"],
     [(x, y) => sprite(PATTY[2].rows, PATTY[2].colors, x + 1, y - 7, 3.5), "Cooked patty"],
+    [(x, y) => { ctx.fillStyle = C.ink; for (let k = 0; k < 3; k++) ctx.fillRect(x + 4 + 8 * k, y - 2, 4, 4); }, "Cooking steps left"],
     [(x, y) => { dashed(C.ink2, [], 3); ctx.beginPath(); ctx.arc(x + 15, y, 12, 0, 2 * Math.PI); ctx.stroke(); }, "Interaction"],
     [(x, y) => { ctx.fillStyle = C.ink2; ctx.beginPath(); ctx.moveTo(x + 24, y); ctx.lineTo(x + 8, y - 8); ctx.lineTo(x + 8, y + 8); ctx.fill(); }, "Movement direction"],
   ];

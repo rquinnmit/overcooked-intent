@@ -12,6 +12,9 @@ STATIONS = ("fridge", "grill", "serve")
 STATION_CHARS = "RGS"
 NOTHING, RAW, COOKED = range(3)
 ITEMS = ("nothing", "raw patty", "cooked patty")
+# The grill holds EMPTY, READY (a cooked patty), or READY + k while cooking with k steps left.
+EMPTY, READY = 0, 1
+COOK_TIME = 3
 
 # R, G and S mark the fridge, grill and serve station; L and F the leader and follower starts.
 LAYOUT = """
@@ -25,17 +28,22 @@ LAYOUT = """
 """
 
 
-def interact(station, held, grill_full):
-    """(held, grill_full, served) after an agent holding `held` interacts with the station."""
+def interact(station, held, grill, cook_time):
+    """(held, grill, served) after an agent holding `held` interacts with the station."""
     if station == FRIDGE and held == NOTHING:
-        return RAW, grill_full, False
-    if station == GRILL and held == RAW and not grill_full:
-        return NOTHING, True, False
-    if station == GRILL and held == NOTHING and grill_full:
-        return COOKED, False, False
+        return RAW, grill, False
+    if station == GRILL and held == RAW and grill == EMPTY:
+        return NOTHING, READY + cook_time, False
+    if station == GRILL and held == NOTHING and grill == READY:
+        return COOKED, EMPTY, False
     if station == SERVE and held == COOKED:
-        return NOTHING, grill_full, True
-    return held, grill_full, False
+        return NOTHING, grill, True
+    return held, grill, False
+
+
+def tick(grill):
+    """The grill one step later: a cooking patty has one step fewer left."""
+    return grill - 1 if grill > READY else grill
 
 
 class Layout:

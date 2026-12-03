@@ -5,16 +5,19 @@ from layouts import make_env
 from intent_rl.grid import (
     COOKED,
     DOWN,
+    EMPTY,
     INTERACT,
     LEFT,
     NO_ACTION,
     NOTHING,
     RAW,
+    READY,
     RIGHT,
     SERVE,
     STAY,
     UP,
 )
+from intent_rl.gridworld import GridworldEnv
 from intent_rl.leader import PLANS
 
 # Observation layout: follower row/col, leader row/col, follower item, leader item,
@@ -58,7 +61,7 @@ class ScriptedLeader:
     def reset(self, rng, plan=None):
         pass
 
-    def act(self, cell, held, grill_full, rng):
+    def act(self, cell, held, grill, rng):
         return self.actions.pop(0) if self.actions else STAY
 
 
@@ -252,3 +255,20 @@ def test_consistency_bonus_moves_its_target_along_the_follower_role():
     # Loading leaves the grill full, so the target stays the grill; taking the cooked
     # patty moves it to serve, 5 steps away.
     assert rewards == [0.0, -5 * B]
+
+
+def test_default_cooking_time_is_three_steps():
+    env = GridworldEnv()
+    assert env.cook_time == 3
+    assert env.observation_space.nvec[6] == 5  # empty, ready, and 3, 2 or 1 steps left
+
+
+def test_a_loaded_patty_can_be_taken_three_steps_later():
+    env = make_env(leader=ScriptedLeader(), cook_time=3)
+    env.reset(seed=0)
+    steps(env, [*TO_FRIDGE, INTERACT, *FRIDGE_TO_GRILL])
+    obs, *_ = env.step(INTERACT)  # loaded on this step
+    assert obs[4] == NOTHING and obs[6] == READY + 3
+    grills = [list(env.step(INTERACT)[0][[4, 6]]) for _ in range(3)]
+    # Interacts on the next two steps find the patty still cooking; on the third it is ready.
+    assert grills == [[NOTHING, READY + 2], [NOTHING, READY + 1], [COOKED, EMPTY]]

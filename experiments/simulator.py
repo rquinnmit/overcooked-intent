@@ -26,7 +26,7 @@ from value_of_inference import (
     train_learned,
 )
 
-from intent_rl.grid import INTERACT, MOVES, STATIONS, STAY
+from intent_rl.grid import COOK_TIME, INTERACT, MOVES, READY, STATIONS, STAY
 from intent_rl.gridworld import GridworldEnv
 from intent_rl.leader import PLANS
 from intent_rl.recording import record
@@ -41,7 +41,10 @@ TABLES = HERE.parent / "results" / "simulator_tables"
 
 
 def cached_table(follower, beta, rho, episodes):
-    path = TABLES / f"kitchen_{follower}_beta{beta:g}_rho{rho:g}_{episodes}.npz"
+    path = (
+        TABLES
+        / f"kitchen_cook{COOK_TIME}_{follower}_beta{beta:g}_rho{rho:g}_{episodes}.npz"
+    )
     if path.exists():
         return np.load(path)["q"]
     q = train_learned(follower, beta, rho, episodes, TRAIN_SEED)
@@ -87,6 +90,7 @@ if __name__ == "__main__":
         "moves": MOVES,
         "stay": STAY,
         "interact": INTERACT,
+        "ready": READY,
         "plans": PLANS,
         "followers": [*LEARNED, *SHOWN_RULES],
         "betas": [f"{b:g}" for b in BETAS],

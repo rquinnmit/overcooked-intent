@@ -37,7 +37,7 @@ def test_posterior_matches_brute_force_when_the_model_matches_the_leader(seed):
     env.reset(seed=seed)
     steps = []
     for _ in range(7):
-        state = (env.leader_cell, env.leader_held, env.grill_full)
+        state = (env.leader_cell, env.leader_held, env.grill)
         env.step(STAY)
         steps.append((state, env.leader_action))
     expected = brute_force_posterior(env.leader, steps)

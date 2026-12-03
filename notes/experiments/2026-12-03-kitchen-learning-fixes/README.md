@@ -48,3 +48,7 @@ The identical 5.357 under full cook across 8 runs suggests the follower takes no
 ## Failed attempts
 
 Provenance: Claude Opus 5.5 (agent), 2026-12-03, branch `kitchen`, draft.
+
+## Addendum 2026-12-03: instant cooking
+
+These runs used instant cooking. The standard kitchen now cooks a patty for 3 steps ([decision 0005](../../decisions/0005-cooking-time.md)), so these numbers describe the instant-cooking kitchen only.

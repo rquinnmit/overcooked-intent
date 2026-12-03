@@ -4,6 +4,7 @@ import numpy as np
 
 from intent_rl.grid import (
     COOKED,
+    EMPTY,
     FRIDGE,
     GRILL,
     INTERACT,
@@ -18,13 +19,13 @@ PLANS = ("full cook", "prep cook", "server")
 ROLE = {"full cook": "full cook", "prep cook": "server", "server": "prep cook"}
 
 
-def target(plan, held, grill_full):
+def target(plan, held, grill):
     """The station a cook on this plan works at next, given its item and the grill."""
     if held == COOKED:
         return SERVE
     if held == RAW:
         return GRILL
-    if plan == "server" or (plan == "full cook" and grill_full):
+    if plan == "server" or (plan == "full cook" and grill != EMPTY):
         return GRILL
     return FRIDGE
 
@@ -36,9 +37,9 @@ class Leader:
         self.rho = rho
         self.distances = [layout.distances_to(s) for s in range(len(STATIONS))]
 
-    def action_probabilities(self, plan, cell, held, grill_full):
+    def action_probabilities(self, plan, cell, held, grill):
         """P(action | plan, leader cell, leader's item, grill state)."""
-        dist = self.distances[target(plan, held, grill_full)]
+        dist = self.distances[target(plan, held, grill)]
         scores = np.array(
             [-dist[self.layout.moved(cell, a)] for a in range(N_ACTIONS)], dtype=float
         )
@@ -51,11 +52,11 @@ class Leader:
         self.plan = plan or PLANS[rng.integers(len(PLANS))]
         self.current_target = None
 
-    def act(self, cell, held, grill_full, rng):
+    def act(self, cell, held, grill, rng):
         if rng.random() < self.rho:
             others = [p for p in PLANS if p != self.plan]
             self.plan = others[rng.integers(len(others))]
         # Chosen from the state before this step; the follower's interact may change the grill.
-        self.current_target = target(self.plan, held, grill_full)
-        probs = self.action_probabilities(self.plan, cell, held, grill_full)
+        self.current_target = target(self.plan, held, grill)
+        probs = self.action_probabilities(self.plan, cell, held, grill)
         return int(rng.choice(N_ACTIONS, p=probs))

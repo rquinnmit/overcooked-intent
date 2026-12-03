@@ -23,7 +23,7 @@ def work_as(plan):
     """A hand-written follower that works the given plan's role along shortest paths."""
 
     def policy(env, rng):
-        station = target(plan, env.follower_held, env.grill_full)
+        station = target(plan, env.follower_held, env.grill)
         dist = env.leader.distances[station]
         if dist[env.follower_cell] == 0:
             return INTERACT
@@ -72,3 +72,54 @@ def test_rules_act_as_the_plan_aware_follower_for_the_plan_the_belief_is_certain
             assert plan_aware.act_most_likely(env) == np.argmax(q)
             assert plan_aware.act_qmdp(env) == np.argmax(q)
         env.step(int(rng.integers(N_ACTIONS)))
+
+
+class FixedLeader:
+    """A leader on a fixed plan that plays a fixed action, so one joint action can be stepped."""
+
+    def __init__(self, plan, action):
+        self.plan, self.action = plan, action
+
+    def reset(self, rng, plan=None):
+        pass
+
+    def act(self, cell, held, grill, rng):
+        self.current_target = target(self.plan, held, grill)
+        return self.action
+
+
+@pytest.mark.parametrize("cook_time", [0, 3])
+def test_transitions_and_rewards_match_the_environment(cook_time):
+    beta, rho = 1.5, 0.2
+    model = PlanAwareQ(GridworldEnv().layout, beta, rho, cook_time=cook_time, tol=1)
+    full = model.next_state.shape
+    weights = np.broadcast_to(model.weights, full)
+    rng = np.random.default_rng(cook_time)
+    for _ in range(300):
+        f, l = rng.choice(len(model.cells), size=2, replace=False)
+        fh, lh = rng.integers(3, size=2)
+        g, k, af = (
+            rng.integers(full[4]),
+            rng.integers(len(PLANS)),
+            rng.integers(N_ACTIONS),
+        )
+        expected_served = 0.0
+        for al in range(N_ACTIONS):
+            leader = FixedLeader(PLANS[k], al)
+            env = GridworldEnv(beta=beta, rho=rho, cook_time=cook_time, leader=leader)
+            env.reset(seed=0)
+            env.follower_cell, env.leader_cell = model.cells[f], model.cells[l]
+            env.follower_held, env.leader_held, env.grill = int(fh), int(lh), int(g)
+            *_, info = env.step(int(af))
+            state = (
+                model.index[env.follower_cell],
+                model.index[env.leader_cell],
+                env.follower_held,
+                env.leader_held,
+                env.grill,
+                k,
+            )
+            index = (f, l, fh, lh, g, k, af, al)
+            assert model.next_state[index] == np.ravel_multi_index(state, full[:6])
+            expected_served += weights[index] * info["served"]
+        assert np.isclose(model.reward[f, l, fh, lh, g, k, af], expected_served)

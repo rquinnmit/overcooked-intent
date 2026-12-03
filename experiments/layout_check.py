@@ -7,7 +7,7 @@ import argparse
 
 import numpy as np
 
-from intent_rl.grid import INTERACT, NOTHING, STATIONS, interact
+from intent_rl.grid import COOK_TIME, EMPTY, INTERACT, NOTHING, STATIONS, interact, tick
 from intent_rl.gridworld import GridworldEnv
 from intent_rl.leader import PLANS, Leader, target
 from intent_rl.plan_aware import PlanAwareQ
@@ -19,16 +19,17 @@ STEPS = 20
 def shared_steps(layout, beta=30.0):
     """Initial steps in which every plan's leader takes the same action with probability > 0.99."""
     leader = Leader(layout, beta, rho=0.0)
-    cell, held, grill_full = layout.leader_start, NOTHING, False
+    cell, held, grill = layout.leader_start, NOTHING, EMPTY
     for step in range(STEPS):
-        probs = [leader.action_probabilities(p, cell, held, grill_full) for p in PLANS]
+        probs = [leader.action_probabilities(p, cell, held, grill) for p in PLANS]
         actions = {int(np.argmax(p)) for p in probs}
         if len(actions) > 1 or min(p.max() for p in probs) < 0.99:
             return step
         action = actions.pop()
         station = layout.station_beside(cell)
-        if action == INTERACT and station == target(PLANS[0], held, grill_full):
-            held, grill_full, _ = interact(station, held, grill_full)
+        grill = tick(grill)
+        if action == INTERACT and station == target(PLANS[0], held, grill):
+            held, grill, _ = interact(station, held, grill, COOK_TIME)
         cell = layout.moved(cell, action)
     return STEPS
 
@@ -63,7 +64,9 @@ if __name__ == "__main__":
     print(
         f"\nAll plans move the leader the same way for {shared_steps(env.layout)} steps at beta = 30."
     )
-    print(f"PlanAwareQ best responses at beta = {args.beta}, rho = {args.rho}:")
+    print(
+        f"Plan-aware follower's best responses at beta = {args.beta}, rho = {args.rho}:"
+    )
     for plan, (first, stations) in best_responses(env, plan_aware).items():
         print(
             f"  {plan}: first action {first}; uses {', '.join(stations) or 'nothing'} in {STEPS} steps"

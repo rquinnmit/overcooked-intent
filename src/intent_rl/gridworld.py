@@ -6,6 +6,8 @@ from gymnasium import spaces
 
 from intent_rl.belief import BeliefFilter
 from intent_rl.grid import (
+    COOK_TIME,
+    EMPTY,
     GRILL,
     INTERACT,
     ITEMS,
@@ -13,9 +15,11 @@ from intent_rl.grid import (
     N_ACTIONS,
     NO_ACTION,
     NOTHING,
+    READY,
     STATION_CHARS,
     Layout,
     interact,
+    tick,
 )
 from intent_rl.leader import ROLE, Leader, target
 
@@ -31,6 +35,7 @@ class GridworldEnv(gym.Env):
         leader=None,
         horizon=100,
         render_mode=None,
+        cook_time=COOK_TIME,
         collision_penalty=0.0,
         consistency_bonus=0.0,
     ):
@@ -39,11 +44,13 @@ class GridworldEnv(gym.Env):
         self.belief = BeliefFilter(Leader(self.layout, beta, rho))
         self.horizon = horizon
         self.render_mode = render_mode
+        self.cook_time = cook_time
         self.collision_penalty = collision_penalty
         self.consistency_bonus = consistency_bonus
         n_items = len(ITEMS)
         self.observation_space = spaces.MultiDiscrete(
-            [self.layout.size] * 4 + [n_items, n_items, 2, NO_ACTION + 1]
+            [self.layout.size] * 4
+            + [n_items, n_items, READY + cook_time + 1, NO_ACTION + 1]
         )
         self.action_space = spaces.Discrete(N_ACTIONS)
 
@@ -52,7 +59,7 @@ class GridworldEnv(gym.Env):
         self.follower_cell = self.layout.follower_start
         self.leader_cell = self.layout.leader_start
         self.follower_held = self.leader_held = NOTHING
-        self.grill_full = False
+        self.grill = EMPTY
         self.leader_action = NO_ACTION
         self.t = 0
         self.leader.reset(self.np_random, plan=(options or {}).get("plan"))
@@ -67,7 +74,7 @@ class GridworldEnv(gym.Env):
                 *self.leader_cell,
                 self.follower_held,
                 self.leader_held,
-                self.grill_full,
+                self.grill,
                 self.leader_action,
             ],
             dtype=np.int64,
@@ -75,7 +82,7 @@ class GridworldEnv(gym.Env):
 
     def step(self, action):
         reward, served = 0.0, 0
-        state = (self.leader_cell, self.leader_held, self.grill_full)
+        state = (self.leader_cell, self.leader_held, self.grill)
         leader_action = self.leader.act(*state, self.np_random)
         self.belief.update(*state, leader_action)
         follower = self.layout.moved(self.follower_cell, action)
@@ -87,19 +94,21 @@ class GridworldEnv(gym.Env):
         else:
             reward -= self.collision_penalty
         self.leader_action = leader_action
-        # The follower's interact resolves first; the leader acts only at its target.
+        # The grill counts down, then the follower's interact resolves before the leader's,
+        # which acts only at its target.
+        self.grill = tick(self.grill)
         if action == INTERACT:
             station = self.layout.station_beside(self.follower_cell)
             if station is not None:
-                self.follower_held, self.grill_full, done = interact(
-                    station, self.follower_held, self.grill_full
+                self.follower_held, self.grill, done = interact(
+                    station, self.follower_held, self.grill, self.cook_time
                 )
                 served += done
         if leader_action == INTERACT:
             station = self.layout.station_beside(self.leader_cell)
             if station is not None and station == self.leader.current_target:
-                self.leader_held, self.grill_full, done = interact(
-                    station, self.leader_held, self.grill_full
+                self.leader_held, self.grill, done = interact(
+                    station, self.leader_held, self.grill, self.cook_time
                 )
                 served += done
         reward += served
@@ -120,9 +129,9 @@ class GridworldEnv(gym.Env):
         grid = [list(row) for row in self.layout.background]
         for (r, c), ch in zip(self.layout.stations, STATION_CHARS):
             grid[r][c] = ch
-        if self.grill_full:
+        if self.grill != EMPTY:
             r, c = self.layout.stations[GRILL]
-            grid[r][c] = "g"
+            grid[r][c] = "g" if self.grill == READY else str(self.grill - READY)
         grid[self.leader_cell[0]][self.leader_cell[1]] = "L"
         grid[self.follower_cell[0]][self.follower_cell[1]] = "F"
         hands = (
@@ -135,7 +144,7 @@ class GridworldEnv(gym.Env):
         if not self.consistency_bonus:
             return 0.0
         role = ROLE[self.belief.most_likely()]
-        station = target(role, self.follower_held, self.grill_full)
+        station = target(role, self.follower_held, self.grill)
         return (
             -self.consistency_bonus
             * self.belief.model.distances[station][self.follower_cell]

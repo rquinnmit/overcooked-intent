@@ -58,11 +58,13 @@ before any training:
 2. The plan-aware follower's best response differs between plans, so knowing the plan
    changes what the follower should do.
 
-`experiments/layout_check.py` checks both. All three plans move the leader up
-for its first 3 steps. For β ∈ {2, 5, 10}, the plan-aware follower fetches patties
-from the fridge under server, and takes cooked patties from the grill to the
-serve station under full cook and prep cook; for β ≥ 5 its first step
-already differs (up under server, left under the others).
+`experiments/layout_check.py` checks both, at the cooking time of 3 steps.
+All three plans move the leader up for its first 3 steps. At β = 5 and 10 the
+plan-aware follower starts at the fridge under server, and takes cooked
+patties from the grill to the serve station under full cook and prep cook; at
+β = 10 its first step already differs (up under server, left under the
+others). At β = 2 it starts at the fridge under prep cook and server, and at
+the grill under full cook.
 
 ## Actions and dynamics
 
@@ -72,14 +74,19 @@ simultaneously.
 - Moving into a wall, counter or station leaves the agent in place.
 - If both agents would enter the same cell, or swap cells, neither moves.
 - Each agent holds at most one item: nothing, a raw patty or a cooked patty.
-  The grill is either empty or holds one cooked patty.
+  The grill is empty, cooking one patty with k steps left, or holding one
+  cooked patty.
 - Interact acts on the station orthogonally adjacent to the agent; agents
   have no facing direction. With an empty hand, the fridge gives a raw patty.
-  A raw patty placed on the empty grill cooks instantly and stays there until
-  an agent with an empty hand takes it. A cooked patty given to the serve
-  station is a burger served. Any other interact does nothing.
-- The follower's interact resolves before the leader's in the same step, and
-  the leader's interact acts only on its current target.
+  A raw patty placed on the empty grill cooks for the **cooking time**, 3
+  steps (researcher's decision of 2026-12-03,
+  `notes/decisions/0005-cooking-time.md`), and then stays there until an agent
+  with an empty hand takes it: a patty loaded on step t can be taken from
+  step t + 3. A cooked patty given to the serve station is a burger served.
+  Any other interact, including one at a grill that is still cooking, does
+  nothing.
+- Each step, the grill counts down first, then the follower's interact
+  resolves, then the leader's, which acts only on its current target.
 - The episode ends by truncation after H = 100 steps.
 
 ## Leader
@@ -98,10 +105,11 @@ own position, its item and the grill.
 **Target**: the station the leader works at next. Holding a cooked patty it
 targets the serve station, and holding a raw patty the grill, under every
 plan, so a leader whose plan switched mid-task finishes the item. With an
-empty hand, full cook targets the grill when the grill holds a patty and the
-fridge otherwise, prep cook targets the fridge, and server targets the grill.
-A leader whose interact at its target does nothing, such as a prep cook
-holding a patty beside a full grill, keeps waiting there.
+empty hand, full cook targets the grill when the grill holds a patty, cooking
+or cooked, and the fridge otherwise; prep cook targets the fridge; and server
+targets the grill. A leader whose interact at its target does nothing, such
+as a full cook beside a patty that is still cooking, or a prep cook holding a
+patty beside an occupied grill, keeps waiting there.
 
 **Rationality β**: the leader scores each action by −d, where d is the
 shortest-path distance from the resulting cell to a cell adjacent to the
@@ -159,10 +167,12 @@ role costs more than it saves.
 ## Interface
 
 A single-agent `gymnasium.Env`. Its `step` advances both agents, and its
-constructor takes the layout, H, β, ρ and the reward terms.
+constructor takes the layout, H, β, ρ, the cooking time (default 3; 0 gives
+instant cooking) and the reward terms.
 
 - **Observation**: follower cell, leader cell, the item each agent holds,
-  whether the grill holds a patty, and the leader's last action.
+  the grill's state (empty, steps left while cooking, or cooked), and the
+  leader's last action.
 - **info**: the true plan, for logging only, and the number of burgers served
   on the step, which scores an episode whatever the reward setup.
 
@@ -172,7 +182,7 @@ defines one experimental condition:
 | Wrapper | Plan information added to the observation |
 |---|---|
 | Plan-blind | none |
-| PlanAwareQ | the true plan |
+| Plan-aware | the true plan |
 | Most likely | the plan with the highest belief |
 | Belief level | the plan with the highest belief, and its confidence level |
 
@@ -197,7 +207,7 @@ objective rather than for exactly H steps. Its state is the observation
 without the leader's last action, which the leader's next action does not
 depend on.
 
-- **PlanAwareQ, plan-blind and belief-level followers**: each is a Q-table
+- **Plan-aware, plan-blind and belief-level followers**: each is a Q-table
   trained on its wrapper's observation.
 - **Most-likely-plan rule**: act greedily on the plan-aware Q-table, using the
   most likely plan.
@@ -241,7 +251,8 @@ and the environment are unchanged. The page uses a dark palette (greys from
 Google DeepMind's site) and Google Sans Flex. Each 1280×720 frame shows:
 
 - **Kitchen**: walls, counters and the three stations as pixel-art icons with
-  their names; the grill shows its patty while it holds one. Both chefs are
+  their names; the grill shows a raw patty with one white mark per cooking
+  step left, then the cooked patty. Both chefs are
   pixel art: the leader is older, taller and moustached with a green hat; the
   follower is younger and shorter with a blue hat. Each chef carries its item,
   and a dashed outline in its colour marks its initial cell. A trail of each

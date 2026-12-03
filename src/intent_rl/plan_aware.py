@@ -2,18 +2,27 @@
 
 import numpy as np
 
-from intent_rl.grid import INTERACT, ITEMS, N_ACTIONS, STATIONS, interact
+from intent_rl.grid import (
+    COOK_TIME,
+    INTERACT,
+    ITEMS,
+    N_ACTIONS,
+    READY,
+    STATIONS,
+    interact,
+    tick,
+)
 from intent_rl.leader import PLANS, Leader, target
 
 
-def _station_rules():
-    """interact() as arrays indexed by (station, held, grill_full); station -1 is no station."""
-    shape = (len(STATIONS) + 1, len(ITEMS), 2)
+def _station_rules(cook_time):
+    """interact() as arrays indexed by (station, held, grill); station -1 is no station."""
+    shape = (len(STATIONS) + 1, len(ITEMS), READY + cook_time + 1)
     held, grill, served = np.zeros(shape, int), np.zeros(shape, int), np.zeros(shape)
     for s in range(-1, len(STATIONS)):
         for h in range(len(ITEMS)):
-            for g in (0, 1):
-                out = interact(s, h, bool(g)) if s >= 0 else (h, bool(g), False)
+            for g in range(shape[2]):
+                out = interact(s, h, g, cook_time) if s >= 0 else (h, g, False)
                 held[s, h, g], grill[s, h, g], served[s, h, g] = out
     return held, grill, served
 
@@ -21,8 +30,9 @@ def _station_rules():
 class PlanAwareQ:
     """State: follower cell, leader cell, follower item, leader item, grill state, plan."""
 
-    def __init__(self, layout, beta, rho, gamma=0.99, tol=1e-6):
+    def __init__(self, layout, beta, rho, cook_time=COOK_TIME, gamma=0.99, tol=1e-6):
         self.layout = layout
+        self.cook_time = cook_time
         self.cells = sorted(layout.floor)
         self.index = {cell: i for i, cell in enumerate(self.cells)}
         self.gamma = gamma
@@ -31,6 +41,7 @@ class PlanAwareQ:
 
     def _build(self, leader, rho):
         n, h, p, a = len(self.cells), len(ITEMS), len(PLANS), N_ACTIONS
+        gs = READY + self.cook_time + 1  # grill states
         move = np.array(
             [
                 [self.index[self.layout.moved(c, act)] for act in range(a)]
@@ -43,35 +54,40 @@ class PlanAwareQ:
                 for c in self.cells
             ]
         )
-        pi = np.empty((p, n, h, 2, a))
-        goal = np.empty((p, h, 2), int)
+        pi = np.empty((p, n, h, gs, a))
+        goal = np.empty((p, h, gs), int)
         for k, plan in enumerate(PLANS):
             for held in range(h):
-                for g in (0, 1):
-                    goal[k, held, g] = target(plan, held, bool(g))
+                for g in range(gs):
+                    goal[k, held, g] = target(plan, held, g)
                     for li, cell in enumerate(self.cells):
                         pi[k, li, held, g] = leader.action_probabilities(
-                            plan, cell, held, bool(g)
+                            plan, cell, held, g
                         )
-        rule_held, rule_grill, rule_served = _station_rules()
+        rule_held, rule_grill, rule_served = _station_rules(self.cook_time)
+        ticked = np.array([tick(g) for g in range(gs)])
 
         # Axes: follower cell, leader cell, follower item, leader item, grill, plan after the
         # switch that precedes each leader action, follower action, leader action.
-        f, l, fh, lh, g, nxt, af, al = np.ix_(*map(np.arange, (n, n, h, h, 2, p, a, a)))
+        f, l, fh, lh, g, nxt, af, al = np.ix_(
+            *map(np.arange, (n, n, h, h, gs, p, a, a))
+        )
         f1, l1 = move[f, af], move[l, al]
         blocked = (f1 == l1) | ((f1 == l) & (l1 == f))
         f2, l2 = np.where(blocked, f, f1), np.where(blocked, l, l1)
-        # The follower's interact resolves first; the leader acts only at its target.
+        # The grill counts down, then the follower's interact resolves before the leader's,
+        # which acts only at the target it chose from the state before the step.
+        g0 = ticked[g]
         fs = np.where(af == INTERACT, beside[f2], -1)
-        fh1, g1 = rule_held[fs, fh, g], rule_grill[fs, fh, g]
+        fh1, g1 = rule_held[fs, fh, g0], rule_grill[fs, fh, g0]
         ls = np.where(
             (al == INTERACT) & (beside[l2] == goal[nxt, lh, g]), beside[l2], -1
         )
         lh1, g2 = rule_held[ls, lh, g1], rule_grill[ls, lh, g1]
-        served = rule_served[fs, fh, g] + rule_served[ls, lh, g1]
+        served = rule_served[fs, fh, g0] + rule_served[ls, lh, g1]
 
         self.weights = pi[nxt, l, lh, g, al]
-        shape = (n, n, h, h, 2, p)
+        shape = (n, n, h, h, gs, p)
         self.next_state = np.ravel_multi_index((f2, l2, fh1, lh1, g2, nxt), shape)
         self.next_state = self.next_state.astype(np.int32)
         self.reward = (self.weights * served).sum(-1)
@@ -102,7 +118,7 @@ class PlanAwareQ:
             self.index[env.leader_cell],
             env.follower_held,
             env.leader_held,
-            int(env.grill_full),
+            env.grill,
         ]
 
     def act(self, env):

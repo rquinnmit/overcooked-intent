@@ -6,11 +6,13 @@ from layouts import TEST_LAYOUT, make_env
 
 from intent_rl.grid import (
     COOKED,
+    EMPTY,
     FRIDGE,
     GRILL,
     INTERACT,
     NOTHING,
     RAW,
+    READY,
     RIGHT,
     SERVE,
     STAY,
@@ -20,23 +22,27 @@ from intent_rl.grid import (
 from intent_rl.leader import PLANS, ROLE, Leader, target
 
 LAYOUT = Layout(TEST_LAYOUT)
+COOKING = READY + 2  # a patty with 2 steps left
 
 
 @pytest.mark.parametrize(
-    "plan, held, grill_full, station",
+    "plan, held, grill, station",
     [
-        ("full cook", NOTHING, False, FRIDGE),
-        ("full cook", NOTHING, True, GRILL),  # takes the cooked patty back
-        ("prep cook", NOTHING, False, FRIDGE),
-        ("prep cook", NOTHING, True, FRIDGE),  # never takes a cooked patty
-        ("server", NOTHING, False, GRILL),  # waits at the grill for a patty
-        ("server", NOTHING, True, GRILL),
+        ("full cook", NOTHING, EMPTY, FRIDGE),
+        ("full cook", NOTHING, READY, GRILL),  # takes the cooked patty back
+        ("full cook", NOTHING, COOKING, GRILL),  # waits while it cooks
+        ("prep cook", NOTHING, EMPTY, FRIDGE),
+        ("prep cook", NOTHING, READY, FRIDGE),  # never takes a cooked patty
+        ("prep cook", NOTHING, COOKING, FRIDGE),
+        ("server", NOTHING, EMPTY, GRILL),  # waits at the grill for a patty
+        ("server", NOTHING, COOKING, GRILL),
+        ("server", NOTHING, READY, GRILL),
     ]
-    + [(plan, RAW, full, GRILL) for plan in PLANS for full in (False, True)]
-    + [(plan, COOKED, full, SERVE) for plan in PLANS for full in (False, True)],
+    + [(plan, RAW, g, GRILL) for plan in PLANS for g in (EMPTY, COOKING, READY)]
+    + [(plan, COOKED, g, SERVE) for plan in PLANS for g in (EMPTY, COOKING, READY)],
 )
-def test_target_follows_the_plan_only_with_empty_hands(plan, held, grill_full, station):
-    assert target(plan, held, grill_full) == station
+def test_target_follows_the_plan_only_with_empty_hands(plan, held, grill, station):
+    assert target(plan, held, grill) == station
 
 
 def test_role_pairs_prep_cook_with_server_and_full_cook_with_itself():
@@ -50,26 +56,27 @@ def test_role_pairs_prep_cook_with_server_and_full_cook_with_itself():
 @pytest.mark.parametrize("plan", PLANS)
 def test_beta_zero_gives_uniform_actions(plan):
     leader = Leader(LAYOUT, beta=0.0, rho=0.0)
-    probs = leader.action_probabilities(plan, (3, 3), NOTHING, False)
+    probs = leader.action_probabilities(plan, (3, 3), NOTHING, EMPTY)
     assert np.allclose(probs, 1 / 6)
 
 
 @pytest.mark.parametrize(
-    "plan, cell, held, grill_full, best",
+    "plan, cell, held, grill, best",
     [
-        ("full cook", (5, 1), NOTHING, False, UP),  # toward the fridge above (1, 1)
-        ("full cook", (1, 1), NOTHING, False, INTERACT),
-        ("full cook", (3, 1), RAW, False, UP),  # to (2, 1), left of the grill
-        ("server", (2, 1), NOTHING, False, INTERACT),  # waits beside the empty grill
-        ("prep cook", (2, 1), NOTHING, True, UP),  # back to the fridge
-        ("full cook", (3, 4), COOKED, False, RIGHT),  # to (3, 5), left of serve
+        ("full cook", (5, 1), NOTHING, EMPTY, UP),  # toward the fridge above (1, 1)
+        ("full cook", (1, 1), NOTHING, EMPTY, INTERACT),
+        ("full cook", (3, 1), RAW, EMPTY, UP),  # to (2, 1), left of the grill
+        ("full cook", (2, 1), NOTHING, COOKING, INTERACT),  # waits beside it
+        ("server", (2, 1), NOTHING, EMPTY, INTERACT),  # waits beside the empty grill
+        ("prep cook", (2, 1), NOTHING, READY, UP),  # back to the fridge
+        ("full cook", (3, 4), COOKED, EMPTY, RIGHT),  # to (3, 5), left of serve
     ],
 )
 def test_large_beta_takes_the_shortest_path_to_the_target(
-    plan, cell, held, grill_full, best
+    plan, cell, held, grill, best
 ):
     leader = Leader(LAYOUT, beta=30.0, rho=0.0)
-    assert leader.action_probabilities(plan, cell, held, grill_full)[best] > 0.99
+    assert leader.action_probabilities(plan, cell, held, grill)[best] > 0.99
 
 
 def run(env, plan, steps):

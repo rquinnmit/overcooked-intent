@@ -1,7 +1,7 @@
 from layouts import make_env
 from test_gridworld import FRIDGE_TO_GRILL, GRILL_TO_SERVE, TO_FRIDGE, ScriptedLeader
 
-from intent_rl.grid import COOKED, GRILL, INTERACT, LEFT, NOTHING, STAY, UP
+from intent_rl.grid import COOKED, EMPTY, GRILL, INTERACT, LEFT, NOTHING, STAY, UP
 from intent_rl.recording import record
 
 
@@ -17,7 +17,7 @@ def test_first_frame_is_the_reset_state_and_later_frames_follow_each_step():
     assert first["follower"] == (5, 4) and first["leader"] == (5, 1)
     assert first["follower_action"] is None and first["leader_action"] is None
     assert first["belief"] == [1 / 3] * 3
-    assert first["served"] == 0 and first["grill_full"] is False
+    assert first["served"] == 0 and first["grill"] == EMPTY
     assert second["follower"] == (5, 3) and second["leader"] == (4, 1)
     assert second["follower_action"] == LEFT and second["leader_action"] == UP
 

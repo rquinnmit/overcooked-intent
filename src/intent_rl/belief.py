@@ -15,12 +15,12 @@ class BeliefFilter:
     def reset(self):
         self.probabilities = np.full(len(PLANS), 1 / len(PLANS))
 
-    def update(self, cell, held, grill_full, action):
+    def update(self, cell, held, grill, action):
         """Conditions on the leader taking the action from the observed state."""
         rho, prior = self.model.rho, self.probabilities
         prior = (1 - rho) * prior + rho * (1 - prior) / (len(PLANS) - 1)
         likelihood = [
-            self.model.action_probabilities(plan, cell, held, grill_full)[action]
+            self.model.action_probabilities(plan, cell, held, grill)[action]
             for plan in PLANS
         ]
         posterior = prior * likelihood
