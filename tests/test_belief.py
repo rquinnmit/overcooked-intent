@@ -7,9 +7,20 @@ from layouts import TEST_LAYOUT, make_env
 from intent_rl.belief import BeliefFilter
 from intent_rl.grid import INTERACT, STAY, Layout, interact, tick
 from intent_rl.gridworld import GridworldEnv
-from intent_rl.leader import PLANS, Leader, target
+from intent_rl.leader import PLANS, Leader, Saboteur, target
 
 LAYOUT = Layout(TEST_LAYOUT)
+
+
+def test_belief_over_an_injected_saboteur_keeps_the_three_plan_model():
+    env = make_env(beta=5.0, rho=0.02, leader=Saboteur(LAYOUT, (1, 2)))
+    model = env.belief.model
+    assert (type(model), model.beta, model.rho) == (Leader, 5.0, 0.02)
+    env.reset(seed=0)
+    for _ in range(env.horizon):
+        env.step(STAY)
+        assert env.belief.probabilities.shape == (len(PLANS),)
+        assert np.isclose(env.belief.probabilities.sum(), 1)
 
 
 def test_belief_starts_uniform():

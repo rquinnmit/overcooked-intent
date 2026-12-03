@@ -80,7 +80,13 @@ class Layout:
 
     def distances_to(self, station):
         """Shortest-path step counts from every floor cell to a cell beside the station."""
-        frontier = deque(cell for cell in self.floor if self.beside(cell, station))
+        return self.distances_to_cells(
+            cell for cell in self.floor if self.beside(cell, station)
+        )
+
+    def distances_to_cells(self, cells):
+        """Shortest-path step counts from every floor cell to the nearest of the cells."""
+        frontier = deque(cells)
         dist = dict.fromkeys(frontier, 0)
         while frontier:
             cell = frontier.popleft()

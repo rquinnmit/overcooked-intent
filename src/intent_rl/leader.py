@@ -8,10 +8,12 @@ from intent_rl.grid import (
     FRIDGE,
     GRILL,
     INTERACT,
+    MOVES,
     N_ACTIONS,
     RAW,
     SERVE,
     STATIONS,
+    STAY,
 )
 
 PLANS = ("full cook", "prep cook", "server")
@@ -60,3 +62,40 @@ class Leader:
         self.current_target = target(self.plan, held, grill)
         probs = self.action_probabilities(self.plan, cell, held, grill)
         return int(rng.choice(N_ACTIONS, p=probs))
+
+
+class Saboteur:
+    """A leader outside the plan library: walks a shortest path to `block`, then stays; never interacts.
+
+    With a cooperator, it acts as the cooperator until a switch step drawn from `switch_steps`.
+    """
+
+    def __init__(self, layout, block, cooperator=None, switch_steps=(0,)):
+        self.layout = layout
+        self.distances = layout.distances_to_cells([block])
+        self.cooperator = cooperator
+        self.switch_steps = switch_steps
+
+    def reset(self, rng, plan=None):
+        self.t = 0
+        self.switch_step = self.switch_steps[rng.integers(len(self.switch_steps))]
+        self.plan, self.current_target = "sabotage", None
+        if self.cooperator:
+            self.cooperator.reset(rng, plan)
+            if self.switch_step > 0:
+                self.plan = self.cooperator.plan
+
+    def act(self, cell, held, grill, rng):
+        self.t += 1
+        if self.t <= self.switch_step:
+            action = self.cooperator.act(cell, held, grill, rng)
+            self.plan = self.cooperator.plan
+            self.current_target = self.cooperator.current_target
+            return action
+        self.plan, self.current_target = "sabotage", None
+        closer = (
+            a
+            for a in MOVES
+            if self.distances[self.layout.moved(cell, a)] < self.distances[cell]
+        )
+        return next(closer, STAY)
