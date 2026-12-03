@@ -211,7 +211,7 @@ function draw() {
   ctx.fillStyle = C.surface;
   ctx.fillRect(0, 0, W, H);
   drawKitchen(48, 52, 88);
-  drawPanel(720, 100, 512);
+  drawPanel(720, 136, 512);
 }
 
 function drawKitchen(x0, y0, size) {
@@ -339,17 +339,16 @@ function drawPanel(x0, y0, width) {
   counter("Step", `${String(step).padStart(3, "0")}/${last()}`, x0 + 140);
 
   drawBelief(x0, y0 + 72, width);
-  drawLegend(x0, y0 + 336, width);
+  drawLegend(x0, y0 + 308, width);
 }
 
 function drawBelief(x0, y0, width) {
   ctx.fillStyle = C.rule;
   ctx.fillRect(x0, y0, width, 1);
-  text("Follower's belief about the leader's plan", x0, y0 + 30, { size: 16, color: C.ink2 });
   const truePlan = episode.plan[step];
   const barH = 10;
   DATA.plans.forEach((plan, i) => {
-    const y = y0 + 72 + i * 64;
+    const y = y0 + 44 + i * 64;
     const p = episode.belief[step][i];
     const isTrue = plan === truePlan;
     text(plan, x0, y, { size: 18, weight: isTrue ? 600 : 400 });
