@@ -12,6 +12,7 @@ The environment became a burger kitchen on 2026-12-03 ([decision 0001](decisions
 
 ## Open questions
 
+- Why a step with a wrong belief costs less of the plan's value at β = 5 than at β ≤ 2, and where plan-blind loses its value ([explain-inference](experiments/2026-12-03-explain-inference/README.md)); belief lag accounts for the ρ trend within β = 2 and 5, not for the β trend.
 - Why tabular Q-learning plateaus at 0.70–0.76 of value iteration on the instant-cooking kitchen ([kitchen-budget](experiments/2026-12-03-kitchen-budget/README.md)): under full cook the follower does not learn its own chain; the consistency bonus fixes that (best run 0.937), but prep-cook and server scores still fall from 100k to 300k episodes, unexplained ([kitchen-learning-fixes](experiments/2026-12-03-kitchen-learning-fixes/README.md)).
 
 - Station-completion environment, superseded: why the learned oracle follower stays at about 0.85–0.91 of value iteration at ρ > 0 ([q-learning-budget](experiments/2026-12-02-q-learning-budget/README.md)).
