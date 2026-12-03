@@ -19,7 +19,7 @@ from intent_rl.grid import (
     UP,
     Layout,
 )
-from intent_rl.leader import PLANS, ROLE, Leader, target
+from intent_rl.leader import PLANS, ROLE, Leader, Saboteur, target
 
 LAYOUT = Layout(TEST_LAYOUT)
 COOKING = READY + 2  # a patty with 2 steps left
@@ -140,3 +140,37 @@ def test_plan_switch_rate_matches_rho():
     rho, n = 0.2, 2000
     standard_error = (rho * (1 - rho) / n) ** 0.5
     assert abs(plan_change_rate(rho) - rho) < 4 * standard_error
+
+
+# Right of the fridge's access cell (1, 1) and above the grill: blocks the short route to serve.
+BLOCK = (1, 2)
+
+
+def test_saboteur_walks_to_the_blocking_cell_and_never_interacts():
+    # From the start (5, 1), up the left corridor to (1, 1) and right: 5 steps.
+    env = make_env(beta=5.0, rho=0.0, leader=Saboteur(LAYOUT, BLOCK))
+    env.reset(seed=0)
+    cells, actions = [], []
+    for _ in range(env.horizon):
+        env.step(STAY)
+        cells.append(env.leader_cell)
+        actions.append(env.leader_action)
+    assert cells[3:5] == [(1, 1), BLOCK]
+    assert set(cells[4:]) == {BLOCK}
+    assert INTERACT not in actions
+
+
+def test_switched_saboteur_cooperates_until_its_switch_step():
+    cooperator = Leader(LAYOUT, beta=30.0, rho=0.0)
+    saboteur = Saboteur(LAYOUT, BLOCK, cooperator, switch_steps=[30])
+    env = make_env(beta=5.0, rho=0.0, leader=saboteur)
+    env.reset(seed=0, options={"plan": "full cook"})
+    plans, actions = [], []
+    for _ in range(env.horizon):
+        plans.append(env.step(STAY)[4]["plan"])
+        actions.append(env.leader_action)
+    assert set(plans[:30]) == {"full cook"}
+    assert set(plans[30:]) == {"sabotage"}
+    assert INTERACT in actions[:30]
+    assert INTERACT not in actions[30:]
+    assert env.leader_cell == BLOCK

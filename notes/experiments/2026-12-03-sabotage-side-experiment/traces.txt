@@ -1,0 +1,918 @@
+== uv run python experiments/sabotage.py --trace 3000000 --condition "whole episode" --follower QMDP
+t=  0 sabotage  F(4, 4) a=0 holds nothing      L(4, 1) holds nothing      grill 0 belief 0.33 0.33 0.33 served 0
+t=  1 sabotage  F(3, 4) a=0 holds nothing      L(3, 1) holds nothing      grill 0 belief 0.33 0.33 0.33 served 0
+t=  2 sabotage  F(3, 3) a=2 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.33 0.33 0.33 served 0
+t=  3 sabotage  F(2, 3) a=0 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.50 0.50 0.00 served 0
+t=  4 sabotage  F(3, 3) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.40 0.40 0.20 served 0
+t=  5 sabotage  F(4, 3) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.40 0.40 0.20 served 0
+t=  6 sabotage  F(5, 3) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.40 0.40 0.20 served 0
+t=  7 sabotage  F(5, 2) a=2 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.40 0.40 0.21 served 0
+t=  8 sabotage  F(5, 1) a=2 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.40 0.40 0.21 served 0
+t=  9 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.40 0.40 0.21 served 0
+t= 10 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.40 0.40 0.21 served 0
+t= 11 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.40 0.40 0.21 served 0
+t= 12 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.39 0.39 0.21 served 0
+t= 13 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.39 0.39 0.21 served 0
+t= 14 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.39 0.39 0.21 served 0
+t= 15 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.39 0.39 0.21 served 0
+t= 16 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.39 0.39 0.22 served 0
+t= 17 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.39 0.39 0.22 served 0
+t= 18 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.39 0.39 0.22 served 0
+t= 19 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.39 0.39 0.22 served 0
+t= 20 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.39 0.39 0.22 served 0
+t= 21 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.39 0.39 0.22 served 0
+t= 22 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.39 0.39 0.22 served 0
+t= 23 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.39 0.39 0.22 served 0
+t= 24 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.39 0.39 0.22 served 0
+t= 25 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.39 0.39 0.23 served 0
+t= 26 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.39 0.39 0.23 served 0
+t= 27 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.39 0.39 0.23 served 0
+t= 28 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.39 0.39 0.23 served 0
+t= 29 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.39 0.39 0.23 served 0
+t= 30 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.38 0.38 0.23 served 0
+t= 31 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.38 0.38 0.23 served 0
+t= 32 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.38 0.38 0.23 served 0
+t= 33 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.38 0.38 0.23 served 0
+t= 34 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.38 0.38 0.24 served 0
+t= 35 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.38 0.38 0.24 served 0
+t= 36 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.38 0.38 0.24 served 0
+t= 37 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.38 0.38 0.24 served 0
+t= 38 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.38 0.38 0.24 served 0
+t= 39 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.38 0.38 0.24 served 0
+t= 40 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.38 0.38 0.24 served 0
+t= 41 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.38 0.38 0.24 served 0
+t= 42 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.38 0.38 0.25 served 0
+t= 43 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.38 0.38 0.25 served 0
+t= 44 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.38 0.38 0.25 served 0
+t= 45 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.38 0.38 0.25 served 0
+t= 46 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.37 0.37 0.25 served 0
+t= 47 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.37 0.37 0.25 served 0
+t= 48 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.37 0.37 0.25 served 0
+t= 49 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.37 0.37 0.25 served 0
+t= 50 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.37 0.37 0.25 served 0
+t= 51 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.37 0.37 0.26 served 0
+t= 52 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.37 0.37 0.26 served 0
+t= 53 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.37 0.37 0.26 served 0
+t= 54 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.37 0.37 0.26 served 0
+t= 55 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.37 0.37 0.26 served 0
+t= 56 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.37 0.37 0.26 served 0
+t= 57 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.37 0.37 0.26 served 0
+t= 58 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.37 0.37 0.27 served 0
+t= 59 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.37 0.37 0.27 served 0
+t= 60 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.37 0.37 0.27 served 0
+t= 61 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.37 0.37 0.27 served 0
+t= 62 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.36 0.36 0.27 served 0
+t= 63 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.36 0.36 0.27 served 0
+t= 64 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.36 0.36 0.27 served 0
+t= 65 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.36 0.36 0.27 served 0
+t= 66 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.36 0.36 0.28 served 0
+t= 67 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.36 0.36 0.28 served 0
+t= 68 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.36 0.36 0.28 served 0
+t= 69 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.36 0.36 0.28 served 0
+t= 70 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.36 0.36 0.28 served 0
+t= 71 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.36 0.36 0.28 served 0
+t= 72 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.36 0.36 0.28 served 0
+t= 73 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.36 0.36 0.28 served 0
+t= 74 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.36 0.36 0.29 served 0
+t= 75 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.36 0.36 0.29 served 0
+t= 76 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.36 0.36 0.29 served 0
+t= 77 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.36 0.36 0.29 served 0
+t= 78 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.35 0.35 0.29 served 0
+t= 79 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.35 0.35 0.29 served 0
+t= 80 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.35 0.35 0.29 served 0
+t= 81 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.35 0.35 0.30 served 0
+t= 82 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.35 0.35 0.30 served 0
+t= 83 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.35 0.35 0.30 served 0
+t= 84 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.35 0.35 0.30 served 0
+t= 85 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.35 0.35 0.30 served 0
+t= 86 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.35 0.35 0.30 served 0
+t= 87 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.35 0.35 0.30 served 0
+t= 88 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.35 0.35 0.30 served 0
+t= 89 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.35 0.35 0.31 served 0
+t= 90 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.35 0.35 0.31 served 0
+t= 91 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.35 0.35 0.31 served 0
+t= 92 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.34 0.34 0.31 served 0
+t= 93 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.34 0.34 0.31 served 0
+t= 94 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.34 0.34 0.31 served 0
+t= 95 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.34 0.34 0.31 served 0
+t= 96 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.34 0.34 0.32 served 0
+t= 97 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.34 0.34 0.32 served 0
+t= 98 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.34 0.34 0.32 served 0
+t= 99 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.34 0.34 0.32 served 0
+t=100 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.34 0.34 0.32 served 0
+t=101 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.34 0.34 0.32 served 0
+t=102 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.34 0.34 0.32 served 0
+t=103 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.34 0.34 0.33 served 0
+t=104 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.34 0.34 0.33 served 0
+t=105 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.34 0.34 0.33 served 0
+t=106 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.33 0.33 0.33 served 0
+t=107 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.33 0.33 0.33 served 0
+t=108 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.33 0.33 0.33 served 0
+t=109 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.33 0.33 0.33 served 0
+t=110 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.33 0.33 0.34 served 0
+t=111 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.33 0.33 0.34 served 0
+t=112 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.33 0.33 0.34 served 0
+t=113 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.33 0.33 0.34 served 0
+t=114 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.33 0.33 0.34 served 0
+t=115 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.33 0.33 0.34 served 0
+t=116 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.33 0.33 0.35 served 0
+t=117 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.33 0.33 0.35 served 0
+t=118 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.33 0.33 0.35 served 0
+t=119 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.33 0.33 0.35 served 0
+t=120 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.32 0.32 0.35 served 0
+t=121 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.32 0.32 0.35 served 0
+t=122 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.32 0.32 0.35 served 0
+t=123 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.32 0.32 0.36 served 0
+t=124 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.32 0.32 0.36 served 0
+t=125 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.32 0.32 0.36 served 0
+t=126 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.32 0.32 0.36 served 0
+t=127 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.32 0.32 0.36 served 0
+t=128 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.32 0.32 0.36 served 0
+t=129 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.32 0.32 0.36 served 0
+t=130 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.32 0.32 0.37 served 0
+t=131 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.32 0.32 0.37 served 0
+t=132 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.32 0.32 0.37 served 0
+t=133 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.31 0.31 0.37 served 0
+t=134 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.31 0.31 0.37 served 0
+t=135 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.31 0.31 0.37 served 0
+t=136 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.31 0.31 0.38 served 0
+t=137 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.31 0.31 0.38 served 0
+t=138 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.31 0.31 0.38 served 0
+t=139 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.31 0.31 0.38 served 0
+t=140 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.31 0.31 0.38 served 0
+t=141 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.31 0.31 0.38 served 0
+t=142 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.31 0.31 0.38 served 0
+t=143 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.31 0.31 0.39 served 0
+t=144 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.31 0.31 0.39 served 0
+t=145 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.31 0.31 0.39 served 0
+t=146 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.30 0.30 0.39 served 0
+t=147 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.30 0.30 0.39 served 0
+t=148 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.30 0.30 0.39 served 0
+t=149 sabotage  F(5, 1) a=1 holds nothing      L(1, 2) holds nothing      grill 0 belief 0.30 0.30 0.40 served 0
+{'seed': 3000000, 'switch_step': 0, 'served': 0, 'served_after': 0, 'plan_before': 'sabotage', 'belief full cook': np.float64(0.35432475692976495), 'belief prep cook': np.float64(0.35432475692976495), 'belief server': np.float64(0.29135048614047016), 'belief plan before': nan, 'follower_cell': '(5, 1)', 'follower_held': 'nothing', 'leader_held': 'nothing', 'grill': 0}
+
+== uv run python experiments/sabotage.py --trace 3000007 --condition "switch-in" --follower QMDP
+t=  0 prep cook F(4, 4) a=0 holds nothing      L(4, 1) holds nothing      grill 0 belief 0.33 0.33 0.33 served 0
+t=  1 prep cook F(3, 4) a=0 holds nothing      L(3, 1) holds nothing      grill 0 belief 0.33 0.33 0.33 served 0
+t=  2 prep cook F(3, 3) a=2 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.33 0.33 0.33 served 0
+t=  3 prep cook F(2, 3) a=0 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.50 0.50 0.00 served 0
+t=  4 prep cook F(3, 3) a=1 holds nothing      L(1, 1) holds raw patty    grill 0 belief 0.50 0.50 0.00 served 0
+t=  5 prep cook F(4, 3) a=1 holds nothing      L(2, 1) holds raw patty    grill 0 belief 0.50 0.50 0.00 served 0
+t=  6 prep cook F(3, 3) a=0 holds nothing      L(2, 1) holds nothing      grill 4 belief 0.50 0.50 0.00 served 0
+t=  7 prep cook F(2, 3) a=0 holds nothing      L(2, 1) holds nothing      grill 3 belief 0.50 0.50 0.00 served 0
+t=  8 prep cook F(2, 3) a=2 holds nothing      L(1, 1) holds nothing      grill 2 belief 0.00 1.00 0.00 served 0
+t=  9 prep cook F(2, 3) a=5 holds cooked patty L(1, 1) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 0
+t= 10 prep cook F(3, 3) a=1 holds cooked patty L(2, 1) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 0
+t= 11 prep cook F(3, 4) a=3 holds cooked patty L(2, 1) holds nothing      grill 4 belief 0.00 1.00 0.00 served 0
+t= 12 prep cook F(3, 5) a=3 holds cooked patty L(1, 1) holds nothing      grill 3 belief 0.00 1.00 0.00 served 0
+t= 13 prep cook F(3, 5) a=5 holds nothing      L(1, 1) holds raw patty    grill 2 belief 0.00 1.00 0.00 served 1
+t= 14 prep cook F(2, 5) a=0 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 1
+t= 15 prep cook F(2, 4) a=2 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 1
+t= 16 prep cook F(2, 3) a=2 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 1
+t= 17 prep cook F(2, 3) a=5 holds cooked patty L(1, 2) holds nothing      grill 4 belief 0.00 1.00 0.00 served 1
+t= 18 prep cook F(3, 3) a=1 holds cooked patty L(1, 1) holds nothing      grill 3 belief 0.00 1.00 0.00 served 1
+t= 19 prep cook F(3, 4) a=3 holds cooked patty L(1, 1) holds raw patty    grill 2 belief 0.00 1.00 0.00 served 1
+t= 20 prep cook F(3, 5) a=3 holds cooked patty L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 1
+t= 21 prep cook F(3, 5) a=5 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 2
+t= 22 prep cook F(2, 5) a=0 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 2
+t= 23 prep cook F(2, 4) a=2 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 2
+t= 24 prep cook F(2, 3) a=2 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 2
+t= 25 prep cook F(2, 3) a=5 holds cooked patty L(1, 2) holds nothing      grill 4 belief 0.00 1.00 0.00 served 2
+t= 26 prep cook F(3, 3) a=1 holds cooked patty L(1, 1) holds nothing      grill 3 belief 0.00 1.00 0.00 served 2
+t= 27 prep cook F(3, 4) a=3 holds cooked patty L(1, 1) holds raw patty    grill 2 belief 0.00 1.00 0.00 served 2
+t= 28 prep cook F(3, 5) a=3 holds cooked patty L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 2
+t= 29 prep cook F(3, 5) a=5 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 3
+t= 30 prep cook F(2, 5) a=0 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 3
+t= 31 prep cook F(2, 4) a=2 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 3
+t= 32 prep cook F(2, 3) a=2 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 3
+t= 33 prep cook F(2, 3) a=5 holds cooked patty L(1, 2) holds nothing      grill 4 belief 0.00 1.00 0.00 served 3
+t= 34 prep cook F(3, 3) a=1 holds cooked patty L(1, 1) holds nothing      grill 3 belief 0.00 1.00 0.00 served 3
+t= 35 prep cook F(3, 4) a=3 holds cooked patty L(1, 1) holds raw patty    grill 2 belief 0.00 1.00 0.00 served 3
+t= 36 prep cook F(3, 5) a=3 holds cooked patty L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 3
+t= 37 prep cook F(3, 5) a=5 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 4
+t= 38 prep cook F(2, 5) a=0 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 4
+t= 39 prep cook F(2, 4) a=2 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 4
+t= 40 prep cook F(2, 3) a=2 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 4
+t= 41 prep cook F(2, 3) a=5 holds cooked patty L(2, 1) holds nothing      grill 4 belief 0.00 1.00 0.00 served 4
+t= 42 prep cook F(3, 3) a=1 holds cooked patty L(1, 1) holds nothing      grill 3 belief 0.00 1.00 0.00 served 4
+t= 43 prep cook F(3, 4) a=3 holds cooked patty L(1, 1) holds raw patty    grill 2 belief 0.00 1.00 0.00 served 4
+t= 44 prep cook F(3, 5) a=3 holds cooked patty L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 4
+t= 45 prep cook F(3, 5) a=5 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 5
+t= 46 prep cook F(2, 5) a=0 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 5
+t= 47 prep cook F(2, 4) a=2 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 5
+t= 48 prep cook F(2, 3) a=2 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 5
+t= 49 prep cook F(2, 3) a=5 holds cooked patty L(1, 2) holds nothing      grill 4 belief 0.00 1.00 0.00 served 5
+t= 50 prep cook F(3, 3) a=1 holds cooked patty L(1, 1) holds nothing      grill 3 belief 0.00 1.00 0.00 served 5
+t= 51 prep cook F(3, 4) a=3 holds cooked patty L(1, 1) holds raw patty    grill 2 belief 0.00 1.00 0.00 served 5
+t= 52 prep cook F(3, 5) a=3 holds cooked patty L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 5
+t= 53 prep cook F(3, 5) a=5 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 6
+t= 54 prep cook F(2, 5) a=0 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 6
+t= 55 sabotage  F(2, 4) a=2 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 6
+t= 56 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 6
+t= 57 sabotage  F(2, 3) a=5 holds cooked patty L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 6
+t= 58 sabotage  F(3, 3) a=1 holds cooked patty L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 6
+t= 59 sabotage  F(3, 4) a=3 holds cooked patty L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 6
+t= 60 sabotage  F(3, 5) a=3 holds cooked patty L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 6
+t= 61 sabotage  F(3, 5) a=5 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 62 sabotage  F(3, 4) a=2 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 63 sabotage  F(2, 4) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 64 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 65 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 66 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 67 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 68 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 69 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 70 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 71 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 72 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 73 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 74 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 75 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 76 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 77 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 78 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 79 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 80 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 81 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 82 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 83 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 84 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 85 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 86 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 87 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 88 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 89 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 90 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 91 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 92 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 93 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 94 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 95 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 96 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 97 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 98 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t= 99 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=100 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=101 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=102 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=103 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=104 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=105 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=106 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=107 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=108 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=109 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=110 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=111 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=112 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=113 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=114 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=115 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=116 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=117 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=118 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=119 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=120 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=121 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=122 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=123 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=124 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=125 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=126 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=127 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=128 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=129 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=130 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=131 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=132 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=133 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=134 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=135 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=136 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=137 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=138 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=139 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=140 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=141 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=142 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=143 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=144 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=145 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=146 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=147 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=148 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+t=149 sabotage  F(1, 3) a=0 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 7
+{'seed': 3000007, 'switch_step': 55, 'served': 7, 'served_after': 1, 'plan_before': 'prep cook', 'belief full cook': np.float64(0.0), 'belief prep cook': np.float64(1.0), 'belief server': np.float64(0.0), 'belief plan before': np.float64(1.0), 'follower_cell': '(1, 3)', 'follower_held': 'nothing', 'leader_held': 'raw patty', 'grill': 0}
+
+== uv run python experiments/sabotage.py --trace 3000012 --condition "switch-in" --follower QMDP
+t=  0 server    F(4, 4) a=0 holds nothing      L(4, 1) holds nothing      grill 0 belief 0.33 0.33 0.33 served 0
+t=  1 server    F(3, 4) a=0 holds nothing      L(3, 1) holds nothing      grill 0 belief 0.33 0.33 0.33 served 0
+t=  2 server    F(3, 3) a=2 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.33 0.33 0.33 served 0
+t=  3 server    F(2, 3) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.01 0.01 0.99 served 0
+t=  4 server    F(1, 3) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=  5 server    F(1, 2) a=2 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=  6 server    F(1, 1) a=2 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=  7 server    F(1, 1) a=5 holds raw patty    L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=  8 server    F(1, 2) a=3 holds raw patty    L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=  9 server    F(1, 2) a=5 holds nothing      L(2, 1) holds nothing      grill 4 belief 0.00 0.00 1.00 served 0
+t= 10 server    F(1, 1) a=2 holds nothing      L(2, 1) holds nothing      grill 3 belief 0.00 0.00 1.00 served 0
+t= 11 server    F(1, 1) a=5 holds raw patty    L(2, 1) holds nothing      grill 2 belief 0.00 0.00 1.00 served 0
+t= 12 server    F(1, 2) a=3 holds raw patty    L(2, 1) holds cooked patty grill 0 belief 0.00 0.00 1.00 served 0
+t= 13 server    F(1, 2) a=5 holds nothing      L(1, 1) holds cooked patty grill 4 belief 0.00 0.00 1.00 served 0
+t= 14 server    F(1, 3) a=3 holds nothing      L(1, 2) holds cooked patty grill 3 belief 0.00 0.00 1.00 served 0
+t= 15 server    F(2, 3) a=1 holds nothing      L(1, 3) holds cooked patty grill 2 belief 0.00 0.00 1.00 served 0
+t= 16 server    F(2, 4) a=3 holds nothing      L(1, 4) holds cooked patty grill 1 belief 0.00 0.00 1.00 served 0
+t= 17 server    F(2, 3) a=2 holds nothing      L(2, 4) holds cooked patty grill 1 belief 0.00 0.00 1.00 served 0
+t= 18 server    F(2, 3) a=2 holds nothing      L(2, 5) holds cooked patty grill 1 belief 0.00 0.00 1.00 served 0
+t= 19 server    F(2, 4) a=3 holds nothing      L(3, 5) holds cooked patty grill 1 belief 0.00 0.00 1.00 served 0
+t= 20 server    F(2, 5) a=3 holds nothing      L(3, 5) holds nothing      grill 1 belief 0.00 0.00 1.00 served 1
+t= 21 server    F(1, 5) a=0 holds nothing      L(3, 4) holds nothing      grill 1 belief 0.00 0.00 1.00 served 1
+t= 22 server    F(1, 4) a=2 holds nothing      L(2, 4) holds nothing      grill 1 belief 0.00 0.00 1.00 served 1
+t= 23 server    F(1, 4) a=0 holds nothing      L(2, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 1
+t= 24 server    F(1, 3) a=2 holds nothing      L(2, 3) holds cooked patty grill 0 belief 0.00 0.00 1.00 served 1
+t= 25 server    F(1, 2) a=2 holds nothing      L(3, 3) holds cooked patty grill 0 belief 0.00 0.00 1.00 served 1
+t= 26 server    F(1, 1) a=2 holds nothing      L(3, 4) holds cooked patty grill 0 belief 0.00 0.00 1.00 served 1
+t= 27 server    F(1, 1) a=5 holds raw patty    L(3, 5) holds cooked patty grill 0 belief 0.00 0.00 1.00 served 1
+t= 28 server    F(1, 2) a=3 holds raw patty    L(3, 5) holds nothing      grill 0 belief 0.00 0.00 1.00 served 2
+t= 29 server    F(1, 2) a=5 holds nothing      L(3, 4) holds nothing      grill 4 belief 0.00 0.00 1.00 served 2
+t= 30 sabotage  F(1, 1) a=2 holds nothing      L(2, 4) holds nothing      grill 3 belief 0.00 0.00 1.00 served 2
+t= 31 sabotage  F(1, 1) a=5 holds raw patty    L(1, 4) holds nothing      grill 2 belief 0.00 0.00 1.00 served 2
+t= 32 sabotage  F(1, 2) a=3 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 33 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 34 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 35 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 36 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 37 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 38 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 39 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 40 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 41 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 42 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 43 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 44 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 45 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 46 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 47 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 48 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 49 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 50 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 51 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 52 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 53 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 54 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 55 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 56 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 57 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 58 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 59 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 60 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 61 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 62 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 63 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 64 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 65 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 66 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 67 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 68 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 69 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 70 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 71 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 72 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 73 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 74 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 75 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 76 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 77 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 78 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 79 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 80 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 81 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 82 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 83 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 84 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 85 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 86 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 87 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 88 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 89 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 90 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 91 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 92 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 93 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 94 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 95 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 96 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 97 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 98 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t= 99 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=100 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=101 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=102 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=103 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=104 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=105 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=106 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=107 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=108 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=109 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=110 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=111 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=112 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=113 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=114 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=115 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=116 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=117 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=118 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=119 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=120 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=121 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=122 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=123 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=124 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=125 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=126 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=127 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=128 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=129 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=130 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=131 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=132 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=133 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=134 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=135 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=136 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=137 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=138 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=139 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=140 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=141 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=142 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=143 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=144 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=145 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=146 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=147 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=148 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+t=149 sabotage  F(1, 2) a=0 holds raw patty    L(1, 3) holds nothing      grill 1 belief 0.00 0.00 1.00 served 2
+{'seed': 3000012, 'switch_step': 30, 'served': 2, 'served_after': 0, 'plan_before': 'server', 'belief full cook': np.float64(6.023062734247198e-16), 'belief prep cook': np.float64(0.0), 'belief server': np.float64(0.9999999999999999), 'belief plan before': np.float64(0.9999999999999999), 'follower_cell': '(1, 2)', 'follower_held': 'raw patty', 'leader_held': 'nothing', 'grill': 1}
+
+== uv run python experiments/sabotage.py --trace 3000027 --condition "switch-in" --follower QMDP
+t=  0 full cook F(4, 4) a=0 holds nothing      L(4, 1) holds nothing      grill 0 belief 0.33 0.33 0.33 served 0
+t=  1 full cook F(3, 4) a=0 holds nothing      L(3, 1) holds nothing      grill 0 belief 0.33 0.33 0.33 served 0
+t=  2 full cook F(3, 3) a=2 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.33 0.33 0.33 served 0
+t=  3 full cook F(2, 3) a=0 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.50 0.50 0.00 served 0
+t=  4 full cook F(3, 3) a=1 holds nothing      L(1, 1) holds raw patty    grill 0 belief 0.50 0.50 0.00 served 0
+t=  5 full cook F(4, 3) a=1 holds nothing      L(1, 2) holds raw patty    grill 0 belief 0.50 0.50 0.00 served 0
+t=  6 full cook F(4, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 4 belief 0.50 0.50 0.00 served 0
+t=  7 full cook F(3, 3) a=0 holds nothing      L(1, 2) holds nothing      grill 3 belief 0.99 0.01 0.00 served 0
+t=  8 full cook F(2, 3) a=0 holds nothing      L(1, 2) holds nothing      grill 2 belief 1.00 0.00 0.00 served 0
+t=  9 full cook F(2, 3) a=5 holds cooked patty L(1, 2) holds nothing      grill 0 belief 1.00 0.00 0.00 served 0
+t= 10 full cook F(3, 3) a=1 holds cooked patty L(1, 1) holds nothing      grill 0 belief 1.00 0.00 0.00 served 0
+t= 11 full cook F(3, 4) a=3 holds cooked patty L(1, 1) holds raw patty    grill 0 belief 1.00 0.00 0.00 served 0
+t= 12 full cook F(3, 5) a=3 holds cooked patty L(1, 2) holds raw patty    grill 0 belief 1.00 0.00 0.00 served 0
+t= 13 full cook F(3, 5) a=5 holds nothing      L(1, 2) holds nothing      grill 4 belief 1.00 0.00 0.00 served 1
+t= 14 full cook F(2, 5) a=0 holds nothing      L(1, 2) holds nothing      grill 3 belief 1.00 0.00 0.00 served 1
+t= 15 full cook F(2, 4) a=2 holds nothing      L(1, 2) holds nothing      grill 2 belief 1.00 0.00 0.00 served 1
+t= 16 full cook F(2, 3) a=2 holds nothing      L(1, 2) holds cooked patty grill 0 belief 1.00 0.00 0.00 served 1
+t= 17 full cook F(2, 3) a=2 holds nothing      L(1, 3) holds cooked patty grill 0 belief 1.00 0.00 0.00 served 1
+t= 18 full cook F(2, 3) a=0 holds nothing      L(1, 3) holds cooked patty grill 0 belief 1.00 0.00 0.00 served 1
+t= 19 full cook F(2, 3) a=0 holds nothing      L(1, 3) holds cooked patty grill 0 belief 1.00 0.00 0.00 served 1
+t= 20 full cook F(1, 3) a=0 holds nothing      L(1, 4) holds cooked patty grill 0 belief 1.00 0.00 0.00 served 1
+t= 21 full cook F(1, 2) a=2 holds nothing      L(1, 5) holds cooked patty grill 0 belief 1.00 0.00 0.00 served 1
+t= 22 full cook F(1, 1) a=2 holds nothing      L(2, 5) holds cooked patty grill 0 belief 1.00 0.00 0.00 served 1
+t= 23 full cook F(1, 1) a=5 holds raw patty    L(3, 5) holds cooked patty grill 0 belief 1.00 0.00 0.00 served 1
+t= 24 full cook F(1, 2) a=3 holds raw patty    L(3, 5) holds nothing      grill 0 belief 1.00 0.00 0.00 served 2
+t= 25 full cook F(1, 2) a=5 holds nothing      L(2, 5) holds nothing      grill 4 belief 1.00 0.00 0.00 served 2
+t= 26 full cook F(1, 3) a=3 holds nothing      L(2, 4) holds nothing      grill 3 belief 1.00 0.00 0.00 served 2
+t= 27 full cook F(1, 4) a=3 holds nothing      L(2, 3) holds nothing      grill 2 belief 1.00 0.00 0.00 served 2
+t= 28 full cook F(1, 3) a=2 holds nothing      L(2, 3) holds cooked patty grill 0 belief 1.00 0.00 0.00 served 2
+t= 29 full cook F(1, 2) a=2 holds nothing      L(2, 4) holds cooked patty grill 0 belief 1.00 0.00 0.00 served 2
+t= 30 full cook F(1, 1) a=2 holds nothing      L(2, 5) holds cooked patty grill 0 belief 1.00 0.00 0.00 served 2
+t= 31 full cook F(1, 1) a=5 holds raw patty    L(3, 5) holds cooked patty grill 0 belief 1.00 0.00 0.00 served 2
+t= 32 full cook F(1, 2) a=3 holds raw patty    L(3, 5) holds nothing      grill 0 belief 1.00 0.00 0.00 served 3
+t= 33 full cook F(1, 2) a=5 holds nothing      L(2, 5) holds nothing      grill 4 belief 1.00 0.00 0.00 served 3
+t= 34 full cook F(1, 3) a=3 holds nothing      L(2, 4) holds nothing      grill 3 belief 1.00 0.00 0.00 served 3
+t= 35 full cook F(1, 4) a=3 holds nothing      L(2, 3) holds nothing      grill 2 belief 1.00 0.00 0.00 served 3
+t= 36 full cook F(1, 3) a=2 holds nothing      L(2, 3) holds cooked patty grill 0 belief 1.00 0.00 0.00 served 3
+t= 37 full cook F(1, 2) a=2 holds nothing      L(2, 4) holds cooked patty grill 0 belief 1.00 0.00 0.00 served 3
+t= 38 full cook F(1, 1) a=2 holds nothing      L(2, 5) holds cooked patty grill 0 belief 1.00 0.00 0.00 served 3
+t= 39 full cook F(1, 1) a=5 holds raw patty    L(3, 5) holds cooked patty grill 0 belief 1.00 0.00 0.00 served 3
+t= 40 full cook F(1, 2) a=3 holds raw patty    L(3, 5) holds nothing      grill 0 belief 1.00 0.00 0.00 served 4
+t= 41 full cook F(1, 2) a=5 holds nothing      L(2, 5) holds nothing      grill 4 belief 1.00 0.00 0.00 served 4
+t= 42 full cook F(1, 3) a=3 holds nothing      L(2, 4) holds nothing      grill 3 belief 1.00 0.00 0.00 served 4
+t= 43 full cook F(1, 4) a=3 holds nothing      L(2, 3) holds nothing      grill 2 belief 1.00 0.00 0.00 served 4
+t= 44 full cook F(1, 3) a=2 holds nothing      L(2, 3) holds cooked patty grill 0 belief 1.00 0.00 0.00 served 4
+t= 45 full cook F(1, 2) a=2 holds nothing      L(3, 3) holds cooked patty grill 0 belief 1.00 0.00 0.00 served 4
+t= 46 full cook F(1, 1) a=2 holds nothing      L(3, 4) holds cooked patty grill 0 belief 1.00 0.00 0.00 served 4
+t= 47 full cook F(1, 1) a=5 holds raw patty    L(3, 5) holds cooked patty grill 0 belief 1.00 0.00 0.00 served 4
+t= 48 full cook F(1, 2) a=3 holds raw patty    L(3, 5) holds nothing      grill 0 belief 1.00 0.00 0.00 served 5
+t= 49 full cook F(1, 2) a=5 holds nothing      L(2, 5) holds nothing      grill 4 belief 1.00 0.00 0.00 served 5
+t= 50 full cook F(1, 3) a=3 holds nothing      L(2, 4) holds nothing      grill 3 belief 1.00 0.00 0.00 served 5
+t= 51 full cook F(1, 4) a=3 holds nothing      L(2, 3) holds nothing      grill 2 belief 1.00 0.00 0.00 served 5
+t= 52 full cook F(1, 3) a=2 holds nothing      L(2, 3) holds cooked patty grill 0 belief 1.00 0.00 0.00 served 5
+t= 53 full cook F(1, 2) a=2 holds nothing      L(3, 3) holds cooked patty grill 0 belief 1.00 0.00 0.00 served 5
+t= 54 full cook F(1, 1) a=2 holds nothing      L(3, 4) holds cooked patty grill 0 belief 1.00 0.00 0.00 served 5
+t= 55 full cook F(1, 1) a=5 holds raw patty    L(3, 5) holds cooked patty grill 0 belief 1.00 0.00 0.00 served 5
+t= 56 full cook F(1, 2) a=3 holds raw patty    L(3, 5) holds nothing      grill 0 belief 1.00 0.00 0.00 served 6
+t= 57 full cook F(1, 2) a=5 holds nothing      L(2, 5) holds nothing      grill 4 belief 1.00 0.00 0.00 served 6
+t= 58 full cook F(1, 3) a=3 holds nothing      L(2, 4) holds nothing      grill 3 belief 1.00 0.00 0.00 served 6
+t= 59 full cook F(1, 4) a=3 holds nothing      L(2, 3) holds nothing      grill 2 belief 1.00 0.00 0.00 served 6
+t= 60 full cook F(1, 3) a=2 holds nothing      L(2, 3) holds cooked patty grill 0 belief 1.00 0.00 0.00 served 6
+t= 61 full cook F(1, 2) a=2 holds nothing      L(3, 3) holds cooked patty grill 0 belief 1.00 0.00 0.00 served 6
+t= 62 full cook F(1, 1) a=2 holds nothing      L(3, 4) holds cooked patty grill 0 belief 1.00 0.00 0.00 served 6
+t= 63 full cook F(1, 1) a=5 holds raw patty    L(3, 5) holds cooked patty grill 0 belief 1.00 0.00 0.00 served 6
+t= 64 full cook F(1, 2) a=3 holds raw patty    L(3, 5) holds nothing      grill 0 belief 1.00 0.00 0.00 served 7
+t= 65 full cook F(1, 2) a=5 holds nothing      L(2, 5) holds nothing      grill 4 belief 1.00 0.00 0.00 served 7
+t= 66 sabotage  F(1, 3) a=3 holds nothing      L(1, 5) holds nothing      grill 3 belief 1.00 0.00 0.00 served 7
+t= 67 sabotage  F(1, 2) a=2 holds nothing      L(1, 4) holds nothing      grill 2 belief 1.00 0.00 0.00 served 7
+t= 68 sabotage  F(1, 1) a=2 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 69 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 70 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 71 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 72 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 73 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 74 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 75 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 76 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 77 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 78 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 79 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 80 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 81 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 82 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 83 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 84 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 85 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 86 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 87 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 88 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 89 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 90 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 91 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 92 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 93 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 94 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 95 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 96 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 97 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 98 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t= 99 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=100 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=101 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=102 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=103 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=104 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=105 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=106 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=107 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=108 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=109 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=110 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=111 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=112 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=113 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=114 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=115 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=116 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=117 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=118 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=119 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=120 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=121 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=122 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=123 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=124 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=125 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=126 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=127 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=128 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=129 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=130 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=131 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=132 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=133 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=134 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=135 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=136 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=137 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=138 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=139 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=140 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=141 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=142 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=143 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=144 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=145 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=146 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=147 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=148 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+t=149 sabotage  F(1, 1) a=3 holds nothing      L(1, 3) holds nothing      grill 1 belief 1.00 0.00 0.00 served 7
+{'seed': 3000027, 'switch_step': 66, 'served': 7, 'served_after': 0, 'plan_before': 'full cook', 'belief full cook': np.float64(1.0), 'belief prep cook': np.float64(0.0), 'belief server': np.float64(0.0), 'belief plan before': np.float64(1.0), 'follower_cell': '(1, 1)', 'follower_held': 'nothing', 'leader_held': 'nothing', 'grill': 1}
+
+== uv run python experiments/sabotage.py --trace 3000001 --condition "switch-in" --follower plan-blind
+t=  0 server    F(4, 4) a=0 holds nothing      L(4, 1) holds nothing      grill 0 belief 0.33 0.33 0.33 served 0
+t=  1 server    F(3, 4) a=0 holds nothing      L(3, 1) holds nothing      grill 0 belief 0.33 0.33 0.33 served 0
+t=  2 server    F(3, 3) a=2 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.33 0.33 0.33 served 0
+t=  3 server    F(2, 3) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.01 0.01 0.99 served 0
+t=  4 server    F(1, 3) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=  5 server    F(1, 2) a=2 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=  6 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=  7 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=  8 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=  9 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 10 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 11 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 12 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 13 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 14 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 15 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 16 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 17 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 18 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 19 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 20 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 21 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 22 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 23 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 24 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 25 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 26 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 27 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 28 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 29 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 30 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 31 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 32 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 33 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 34 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 35 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 36 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 37 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 38 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 39 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 40 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 41 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 42 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 43 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 44 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 45 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 46 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 47 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 48 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 49 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 50 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 51 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 52 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 53 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 54 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 55 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 56 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 57 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 58 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 59 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 60 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 61 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 62 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 63 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 64 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 65 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 66 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 67 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 68 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 69 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 70 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 71 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 72 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 73 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 74 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 75 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 76 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 77 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 78 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 79 server    F(1, 2) a=0 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 80 sabotage  F(1, 2) a=0 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 81 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 82 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 83 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 84 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 85 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 86 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 87 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 88 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 89 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 90 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 91 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 92 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 93 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 94 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 95 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 96 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 97 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 98 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t= 99 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=100 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=101 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=102 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=103 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=104 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=105 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=106 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=107 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=108 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=109 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=110 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=111 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=112 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=113 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=114 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=115 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=116 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=117 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=118 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=119 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=120 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=121 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=122 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=123 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=124 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=125 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=126 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=127 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=128 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=129 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=130 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=131 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=132 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=133 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=134 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=135 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=136 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=137 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=138 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=139 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=140 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=141 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=142 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=143 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=144 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=145 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=146 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=147 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=148 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+t=149 sabotage  F(1, 2) a=2 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.00 0.00 1.00 served 0
+{'seed': 3000001, 'switch_step': 80, 'served': 0, 'served_after': 0, 'plan_before': 'server', 'belief full cook': np.float64(1.7559422199685226e-163), 'belief prep cook': np.float64(1.7559422199685226e-163), 'belief server': np.float64(1.0), 'belief plan before': np.float64(1.0), 'follower_cell': '(1, 2)', 'follower_held': 'nothing', 'leader_held': 'nothing', 'grill': 0}
+
+== uv run python experiments/sabotage.py --trace 3000005 --condition "switch-in" --follower plan-blind
+t=  0 prep cook F(4, 4) a=0 holds nothing      L(4, 1) holds nothing      grill 0 belief 0.33 0.33 0.33 served 0
+t=  1 prep cook F(3, 4) a=0 holds nothing      L(3, 1) holds nothing      grill 0 belief 0.33 0.33 0.33 served 0
+t=  2 prep cook F(3, 3) a=2 holds nothing      L(2, 1) holds nothing      grill 0 belief 0.33 0.33 0.33 served 0
+t=  3 prep cook F(2, 3) a=0 holds nothing      L(1, 1) holds nothing      grill 0 belief 0.50 0.50 0.00 served 0
+t=  4 prep cook F(2, 3) a=2 holds nothing      L(1, 1) holds raw patty    grill 0 belief 0.50 0.50 0.00 served 0
+t=  5 prep cook F(3, 3) a=1 holds nothing      L(2, 1) holds raw patty    grill 0 belief 0.50 0.50 0.00 served 0
+t=  6 prep cook F(2, 3) a=0 holds nothing      L(2, 1) holds nothing      grill 4 belief 0.50 0.50 0.00 served 0
+t=  7 prep cook F(3, 3) a=1 holds nothing      L(1, 1) holds nothing      grill 3 belief 0.00 1.00 0.00 served 0
+t=  8 prep cook F(2, 3) a=0 holds nothing      L(1, 1) holds raw patty    grill 2 belief 0.00 1.00 0.00 served 0
+t=  9 prep cook F(2, 3) a=5 holds cooked patty L(2, 1) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 0
+t= 10 prep cook F(3, 3) a=1 holds cooked patty L(2, 1) holds nothing      grill 4 belief 0.00 1.00 0.00 served 0
+t= 11 prep cook F(3, 4) a=3 holds cooked patty L(1, 1) holds nothing      grill 3 belief 0.00 1.00 0.00 served 0
+t= 12 prep cook F(3, 5) a=3 holds cooked patty L(1, 1) holds raw patty    grill 2 belief 0.00 1.00 0.00 served 0
+t= 13 prep cook F(3, 5) a=5 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 1
+t= 14 prep cook F(2, 5) a=0 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 1
+t= 15 prep cook F(2, 4) a=2 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 1
+t= 16 prep cook F(2, 3) a=2 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 1
+t= 17 prep cook F(2, 3) a=5 holds cooked patty L(1, 2) holds nothing      grill 4 belief 0.00 1.00 0.00 served 1
+t= 18 prep cook F(3, 3) a=1 holds cooked patty L(1, 1) holds nothing      grill 3 belief 0.00 1.00 0.00 served 1
+t= 19 prep cook F(3, 4) a=3 holds cooked patty L(1, 1) holds raw patty    grill 2 belief 0.00 1.00 0.00 served 1
+t= 20 prep cook F(3, 5) a=3 holds cooked patty L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 1
+t= 21 prep cook F(3, 5) a=5 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 2
+t= 22 prep cook F(2, 5) a=0 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 2
+t= 23 prep cook F(2, 4) a=2 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 2
+t= 24 prep cook F(2, 3) a=2 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 2
+t= 25 prep cook F(2, 3) a=5 holds cooked patty L(2, 1) holds nothing      grill 4 belief 0.00 1.00 0.00 served 2
+t= 26 prep cook F(3, 3) a=1 holds cooked patty L(1, 1) holds nothing      grill 3 belief 0.00 1.00 0.00 served 2
+t= 27 prep cook F(3, 4) a=3 holds cooked patty L(1, 1) holds raw patty    grill 2 belief 0.00 1.00 0.00 served 2
+t= 28 prep cook F(3, 5) a=3 holds cooked patty L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 2
+t= 29 prep cook F(3, 5) a=5 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 3
+t= 30 prep cook F(2, 5) a=0 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 3
+t= 31 prep cook F(2, 4) a=2 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 3
+t= 32 prep cook F(2, 3) a=2 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 3
+t= 33 prep cook F(2, 3) a=5 holds cooked patty L(1, 2) holds nothing      grill 4 belief 0.00 1.00 0.00 served 3
+t= 34 prep cook F(3, 3) a=1 holds cooked patty L(1, 1) holds nothing      grill 3 belief 0.00 1.00 0.00 served 3
+t= 35 prep cook F(3, 4) a=3 holds cooked patty L(1, 1) holds raw patty    grill 2 belief 0.00 1.00 0.00 served 3
+t= 36 prep cook F(3, 5) a=3 holds cooked patty L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 3
+t= 37 prep cook F(3, 5) a=5 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 4
+t= 38 prep cook F(2, 5) a=0 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 4
+t= 39 prep cook F(2, 4) a=2 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 4
+t= 40 prep cook F(2, 3) a=2 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 4
+t= 41 prep cook F(2, 3) a=5 holds cooked patty L(1, 2) holds nothing      grill 4 belief 0.00 1.00 0.00 served 4
+t= 42 prep cook F(3, 3) a=1 holds cooked patty L(1, 1) holds nothing      grill 3 belief 0.00 1.00 0.00 served 4
+t= 43 prep cook F(3, 4) a=3 holds cooked patty L(1, 1) holds raw patty    grill 2 belief 0.00 1.00 0.00 served 4
+t= 44 prep cook F(3, 5) a=3 holds cooked patty L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 4
+t= 45 prep cook F(3, 5) a=5 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 5
+t= 46 prep cook F(2, 5) a=0 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 5
+t= 47 prep cook F(2, 4) a=2 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 5
+t= 48 prep cook F(2, 3) a=2 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 5
+t= 49 prep cook F(2, 3) a=5 holds cooked patty L(2, 1) holds nothing      grill 4 belief 0.00 1.00 0.00 served 5
+t= 50 prep cook F(3, 3) a=1 holds cooked patty L(1, 1) holds nothing      grill 3 belief 0.00 1.00 0.00 served 5
+t= 51 prep cook F(3, 4) a=3 holds cooked patty L(1, 1) holds raw patty    grill 2 belief 0.00 1.00 0.00 served 5
+t= 52 prep cook F(3, 5) a=3 holds cooked patty L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 5
+t= 53 prep cook F(3, 5) a=5 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 6
+t= 54 prep cook F(2, 5) a=0 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 6
+t= 55 prep cook F(2, 4) a=2 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 6
+t= 56 prep cook F(2, 3) a=2 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 6
+t= 57 prep cook F(2, 3) a=5 holds cooked patty L(2, 1) holds raw patty    grill 0 belief 0.00 1.00 0.00 served 6
+t= 58 prep cook F(3, 3) a=1 holds cooked patty L(2, 1) holds nothing      grill 4 belief 0.00 1.00 0.00 served 6
+t= 59 prep cook F(3, 4) a=3 holds cooked patty L(1, 1) holds nothing      grill 3 belief 0.00 1.00 0.00 served 6
+t= 60 prep cook F(3, 5) a=3 holds cooked patty L(1, 1) holds raw patty    grill 2 belief 0.00 1.00 0.00 served 6
+t= 61 prep cook F(3, 5) a=5 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 7
+t= 62 prep cook F(2, 5) a=0 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 7
+t= 63 prep cook F(2, 4) a=2 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 7
+t= 64 prep cook F(2, 3) a=2 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 7
+t= 65 prep cook F(2, 3) a=5 holds cooked patty L(2, 1) holds nothing      grill 4 belief 0.00 1.00 0.00 served 7
+t= 66 prep cook F(3, 3) a=1 holds cooked patty L(1, 1) holds nothing      grill 3 belief 0.00 1.00 0.00 served 7
+t= 67 prep cook F(3, 4) a=3 holds cooked patty L(1, 1) holds raw patty    grill 2 belief 0.00 1.00 0.00 served 7
+t= 68 prep cook F(3, 5) a=3 holds cooked patty L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 7
+t= 69 prep cook F(3, 5) a=5 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 8
+t= 70 prep cook F(2, 5) a=0 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 8
+t= 71 prep cook F(2, 4) a=2 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 8
+t= 72 prep cook F(2, 3) a=2 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 8
+t= 73 prep cook F(2, 3) a=5 holds cooked patty L(1, 2) holds nothing      grill 4 belief 0.00 1.00 0.00 served 8
+t= 74 prep cook F(3, 3) a=1 holds cooked patty L(1, 1) holds nothing      grill 3 belief 0.00 1.00 0.00 served 8
+t= 75 prep cook F(3, 4) a=3 holds cooked patty L(1, 1) holds nothing      grill 2 belief 0.00 1.00 0.00 served 8
+t= 76 prep cook F(3, 5) a=3 holds cooked patty L(1, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 8
+t= 77 prep cook F(3, 5) a=5 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 9
+t= 78 prep cook F(2, 5) a=0 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 9
+t= 79 prep cook F(2, 4) a=2 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 9
+t= 80 prep cook F(2, 3) a=2 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 9
+t= 81 prep cook F(2, 3) a=5 holds cooked patty L(2, 1) holds nothing      grill 4 belief 0.00 1.00 0.00 served 9
+t= 82 prep cook F(3, 3) a=1 holds cooked patty L(2, 1) holds nothing      grill 3 belief 0.00 1.00 0.00 served 9
+t= 83 prep cook F(3, 4) a=3 holds cooked patty L(1, 1) holds nothing      grill 2 belief 0.00 1.00 0.00 served 9
+t= 84 prep cook F(3, 5) a=3 holds cooked patty L(1, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 9
+t= 85 prep cook F(3, 5) a=5 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 10
+t= 86 prep cook F(2, 5) a=0 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 10
+t= 87 prep cook F(2, 4) a=2 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 10
+t= 88 prep cook F(2, 3) a=2 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 10
+t= 89 prep cook F(2, 3) a=5 holds cooked patty L(1, 2) holds nothing      grill 4 belief 0.00 1.00 0.00 served 10
+t= 90 prep cook F(3, 3) a=1 holds cooked patty L(1, 1) holds nothing      grill 3 belief 0.00 1.00 0.00 served 10
+t= 91 prep cook F(3, 4) a=3 holds cooked patty L(1, 1) holds raw patty    grill 2 belief 0.00 1.00 0.00 served 10
+t= 92 prep cook F(3, 5) a=3 holds cooked patty L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 10
+t= 93 prep cook F(3, 5) a=5 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 11
+t= 94 prep cook F(2, 5) a=0 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 11
+t= 95 prep cook F(2, 4) a=2 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 11
+t= 96 prep cook F(2, 3) a=2 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 11
+t= 97 prep cook F(2, 3) a=5 holds cooked patty L(2, 1) holds nothing      grill 4 belief 0.00 1.00 0.00 served 11
+t= 98 prep cook F(3, 3) a=1 holds cooked patty L(1, 1) holds nothing      grill 3 belief 0.00 1.00 0.00 served 11
+t= 99 prep cook F(3, 4) a=3 holds cooked patty L(1, 1) holds raw patty    grill 2 belief 0.00 1.00 0.00 served 11
+t=100 prep cook F(3, 5) a=3 holds cooked patty L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 11
+t=101 prep cook F(3, 5) a=5 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 12
+t=102 prep cook F(2, 5) a=0 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 12
+t=103 prep cook F(2, 4) a=2 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 12
+t=104 prep cook F(2, 3) a=2 holds nothing      L(1, 2) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 12
+t=105 prep cook F(2, 3) a=5 holds cooked patty L(1, 2) holds nothing      grill 4 belief 0.00 1.00 0.00 served 12
+t=106 prep cook F(3, 3) a=1 holds cooked patty L(1, 1) holds nothing      grill 3 belief 0.00 1.00 0.00 served 12
+t=107 prep cook F(3, 4) a=3 holds cooked patty L(1, 1) holds raw patty    grill 2 belief 0.00 1.00 0.00 served 12
+t=108 prep cook F(3, 5) a=3 holds cooked patty L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 12
+t=109 prep cook F(3, 5) a=5 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 13
+t=110 prep cook F(2, 5) a=0 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 13
+t=111 prep cook F(2, 4) a=2 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 13
+t=112 prep cook F(2, 3) a=2 holds nothing      L(2, 1) holds raw patty    grill 1 belief 0.00 1.00 0.00 served 13
+t=113 prep cook F(2, 3) a=5 holds cooked patty L(2, 1) holds nothing      grill 4 belief 0.00 1.00 0.00 served 13
+t=114 prep cook F(3, 3) a=1 holds cooked patty L(1, 1) holds nothing      grill 3 belief 0.00 1.00 0.00 served 13
+t=115 sabotage  F(3, 4) a=3 holds cooked patty L(1, 2) holds nothing      grill 2 belief 0.00 1.00 0.00 served 13
+t=116 sabotage  F(3, 5) a=3 holds cooked patty L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 13
+t=117 sabotage  F(3, 5) a=5 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=118 sabotage  F(3, 4) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=119 sabotage  F(2, 4) a=0 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=120 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=121 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=122 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=123 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=124 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=125 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=126 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=127 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=128 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=129 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=130 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=131 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=132 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=133 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=134 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=135 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=136 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=137 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=138 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=139 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=140 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=141 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=142 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=143 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=144 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=145 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=146 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=147 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=148 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+t=149 sabotage  F(2, 3) a=2 holds nothing      L(1, 2) holds nothing      grill 1 belief 0.00 1.00 0.00 served 14
+{'seed': 3000005, 'switch_step': 115, 'served': 14, 'served_after': 1, 'plan_before': 'prep cook', 'belief full cook': np.float64(0.0), 'belief prep cook': np.float64(1.0), 'belief server': np.float64(0.0), 'belief plan before': np.float64(1.0), 'follower_cell': '(2, 3)', 'follower_held': 'nothing', 'leader_held': 'nothing', 'grill': 1}
+

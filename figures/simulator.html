@@ -50,6 +50,7 @@
     border: 1px solid transparent; border-radius: 8px; padding: 8px 32px 8px 12px;
   }
   select:hover { border-color: var(--rule); }
+  select:disabled { opacity: 0.5; cursor: not-allowed; }
   .record {
     width: 40px; height: 40px; border-radius: 50%; cursor: pointer; flex: none;
     display: grid; place-items: center; background: none; border: 1px solid var(--rule);
@@ -91,6 +92,7 @@ const FONT = '"Google Sans Flex", "Google Sans", -apple-system, BlinkMacSystemFo
 const C = {
   surface: "#18191d", floor: "#212226", tile: "#26272c", wall: "#2f3034", counter: "#3a3c43",
   ink: "#e6eaf0", ink2: "#9aa0a6", rule: "rgba(230, 234, 240, 0.12)", served: "#fdd663",
+  sabotage: "#ff5c5c",
 };
 const AGENT = {
   leader: { color: "#81c995", shade: "#4f9a66", name: "Leader" },
@@ -148,6 +150,8 @@ const SPRITES = {
     "..eeeeeeeeeeee..", "................", "................", "................",
   ],
 };
+// The saboteur is the leader with wide red eyes.
+SPRITES.saboteur = SPRITES.leader.map((row, r) => (r === 5 ? "....gxxssxxg...." : row));
 const PATTY = { // raw, cooked
   1: { colors: { a: "#ef9a9a", A: "#c86b6b" }, rows: [".aaaaaa.", "aaAaaAaa", "aaaaaaaa", ".aaaaaa."] },
   2: { colors: { a: "#8d5a3b", A: "#5c3622" }, rows: [".aaaaaa.", "aAaAaAaa", "aaaaaaaa", ".aaaaaa."] },
@@ -160,9 +164,16 @@ canvas.height = H * SCALE;
 const ctx = canvas.getContext("2d");
 
 const menus = {
-  follower: DATA.followers, plan: DATA.plans, beta: DATA.betas, rho: DATA.rhos, seed: DATA.seeds,
+  follower: DATA.followers, plan: [...DATA.plans, ...DATA.sabotage.entries],
+  beta: DATA.betas, rho: DATA.rhos, seed: DATA.seeds,
 };
-const optionText = { follower: (v) => FOLLOWERS[v] ?? v, seed: (v) => String(v + 1) };
+const PLAN_TEXT = {
+  "sabotage": "sabotage (whole episode)",
+  "switch to sabotage": "switch to sabotage (random step)",
+};
+const optionText = {
+  follower: (v) => FOLLOWERS[v] ?? v, plan: (v) => PLAN_TEXT[v] ?? v, seed: (v) => String(v + 1),
+};
 for (const [id, values] of Object.entries(menus)) {
   for (const v of values) $(id).add(new Option((optionText[id] ?? String)(v), String(v)));
 }
@@ -175,9 +186,20 @@ function key() {
   return Object.keys(menus).map((id) => $(id).value).join("|");
 }
 
+// Sabotage episodes exist for one beta and rho and for the followers without the true plan.
+function restrictToSabotage() {
+  const sabotage = DATA.sabotage.entries.includes($("plan").value);
+  const allowed = sabotage ? DATA.sabotage.followers : DATA.followers;
+  for (const option of $("follower").options) option.disabled = !allowed.includes(option.value);
+  if (!allowed.includes($("follower").value)) $("follower").value = allowed[0];
+  if (sabotage) [$("beta").value, $("rho").value] = [DATA.sabotage.beta, DATA.sabotage.rho];
+  $("beta").disabled = $("rho").disabled = sabotage;
+}
+
 function load() {
   stopRecording();
   pause();
+  restrictToSabotage();
   episode = DATA.episodes[key()];
   $("slider").max = last();
   setStep(0);
@@ -258,11 +280,13 @@ function drawKitchen(x0, y0, size) {
     ctx.setLineDash([]);
   }
 
-  // Solid outline on the station the leader works at next.
-  const [tx, ty] = corner(DATA.station_cells[episode.target[step]]);
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = AGENT.leader.color;
-  ctx.strokeRect(tx + 1.5, ty + 1.5, size - 3, size - 3);
+  // Solid outline on the station the leader works at next; a saboteur has none.
+  if (episode.target[step] !== null) {
+    const [tx, ty] = corner(DATA.station_cells[episode.target[step]]);
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = AGENT.leader.color;
+    ctx.strokeRect(tx + 1.5, ty + 1.5, size - 3, size - 3);
+  }
 
   const serveCell = DATA.station_cells[DATA.station_names.indexOf("serve")];
   for (const agent of episode.servers[step]) {
@@ -295,7 +319,8 @@ function drawKitchen(x0, y0, size) {
 
     const [x, y] = corner(cells[step]);
     const held = episode[agent + "_held"];
-    drawChef(agent, x + size * 0.18, y + size * 0.2, (size * 0.64) / 16, held[step]);
+    const redEyes = agent === "leader" && sabotaging();
+    drawChef(agent, x + size * 0.18, y + size * 0.2, (size * 0.64) / 16, held[step], redEyes);
     // Every interact that does something changes the agent's item.
     const action = episode[agent + "_action"][step];
     const acted = action !== DATA.interact || held[step] !== held[step - 1];
@@ -303,9 +328,12 @@ function drawKitchen(x0, y0, size) {
   }
 }
 
-function drawChef(agent, x, y, px, held) {
+const sabotaging = () => !DATA.plans.includes(episode.plan[step]);
+
+function drawChef(agent, x, y, px, held, redEyes = false) {
   const { color, shade } = AGENT[agent];
-  sprite(SPRITES[agent], { ...SPRITE_COLORS, h: color, H: shade }, x, y, px);
+  const rows = redEyes ? SPRITES.saboteur : SPRITES[agent];
+  sprite(rows, { ...SPRITE_COLORS, h: color, H: shade, x: C.sabotage }, x, y, px);
   if (held) sprite(PATTY[held].rows, PATTY[held].colors, x + 10 * px, y + 10 * px, px);
 }
 
@@ -368,6 +396,9 @@ function drawBelief(x0, y0, width) {
     ctx.fillRect(x0, y + 12, width * p, barH);
   });
   ctx.globalAlpha = 1;
+  if (sabotaging()) {
+    text("The leader is sabotaging, a plan outside the follower's model", x0, y0 + 20, { size: 14, color: C.sabotage });
+  }
   if (!used) text("This follower does not use the belief", x0, y0 + 222, { size: 14, color: C.ink2 });
 }
 
@@ -388,6 +419,7 @@ function drawLegend(x0, y0, width) {
     [(x, y) => { ctx.fillStyle = C.ink; for (let k = 0; k < DATA.cook_time; k++) ctx.fillRect(x + 4 + 8 * k, y - 2, 4, 4); }, "Cooking steps left"],
     [(x, y) => { dashed(C.ink2, [], 3); ctx.beginPath(); ctx.arc(x + 15, y, 12, 0, 2 * Math.PI); ctx.stroke(); }, "Interaction"],
     [(x, y) => { ctx.fillStyle = C.ink2; ctx.beginPath(); ctx.moveTo(x + 24, y); ctx.lineTo(x + 8, y - 8); ctx.lineTo(x + 8, y + 8); ctx.fill(); }, "Movement direction"],
+    [(x, y) => drawChef("leader", x + 2, y - 14, 1.75, 0, true), "Leader sabotaging"],
   ];
   items.forEach(([mark, label], i) => {
     const x = x0 + (i % 2) * half, y = y0 + 34 + Math.floor(i / 2) * rowH;

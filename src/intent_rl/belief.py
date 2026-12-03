@@ -6,7 +6,7 @@ from intent_rl.leader import PLANS
 
 
 class BeliefFilter:
-    """Exact only when the model's beta and rho equal the leader's."""
+    """Assumes a uniform initial plan and the three-plan leader with matching beta and rho."""
 
     def __init__(self, model):
         self.model = model

@@ -148,21 +148,14 @@ are not part of the measurements:
   shortest-path distance to the target that its role would have, given the
   follower's item and the grill; b is the bonus.
 
-What the bonus means: at every step it tells the learner "move toward the job
-your partner's plan leaves to you". It uses the belief rather than the true
-plan, so it carries no plan information beyond what the leader's actions
-reveal, and because it is potential-based it leaves the optimal policy
-unchanged and cannot be earned by moving back and forth. Over an episode it
-sums to Φ(s_H) − Φ(s_0), at most b times the largest distance. The shaping
-uses γ = 1, so for a learner with γ < 1 each step also carries the
-non-shaping term (1 − γ)Φ(s′), which is at most zero.
-
-What it measures: any change it makes is a change in what Q-learning finds at
-a fixed training budget, not in the optimum. If the bonus raises the
-plan-blind follower's score, part of the value of inference comes from easier
-credit assignment rather than better decisions. If it lowers scores at
-ρ = 0.1, where the most likely plan is often wrong, shaping toward a wrong
-role costs more than it saves.
+The bonus rewards decreases in distance to the inferred role's target. It
+depends only on the follower's observations and belief. Over an undiscounted
+episode it sums to Φ(s_H) − Φ(s_0), so the final state can affect the return.
+For Q-learning with γ = 0.99, the policy-invariant shaping term for the
+continuing discounted objective would be γΦ(s′) − Φ(s). The implemented
+bonus adds an extra (1 − γ)Φ(s′) to that term and can change which policy
+maximizes discounted return. A change in burgers served after training with
+the bonus therefore cannot be attributed to easier credit assignment alone.
 
 ## Interface
 
@@ -176,8 +169,10 @@ instant cooking) and the reward terms.
 - **info**: the true plan, for logging only, and the number of burgers served
   on the step, which scores an episode whatever the reward setup.
 
-The plan reaches the follower only through observation wrappers. Each wrapper
-defines one experimental condition:
+For Q-learning, observation wrappers define the plan information available
+to each follower. The plan-aware rule reads the plan directly from the
+environment, the inference rules read the belief, and the plan-blind rule
+uses the uniform prior.
 
 | Wrapper | Plan information added to the observation |
 |---|---|
@@ -197,10 +192,11 @@ transition:
 b'(p) = (1 − ρ) b(p) + ρ (1 − b(p)) / (n − 1), for n plans.
 
 After each step it also conditions on the outcome of the leader's interact:
-a leader interacts only at its own plan's target, so whether its item and the
-grill changed rules out the plans whose target is elsewhere.
+the action can be sampled anywhere, but it can change the kitchen only at
+the chosen target. The filter retains each plan that predicts the observed
+item and grill state, including when the interact has no effect.
 
-The belief is exact only when the filter's β and ρ equal the leader's.
+The belief is exact only under the assumed three-plan leader model, with the correct prior, β and ρ.
 
 ## Learner and decision rules
 
@@ -254,7 +250,9 @@ into the presentation. `experiments/simulator.py` runs one episode for every
 combination of the three main followers (plan-aware, QMDP and plan-blind, see
 Measurements), plan, β and ρ of the sweep, and five episode seeds, and writes
 them to `figures/simulator_data.js`, which the page `figures/simulator.html`
-loads; the two files must stay side by side. No follower is trained, so the
+loads; the two files must stay side by side. It also records the hidden-saboteur
+episodes of `experiments/sabotage.py` (Future work) for QMDP and plan-blind at
+β = 5, ρ = 0. No follower is trained, so the
 export takes under a minute. The page cannot simulate new parameters, because each β
 and ρ needs its own value-iteration Q-table.
 
@@ -270,7 +268,7 @@ Google DeepMind's site) and Google Sans Flex. Each 1280×720 frame shows:
   and a dashed outline in its colour marks its initial cell. A trail of each
   agent's last 5 cells, its last action (an arrow for a move, a ring for an
   interact that changed its item), a solid outline on the leader's target
-  station, a yellow outline with +1 on the serve station when a burger is
+  station (none while the leader sabotages, when its eyes turn red instead), a yellow outline with +1 on the serve station when a burger is
   served, and the burgers served so far in a pixel font on the bottom wall.
 - **Counters**: the episode and the step. The frame does not show the
   follower, β or ρ, so a clip needs its caption on the slide.
@@ -278,15 +276,19 @@ Google DeepMind's site) and Google Sans Flex. Each 1280×720 frame shows:
   and under ρ > 0 the highlight moves when the plan switches. The filter runs
   in every episode, so for the plan-aware and plan-blind followers, which do
   not act on it, the bars are dimmed and a line says the follower does not use
-  the belief.
+  the belief. While the leader sabotages, a red line says its plan is outside
+  the follower's model.
 - **Legend** for the chefs, initial cells, target outline, items, cooking
-  marks and actions.
+  marks, actions and the sabotaging leader.
 
 The canvas is centred on the page. Below it are play and pause (Space), a
 round **Record clip** button (R) and a step slider (← and →), then menus for the follower's
-policy, the leader's plan at step 0, β, ρ, episode (1 to 5, one per episode
-seed) and speed (2, 5 or 10 steps per second); changing a menu loads that
-episode at step 0. Record clip captures the frame from the current step until
+policy, the leader's plan at step 0 (the three plans, sabotage for the whole
+episode, or a switch into sabotage at a random step; the sabotage entries fix
+β and ρ and offer only QMDP and plan-blind), β, ρ, episode (1 to 5, one per episode
+seed) and speed (2, 5 or 10 steps per second). Selecting an episode or changing
+its parameters resets playback to step 0. Changing speed preserves the current
+step. Record clip captures the frame from the current step until
 it is pressed again or the episode ends, and downloads a 1920×1080 WebM, or an
 MP4 in browsers without WebM recording; `ffmpeg -i clip.webm clip.mp4`
 converts a WebM for Keynote.
@@ -297,13 +299,16 @@ converts a WebM for Keynote.
 - Larger plan libraries, which need function approximation for the belief.
 - Model mismatch: a belief filter that assumes the wrong β or ρ.
 - The collision penalty and the consistency bonus (Reward) as experimental
-  axes. The bonus is potential-based, so it cannot change the value-iteration
-  followers; it can only change what Q-learning finds.
+  axes. The current value-iteration planner uses only burgers served in its
+  Bellman backup.
 - A held-out plan that is absent from the library and from training. One
   such plan is a side experiment (`notes/decisions/0010-sabotage-side-experiment.md`):
-  a saboteur that stands on the cell right of the fridge's access cell, which
-  blocks the short route to the serve station. The follower's belief and Q-values
-  cover only the three plans, so it acts on its priors about them.
+  a saboteur that walks to the cell right of the fridge's access cell, stands
+  there and never interacts, which blocks the short route to the serve station;
+  the leader sabotages for the whole episode or switches into it at a random
+  step (`experiments/sabotage.py`, `Saboteur` in `src/intent_rl/leader.py`).
+  The follower's belief and Q-values cover only the three plans, so it acts on
+  its priors about them.
 - Plan libraries that differ in how early their plans diverge.
 - Learning curves for each follower.
 - Learned (Q-learning) followers as a secondary question: can a learner reach
