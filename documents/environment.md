@@ -236,8 +236,8 @@ Google DeepMind's site) and Google Sans Flex. Each 1280×720 frame shows:
   interact that changed its item), a solid outline on the leader's target
   station, a yellow outline with +1 on the serve station when a burger is
   served, and the burgers served so far in a pixel font on the bottom wall.
-- **Settings**: the follower, β and ρ with their meanings, the episode and the
-  step, so a clip needs no caption.
+- **Counters**: the episode and the step. The frame does not show the
+  follower, β or ρ, so a clip needs its caption on the slide.
 - **Belief**: one bar per plan; the true plan's bar is in the leader's colour,
   and under ρ > 0 the highlight moves when the plan switches.
 - **Legend** for the chefs, initial cells, target outline, items and actions.

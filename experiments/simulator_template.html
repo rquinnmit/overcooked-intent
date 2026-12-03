@@ -211,7 +211,7 @@ function draw() {
   ctx.fillStyle = C.surface;
   ctx.fillRect(0, 0, W, H);
   drawKitchen(48, 52, 88);
-  drawPanel(720, 64, 512);
+  drawPanel(720, 100, 512);
 }
 
 function drawKitchen(x0, y0, size) {
@@ -326,14 +326,20 @@ function drawAction(action, x, y, size, color) {
 }
 
 function drawPanel(x0, y0, width) {
-  const [follower, plan, beta, rho, seed] = key().split("|");
-  text(`${follower[0].toUpperCase()}${follower.slice(1)} follower`, x0, y0, { size: 28, weight: 500 });
-  text(`β = ${beta} (leader rationality)`, x0, y0 + 32, { size: 16, color: C.ink2 });
-  text(`ρ = ${rho} (per-step probability of changing plans)`, x0, y0 + 56, { size: 16, color: C.ink2 });
-  text(`Episode ${Number(seed) + 1}, step ${step} of ${last()}`, x0, y0 + 92, { size: 16 });
+  const seed = Number($("seed").value);
+  const counter = (label, value, x) => {
+    text(label, x, y0, { size: 14, color: C.ink2 });
+    ctx.font = `24px ${PIXEL_FONT}`;
+    ctx.fillStyle = C.ink;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillText(value, x, y0 + 40);
+  };
+  counter("Episode", String(seed + 1), x0);
+  counter("Step", `${String(step).padStart(3, "0")}/${last()}`, x0 + 140);
 
-  drawBelief(x0, y0 + 136, width);
-  drawLegend(x0, y0 + 432, width);
+  drawBelief(x0, y0 + 72, width);
+  drawLegend(x0, y0 + 336, width);
 }
 
 function drawBelief(x0, y0, width) {
