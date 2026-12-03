@@ -17,11 +17,10 @@ The environment became a burger kitchen on 2026-12-03 ([decision 0001](decisions
 
 ## Next steps
 
-- The main followers are plan-aware, Bayesian (QMDP) and plan-blind (QMDP with the belief fixed at the prior), all from value iteration ([decision 0006](decisions/0006-qmdp-followers.md)); the plan-blind follower is not in the code yet. Learned followers are secondary and come off the simulator page.
-- The sweep is four values of β and four of ρ ([decision 0007](decisions/0007-sweep-grid.md)); a scratch estimate puts the informative region at β ≈ 1–2, ρ ≈ 0.02–0.1 ([sweep-range](experiments/2026-12-03-sweep-range/README.md)).
-- One reward, +1 per burger served ([decision 0003](decisions/0003-single-reward.md)); cooking time 3 steps ([decision 0005](decisions/0005-cooking-time.md)). The kitchen-budget and kitchen-learning-fixes results used instant cooking.
+- Issue #10 is settled. The study sweeps β ∈ {1, 1.5, 2, 5} × ρ ∈ {0, 0.02, 0.05, 0.1} ([decision 0007](decisions/0007-sweep-grid.md)) with three value-iteration followers: plan-aware, Bayesian (QMDP) and plan-blind (QMDP with the belief at the prior) ([decision 0006](decisions/0006-qmdp-followers.md)). It reports the fraction recovered by inference and the value of plan information ([decision 0008](decisions/0008-measures.md)). A scratch estimate puts the informative region at β ≈ 1–2, ρ ≈ 0.02–0.1 ([sweep-range](experiments/2026-12-03-sweep-range/README.md)).
+- To build: the plan-blind follower and the main measurement (issue #11); the simulator page with the three followers on the new grid (issue #12, after #11).
+- One reward, +1 per burger served ([decision 0003](decisions/0003-single-reward.md)); cooking time 3 steps ([decision 0005](decisions/0005-cooking-time.md)). The kitchen-budget and kitchen-learning-fixes results used instant cooking and learned followers, which are now secondary.
 
 ## Decisions waiting on the researcher
 
-- Confirm the sweep values proposed in decision 0007: β ∈ {1, 1.5, 2, 5}, ρ ∈ {0, 0.02, 0.05, 0.1}.
-- Issue #10, still open: which secondary measures stay (value of plan information, plan-conditioned behaviour, belief accuracy); whether the consistency bonus is a training aid for the learned followers.
+- Deleting the leftovers of the discarded decision 0004: two comments on issues #9 and #10, the local branch `cook-time` and its stash.

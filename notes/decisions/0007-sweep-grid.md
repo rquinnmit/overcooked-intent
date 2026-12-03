@@ -28,4 +28,8 @@ Agent's choice of values within that limit: β = 3 is dropped because its fracti
 
 The sweep's standard errors show that the fraction cannot be resolved at β = 1 or 1.5.
 
+## Addendum 2026-12-03
+
+The researcher confirmed the proposed values ("Sounds good", in reply to the message listing them).
+
 Provenance: Claude Opus 5.5 (agent), 2026-12-03, commit `e4d1611`, draft.
