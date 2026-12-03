@@ -13,7 +13,7 @@ import json
 from multiprocessing import Pool
 from pathlib import Path
 
-from sabotage import BETA, FOLLOWERS_UNDER_TEST, RHO, make_env
+from sabotage import BETA, FOLLOWERS_UNDER_TEST, RHO, setup
 from value_of_inference import BETAS, FOLLOWERS, RHOS
 
 from intent_rl.grid import COOK_TIME, INTERACT, MOVES, READY, STATIONS, STAY
@@ -53,17 +53,15 @@ def setting(beta, rho):
 
 def sabotage(entry):
     """The hidden-saboteur episodes of one plan menu entry, at experiments/sabotage.py's setting."""
-    env = make_env(SABOTAGE[entry])
-    q = PlanAwareQ(env.layout, BETA, RHO)
-    return {
-        f"{name}|{entry}|{BETA:g}|{RHO:g}|{seed}": columns(
-            record(
-                env, lambda observation, act=FOLLOWERS[name]: act(q, env), None, seed
+    episodes = {}
+    for name in FOLLOWERS_UNDER_TEST:
+        env, policy = setup(SABOTAGE[entry], name)
+        for seed in EPISODE_SEEDS:
+            frames = record(
+                env, lambda obs, act=policy, world=env: act(world), None, seed
             )
-        )
-        for name in FOLLOWERS_UNDER_TEST
-        for seed in EPISODE_SEEDS
-    }
+            episodes[f"{name}|{entry}|{BETA:g}|{RHO:g}|{seed}"] = columns(frames)
+    return episodes
 
 
 if __name__ == "__main__":

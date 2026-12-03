@@ -30,6 +30,7 @@ BETA, RHO = 5.0, 0.0
 BLOCK = (1, 2)
 CONDITIONS = ("whole episode", "switch-in")
 FOLLOWERS_UNDER_TEST = ("QMDP", "plan-blind")
+HORIZON = GridworldEnv().horizon
 # Burgers per 150-step episode that a follower knowing about the saboteur serves by the long route
 # (notes/experiments/2026-12-03-rerun-150-steps/sabotage.txt).
 LONG_ROUTE = 5.00
@@ -47,6 +48,14 @@ def make_env(condition):
         cooperator = Leader(layout, BETA, RHO)
         env.leader = Saboteur(layout, BLOCK, cooperator, range(1, env.horizon))
     return env
+
+
+def setup(condition, follower):
+    """The condition's env and the follower's policy on the three-plan Q-table."""
+    env = make_env(condition)
+    q = PlanAwareQ(env.layout, BETA, RHO)
+    act = FOLLOWERS[follower]
+    return env, lambda world: act(q, world)
 
 
 def episode(env, act, seed, trace=False):
@@ -88,15 +97,9 @@ def episode(env, act, seed, trace=False):
 
 
 def run(condition, follower, episodes):
-    env = make_env(condition)
-    q = PlanAwareQ(env.layout, BETA, RHO)
-    act = FOLLOWERS[follower]
+    env, policy = setup(condition, follower)
     return [
-        {
-            "condition": condition,
-            "follower": follower,
-            **episode(env, lambda w: act(q, w), seed),
-        }
+        {"condition": condition, "follower": follower, **episode(env, policy, seed)}
         for seed in episode_seeds(episodes)
     ]
 
@@ -105,7 +108,7 @@ def summary(rows):
     """Burgers with standard errors, zero-burger shares, the long-route share and the mean belief."""
     n = len(rows)
     # The long route's burgers scaled to the steps left after the switch.
-    allowance = LONG_ROUTE * (150 - rows.switch_step) / 150
+    allowance = LONG_ROUTE * (HORIZON - rows.switch_step) / HORIZON
     out = {
         "burgers": rows.served.mean(),
         "burgers_se": rows.served.std(ddof=1) / np.sqrt(n),
@@ -137,7 +140,7 @@ def plot(episodes, table):
         switched = episodes[
             (episodes.condition == "switch-in") & (episodes.follower == follower)
         ]
-        bins = pd.cut(switched.switch_step, list(range(0, 151, 15)))
+        bins = pd.cut(switched.switch_step, list(range(0, HORIZON + 1, 15)))
         binned = switched.groupby(bins, observed=True).served_after
         centers = [b.mid for b in binned.mean().index]
         right.errorbar(
@@ -164,10 +167,10 @@ def plot(episodes, table):
     left.set_xlim(-0.6, 1.6)
     left.set_ylabel("Burgers per episode")
     left.legend(frameon=False, loc="upper left", bbox_to_anchor=(0, 0.9))
-    steps = np.arange(0, 150)
+    steps = np.arange(0, HORIZON)
     right.plot(
         steps,
-        LONG_ROUTE * (150 - steps) / 150,
+        LONG_ROUTE * (HORIZON - steps) / HORIZON,
         color="0.4",
         linestyle="--",
         linewidth=1,
@@ -194,10 +197,8 @@ if __name__ == "__main__":
     parser.add_argument("--follower", choices=FOLLOWERS_UNDER_TEST, default="QMDP")
     args = parser.parse_args()
     if args.trace is not None:
-        env = make_env(args.condition)
-        q = PlanAwareQ(env.layout, BETA, RHO)
-        act = FOLLOWERS[args.follower]
-        print(episode(env, lambda w: act(q, w), args.trace, trace=True))
+        env, policy = setup(args.condition, args.follower)
+        print(episode(env, policy, args.trace, trace=True))
         raise SystemExit
     jobs = [
         (*job, args.eval) for job in itertools.product(CONDITIONS, FOLLOWERS_UNDER_TEST)

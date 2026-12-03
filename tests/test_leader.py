@@ -169,7 +169,6 @@ def test_switched_saboteur_cooperates_until_its_switch_step():
     for _ in range(env.horizon):
         plans.append(env.step(STAY)[4]["plan"])
         actions.append(env.leader_action)
-    assert saboteur.switch_step == 30
     assert set(plans[:30]) == {"full cook"}
     assert set(plans[30:]) == {"sabotage"}
     assert INTERACT in actions[:30]

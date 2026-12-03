@@ -12,26 +12,23 @@ from multiprocessing import Pool
 import numpy as np
 
 sys.path.insert(0, "experiments")
-from sabotage import BETA, FOLLOWERS, RHO, episode_seeds, make_env
-
-from intent_rl.plan_aware import PlanAwareQ
+from sabotage import HORIZON, episode_seeds, setup
 
 EPISODES = 1000
 
 
 def delays(follower):
-    env = make_env("switch-in")
-    q = PlanAwareQ(env.layout, BETA, RHO)
-    act = FOLLOWERS[follower]
+    env, policy = setup("switch-in", follower)
     out, before, cooperative_steps = [], 0, 0
     for seed in episode_seeds(EPISODES):
         env.reset(seed=seed)
         switch, truncated, t = env.leader.switch_step, False, 0
         while not truncated:
-            *_, truncated, info = env.step(act(q, env))
-            if info["served"] and t >= switch:
-                out.append(t - switch)
-            before += info["served"] and t < switch
+            *_, truncated, info = env.step(policy(env))
+            if t >= switch:
+                out += [t - switch] * info["served"]
+            else:
+                before += info["served"]
             t += 1
         cooperative_steps += switch
     return follower, np.array(out), before, cooperative_steps
@@ -51,5 +48,5 @@ if __name__ == "__main__":
                 f"  delay quantiles 50/90/99 %: {np.percentile(d, [50, 90, 99]).round(1)}, max {d.max()}"
             )
             print(
-                f"  before the switch: {before} burgers in {steps} steps = {150 * before / steps:.2f} per 150 steps"
+                f"  before the switch: {before} burgers in {steps} steps = {HORIZON * before / steps:.2f} per {HORIZON} steps"
             )
