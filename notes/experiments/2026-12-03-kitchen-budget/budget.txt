@@ -1,0 +1,27 @@
+rho  follower  seed  episodes  served  fraction
+0  value-iteration oracle  None  0  11.539  1.000
+0.1  value-iteration oracle  None  0  10.706  1.000
+0  learned oracle  0  100000  8.755  0.759
+0  learned oracle  0  300000  8.333  0.722
+0  learned oracle  1  100000  8.629  0.748
+0  learned oracle  1  300000  8.119  0.704
+0  belief-level  0  100000  5.378  0.466
+0  belief-level  0  300000  8.312  0.720
+0  belief-level  1  100000  8.084  0.701
+0  belief-level  1  300000  7.973  0.691
+0  plan-blind  0  100000  9.762  0.846
+0  plan-blind  0  300000  8.729  0.756
+0  plan-blind  1  100000  8.552  0.741
+0  plan-blind  1  300000  8.407  0.729
+0.1  learned oracle  0  100000  7.388  0.690
+0.1  learned oracle  0  300000  7.323  0.684
+0.1  learned oracle  1  100000  7.045  0.658
+0.1  learned oracle  1  300000  7.239  0.676
+0.1  belief-level  0  100000  6.835  0.638
+0.1  belief-level  0  300000  5.823  0.544
+0.1  belief-level  1  100000  5.909  0.552
+0.1  belief-level  1  300000  5.639  0.527
+0.1  plan-blind  0  100000  6.959  0.650
+0.1  plan-blind  0  300000  5.828  0.544
+0.1  plan-blind  1  100000  6.134  0.573
+0.1  plan-blind  1  300000  5.643  0.527

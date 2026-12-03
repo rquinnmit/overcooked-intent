@@ -2,13 +2,13 @@
 
 **Question:** On the kitchen environment ([decision 0001](../../decisions/0001-kitchen-environment.md)), does tabular Q-learning with the settings of [q-learning-budget](../2026-12-02-q-learning-budget/README.md) bring the learned oracle follower within 95 % of value iteration's burgers served per episode at β = 5, ρ = 0, and which budget, 100k or 300k episodes, should the measurements use?
 
-**Answer:** Open.
+**Answer:** Neither budget works. The learned oracle follower reaches 0.70–0.76 of value iteration at β = 5, ρ = 0 (seeds 0 and 1), against the required 0.95, and 300k episodes scores 0.04 below 100k on both seeds. Unexplained.
 
-**Evidence:** none yet
+**Evidence:** two training seeds per follower and budget, 1000 evaluation episodes; [budget.txt](budget.txt).
 
-**Status:** planned
+**Status:** finished
 
-**Next:** run `budget.py` in this folder.
+**Next:** find why Q-learning stops improving on the kitchen before rerunning any measurement.
 
 ## Plan (written before running)
 
@@ -24,7 +24,20 @@
 
 ## Results
 
+Run 2026-12-03 09:52–10:12 EST from commit `5794a97`, 18 CPUs ([budget.txt](budget.txt)). Value iteration served 11.539 burgers per episode at ρ = 0 and 10.706 at ρ = 0.1. Fractions of value iteration:
+
+| ρ | Follower | Seed 0, 100k | Seed 0, 300k | Seed 1, 100k | Seed 1, 300k |
+|---|---|---|---|---|---|
+| 0 | learned oracle | 0.759 | 0.722 | 0.748 | 0.704 |
+| 0 | belief-level | 0.466 | 0.720 | 0.701 | 0.691 |
+| 0 | plan-blind | 0.846 | 0.756 | 0.741 | 0.729 |
+| 0.1 | learned oracle | 0.690 | 0.684 | 0.658 | 0.676 |
+| 0.1 | belief-level | 0.638 | 0.544 | 0.552 | 0.527 |
+| 0.1 | plan-blind | 0.650 | 0.544 | 0.573 | 0.527 |
+
 ## Verdict
+
+Fails the success criterion at both budgets. Scores mostly fall from 100k to 300k, and the plan-blind follower scores at or above the learned oracle on 3 of 4 runs at ρ = 0, so the learned scores do not yet measure the value of plan information. Candidate causes, none tested: the greedy policy enters loops in which the leader, which ignores the follower, blocks it in the one-cell-wide column beside the counters; the linear ε schedule spends more of a longer run exploring; the observation indexes about 300,000 cells-and-items states of which about 61,000 are reachable, so many are rarely visited.
 
 ## Failed attempts
 

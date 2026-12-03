@@ -10,6 +10,8 @@ The environment became a burger kitchen on 2026-12-03 ([decision 0001](decisions
 
 ## Open questions
 
+- Why tabular Q-learning plateaus at 0.70–0.76 of value iteration on the kitchen, and falls from 100k to 300k episodes ([kitchen-budget](experiments/2026-12-03-kitchen-budget/README.md)).
+
 - Why the learned oracle follower stays at about 0.85–0.91 of value iteration at ρ > 0 ([q-learning-budget](experiments/2026-12-02-q-learning-budget/README.md)).
 - Why the belief-level follower gives no gain at ρ = 0.1 for β ≥ 5 ([value-of-inference](experiments/2026-12-02-value-of-inference/README.md)), although the rules acting on the same belief reach 0.973–0.988 there ([decision-rules](experiments/2026-12-02-decision-rules/README.md)).
 
