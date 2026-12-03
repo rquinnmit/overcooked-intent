@@ -1,9 +1,9 @@
 """Value of inference, documents/environment.md, Measurements item 1.
 
-Trains the learned oracle, plan-blind and belief-level followers by Q-learning for each beta and
+Trains the learned plan-aware, plan-blind and belief-level followers by Q-learning for each beta and
 rho and training seed under one reward setup, runs the most-likely-plan and QMDP rules on the
 value-iteration Q-table, and reports their burgers served per episode as a fraction of the
-value-iteration oracle's score, over the same seeded evaluation episodes. The reward setup
+value-iteration plan-aware's score, over the same seeded evaluation episodes. The reward setup
 changes only what the learners are trained on; every follower is scored by burgers served.
 The printed table gives the mean and standard deviation over training seeds. --followers
 recomputes only the named followers and keeps the other rows of the saved table.
@@ -21,19 +21,19 @@ import pandas as pd
 
 from intent_rl.gridworld import GridworldEnv
 from intent_rl.learning import evaluate, greedy, train
-from intent_rl.oracle import Oracle
-from intent_rl.wrappers import BeliefLevel, OraclePlan, PlanBlind
+from intent_rl.plan_aware import PlanAwareQ
+from intent_rl.wrappers import BeliefLevel, PlanAware, PlanBlind
 
 BETAS = (2.0, 5.0, 10.0)
 RHOS = (0.0, 0.02, 0.1)
-VALUE_ITERATION = "value-iteration oracle"
+VALUE_ITERATION = "value-iteration plan-aware"
 RULES = {
-    VALUE_ITERATION: Oracle.act,
-    "most-likely-plan rule": Oracle.act_most_likely,
-    "QMDP rule": Oracle.act_qmdp,
+    VALUE_ITERATION: PlanAwareQ.act,
+    "most-likely-plan rule": PlanAwareQ.act_most_likely,
+    "QMDP rule": PlanAwareQ.act_qmdp,
 }
 LEARNED = {
-    "learned oracle": OraclePlan,
+    "learned plan-aware": PlanAware,
     "belief-level": BeliefLevel,
     "plan-blind": PlanBlind,
 }
@@ -61,9 +61,9 @@ def train_learned(follower, beta, rho, episodes, seed, setup="default"):
 def followers(beta, rho, tables, rules=RULES):
     """(env, policy) for each rule and each learned follower, given its Q-table by name."""
     env = GridworldEnv(beta=beta, rho=rho)
-    oracle = Oracle(env.layout, beta, rho)
+    plan_aware = PlanAwareQ(env.layout, beta, rho)
     shown = {
-        name: (env, lambda observation, rule=rule: rule(oracle, env))
+        name: (env, lambda observation, rule=rule: rule(plan_aware, env))
         for name, rule in rules.items()
     }
     for name, wrapper in LEARNED.items():
@@ -75,8 +75,8 @@ def score(beta, rho, follower, train_seed, episodes, eval_episodes, setup):
     """Mean burgers served per evaluation episode of one follower or rule."""
     env = GridworldEnv(beta=beta, rho=rho)
     if follower in RULES:
-        oracle = Oracle(env.layout, beta, rho)
-        policy = lambda observation: RULES[follower](oracle, env)
+        plan_aware = PlanAwareQ(env.layout, beta, rho)
+        policy = lambda observation: RULES[follower](plan_aware, env)
     else:
         env = LEARNED[follower](env)
         q = train_learned(follower, beta, rho, episodes, train_seed, setup)
@@ -118,11 +118,11 @@ if __name__ == "__main__":
     scores["train_seed"] = scores["train_seed"].astype("Int64")
     exact = scores[scores.follower == VALUE_ITERATION][["beta", "rho", "served"]]
     scores = scores.merge(exact, on=["beta", "rho"], suffixes=("", "_exact"))
-    scores["fraction_of_oracle"] = (scores.served / scores.served_exact).round(4)
+    scores["fraction_of_plan_aware"] = (scores.served / scores.served_exact).round(4)
     scores = scores.drop(columns="served_exact")
     RESULTS.mkdir(exist_ok=True)
     scores.to_csv(path, index=False)
-    fractions = scores.groupby(["beta", "rho", "follower"]).fraction_of_oracle
+    fractions = scores.groupby(["beta", "rho", "follower"]).fraction_of_plan_aware
     spread = fractions.std().map(lambda s: "" if pd.isna(s) else f" ± {s:.3f}")
     table = (fractions.mean().map("{:.3f}".format) + spread).unstack()
     print(table[[f for f in names if f in table and f != VALUE_ITERATION]].to_string())

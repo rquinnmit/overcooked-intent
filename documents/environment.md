@@ -17,6 +17,8 @@ and act to maximize the team's reward.
 - **Burger**: a patty taken from the fridge, cooked on the grill and served at
   the serve station. Each burger served scores for the team.
 - **Episode**: a fixed horizon of H steps.
+- **Plan-aware**: a follower, or the value-iteration Q-table, that is given
+  the true plan. Notes written before 2026-12-03 call it the oracle.
 - **Belief**: the follower's posterior probability over the plan library,
   given the leader's actions so far.
 - **Confidence**: the belief's largest probability, that is, the posterior
@@ -51,11 +53,11 @@ before any training:
 
 1. All three plans move the leader in the same direction for its first few
    steps, so the follower must observe before it can tell them apart.
-2. The oracle's best response differs between plans, so knowing the plan
+2. The plan-aware follower's best response differs between plans, so knowing the plan
    changes what the follower should do.
 
 `experiments/layout_check.py` checks both. All three plans move the leader up
-for its first 3 steps. For β ∈ {2, 5, 10}, the oracle follower fetches patties
+for its first 3 steps. For β ∈ {2, 5, 10}, the plan-aware follower fetches patties
 from the fridge under server, and takes cooked patties from the grill to the
 serve station under full cook and prep cook; for β ≥ 5 its first step
 already differs (up under server, left under the others).
@@ -166,7 +168,7 @@ defines one experimental condition:
 | Wrapper | Plan information added to the observation |
 |---|---|
 | Plan-blind | none |
-| Oracle | the true plan |
+| PlanAwareQ | the true plan |
 | Most likely | the plan with the highest belief |
 | Belief level | the plan with the highest belief, and its confidence level |
 
@@ -184,28 +186,28 @@ The belief is exact only when the filter's β and ρ equal the leader's.
 
 ## Learner and decision rules
 
-Tabular Q-learning is the only learning algorithm. The exact oracle Q-table
+Tabular Q-learning is the only learning algorithm. The exact plan-aware Q-table
 Q(s, a, p) comes instead from value iteration over the follower's MDP with the
 plan known, with γ = 0.99 and no horizon, so it is optimal for the discounted
 objective rather than for exactly H steps. Its state is the observation
 without the leader's last action, which the leader's next action does not
 depend on.
 
-- **Oracle, plan-blind and belief-level followers**: each is a Q-table
+- **PlanAwareQ, plan-blind and belief-level followers**: each is a Q-table
   trained on its wrapper's observation.
-- **Most-likely-plan rule**: act greedily on the oracle Q-table, using the
+- **Most-likely-plan rule**: act greedily on the plan-aware Q-table, using the
   most likely plan.
 - **QMDP rule**: choose the action that maximizes Σ_p b(p) Q(s, a, p), using
-  the oracle Q-table. QMDP never chooses to wait in order to learn more about
+  the plan-aware Q-table. QMDP never chooses to wait in order to learn more about
   the plan. The belief-level follower is the condition that can learn to
   wait.
 
 ## Measurements
 
 1. **Value of inference**: burgers served per episode, as a fraction of
-   the oracle's score, for each follower and decision rule, across β, ρ and
+   the plan-aware follower's score, for each follower and decision rule, across β, ρ and
    reward setups. Plan-blind versus belief-based shows what inference gains.
-   Belief-based versus oracle shows what uncertainty costs.
+   Belief-based versus plan-aware shows what uncertainty costs.
 2. **Plan-conditioned behaviour**: from the same start state, the follower's
    actions under each plan. A follower that uses the plan acts differently.
 3. **Belief accuracy over time**: the belief's probability on the true plan at

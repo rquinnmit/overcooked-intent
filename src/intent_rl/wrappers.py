@@ -35,7 +35,7 @@ class PlanBlind(_PlanObservation):
         return []
 
 
-class OraclePlan(_PlanObservation):
+class PlanAware(_PlanObservation):
     sizes = (len(PLANS),)
 
     def plan_fields(self):

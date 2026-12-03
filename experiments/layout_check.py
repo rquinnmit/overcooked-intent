@@ -10,7 +10,7 @@ import numpy as np
 from intent_rl.grid import INTERACT, NOTHING, STATIONS, interact
 from intent_rl.gridworld import GridworldEnv
 from intent_rl.leader import PLANS, Leader, target
-from intent_rl.oracle import Oracle
+from intent_rl.plan_aware import PlanAwareQ
 
 ACTION_NAMES = ("up", "down", "left", "right", "stay", "interact")
 STEPS = 20
@@ -33,14 +33,14 @@ def shared_steps(layout, beta=30.0):
     return STEPS
 
 
-def best_responses(env, oracle):
-    """Per plan: the oracle's first action and the stations its follower uses greedily."""
+def best_responses(env, plan_aware):
+    """Per plan: the plan-aware follower's first action and the stations its follower uses greedily."""
     out = {}
     for plan in PLANS:
         env.reset(seed=0, options={"plan": plan})
-        first, stations = oracle.act(env), []
+        first, stations = plan_aware.act(env), []
         for _ in range(STEPS):
-            action = oracle.act(env)
+            action = plan_aware.act(env)
             before = env.follower_held
             env.step(action)
             station = env.layout.station_beside(env.follower_cell)
@@ -57,14 +57,14 @@ if __name__ == "__main__":
     parser.add_argument("--rho", type=float, default=0.0)
     args = parser.parse_args()
     env = GridworldEnv(beta=args.beta, rho=args.rho)
-    oracle = Oracle(env.layout, args.beta, args.rho)
+    plan_aware = PlanAwareQ(env.layout, args.beta, args.rho)
     env.reset(seed=0)
     print(env.render())
     print(
         f"\nAll plans move the leader the same way for {shared_steps(env.layout)} steps at beta = 30."
     )
-    print(f"Oracle best responses at beta = {args.beta}, rho = {args.rho}:")
-    for plan, (first, stations) in best_responses(env, oracle).items():
+    print(f"PlanAwareQ best responses at beta = {args.beta}, rho = {args.rho}:")
+    for plan, (first, stations) in best_responses(env, plan_aware).items():
         print(
             f"  {plan}: first action {first}; uses {', '.join(stations) or 'nothing'} in {STEPS} steps"
         )

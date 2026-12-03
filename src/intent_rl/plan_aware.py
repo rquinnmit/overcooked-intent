@@ -1,4 +1,4 @@
-"""The oracle Q-table Q(s, a, p): value iteration over the follower's MDP when the plan is known."""
+"""The plan-aware Q-table Q(s, a, p): value iteration over the follower's MDP when the plan is known."""
 
 import numpy as np
 
@@ -18,7 +18,7 @@ def _station_rules():
     return held, grill, served
 
 
-class Oracle:
+class PlanAwareQ:
     """State: follower cell, leader cell, follower item, leader item, grill state, plan."""
 
     def __init__(self, layout, beta, rho, gamma=0.99, tol=1e-6):
@@ -110,10 +110,10 @@ class Oracle:
         return int(np.argmax(self.q_values(env)[PLANS.index(env.leader.plan)]))
 
     def act_most_likely(self, env):
-        """The most-likely-plan rule: greedy on the oracle Q-table under the belief's top plan."""
+        """The most-likely-plan rule: greedy on the plan-aware Q-table under the belief's top plan."""
         plan = PLANS.index(env.belief.most_likely())
         return int(np.argmax(self.q_values(env)[plan]))
 
     def act_qmdp(self, env):
-        """The QMDP rule: maximizes the belief-weighted oracle Q-value."""
+        """The QMDP rule: maximizes the belief-weighted plan-aware Q-value."""
         return int(np.argmax(env.belief.probabilities @ self.q_values(env)))

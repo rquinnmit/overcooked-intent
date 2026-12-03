@@ -4,19 +4,19 @@ import pytest
 from intent_rl.grid import INTERACT, MOVES, N_ACTIONS, STAY
 from intent_rl.gridworld import GridworldEnv
 from intent_rl.leader import PLANS, target
-from intent_rl.oracle import Oracle
+from intent_rl.plan_aware import PlanAwareQ
 
 BETA, RHO = 2.0, 0.05
 
 
 @pytest.fixture(scope="module")
-def oracle():
+def plan_aware():
     env = GridworldEnv(beta=BETA, rho=RHO)
-    return Oracle(env.layout, BETA, RHO, tol=1e-4)
+    return PlanAwareQ(env.layout, BETA, RHO, tol=1e-4)
 
 
-def test_value_iteration_reaches_a_fixed_point_of_the_bellman_backup(oracle):
-    assert np.abs(oracle.backup(oracle.q) - oracle.q).max() < 1e-4
+def test_value_iteration_reaches_a_fixed_point_of_the_bellman_backup(plan_aware):
+    assert np.abs(plan_aware.backup(plan_aware.q) - plan_aware.q).max() < 1e-4
 
 
 def work_as(plan):
@@ -50,21 +50,25 @@ def mean_score(policy, plan, episodes=20):
 
 
 @pytest.mark.parametrize("plan", PLANS)
-def test_greedy_oracle_scores_at_least_as_well_as_hand_written_followers(oracle, plan):
-    oracle_score = mean_score(lambda env, rng: oracle.act(env), plan)
+def test_greedy_plan_aware_follower_scores_at_least_as_well_as_hand_written_followers(
+    plan_aware, plan
+):
+    plan_aware_score = mean_score(lambda env, rng: plan_aware.act(env), plan)
     for name, policy in HAND_WRITTEN.items():
-        assert oracle_score >= mean_score(policy, plan), name
+        assert plan_aware_score >= mean_score(policy, plan), name
 
 
 @pytest.mark.parametrize("plan", PLANS)
-def test_rules_act_as_the_oracle_for_the_plan_the_belief_is_certain_of(oracle, plan):
+def test_rules_act_as_the_plan_aware_follower_for_the_plan_the_belief_is_certain_of(
+    plan_aware, plan
+):
     env = GridworldEnv(beta=BETA, rho=RHO)
     rng = np.random.default_rng(0)
     env.reset(seed=0, options={"plan": plan})
     for _ in range(env.horizon):
         for believed in range(len(PLANS)):
             env.belief.probabilities = np.eye(len(PLANS))[believed]
-            q = oracle.q_values(env)[believed]
-            assert oracle.act_most_likely(env) == np.argmax(q)
-            assert oracle.act_qmdp(env) == np.argmax(q)
+            q = plan_aware.q_values(env)[believed]
+            assert plan_aware.act_most_likely(env) == np.argmax(q)
+            assert plan_aware.act_qmdp(env) == np.argmax(q)
         env.step(int(rng.integers(N_ACTIONS)))
