@@ -8,3 +8,4 @@
 
 - Measure a follower's losses on its own trajectory. By the performance-difference identity, its shortfall is its one-step regret summed along the states it visits; regret measured on another follower's states can miss them (2026-12-03, [explain-inference](experiments/2026-12-03-explain-inference/README.md)).
 - Discount Q-value ties before counting action disagreements: 17 % of the plan-aware follower's steps are exact ties at β = 5, ρ = 0, broken by action index.
+- Stage commits by file name, not with `git add -A`: on 2026-12-03 edits made in the working tree by someone else during the issue #13 session (the spec's bonus and plan-access text) were swept into a sabotage commit and had to be split out (`b16f3a6`).
