@@ -39,7 +39,7 @@ TABLES = HERE.parent / "results" / "simulator_tables"
 
 
 def cached_table(follower, beta, rho, episodes):
-    path = TABLES / f"{follower}_beta{beta:g}_rho{rho:g}_{episodes}.npz"
+    path = TABLES / f"kitchen_{follower}_beta{beta:g}_rho{rho:g}_{episodes}.npz"
     if path.exists():
         return np.load(path)["q"]
     q = train_learned(follower, beta, rho, episodes, TRAIN_SEED)
@@ -81,6 +81,7 @@ if __name__ == "__main__":
         "background": layout.background,
         "station_cells": layout.stations,
         "station_names": STATIONS,
+        "starts": {"leader": layout.leader_start, "follower": layout.follower_start},
         "moves": MOVES,
         "stay": STAY,
         "interact": INTERACT,

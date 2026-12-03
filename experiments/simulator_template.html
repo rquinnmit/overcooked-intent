@@ -3,108 +3,158 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gridworld Simulator</title>
+<title>Kitchen simulator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --page: #f3f5f7;
-    --ink: #1d232b;
-    --ink-2: #5f6b78;
-    --rule: #dfe4ea;
-    --record: #e5484d;
-    --focus: #257de0;
-    --font: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --page: #121317;
+    --surface: #18191d;
+    --raised: #212226;
+    --ink: #e6eaf0;
+    --ink-2: #9aa0a6;
+    --rule: rgba(230, 234, 240, 0.12);
+    --record: #f28b82;
+    --focus: #8ab4f8;
+    --font: "Google Sans Flex", "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.4 var(--font); }
-  .app {
-    display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 16px;
-    max-width: 1440px; margin: 0 auto; padding: 24px 16px;
-  }
-  @media (max-width: 760px) { .app { grid-template-columns: 1fr; } }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.45 var(--font); }
+  main { width: min(1280px, 100% - 32px); margin: 32px auto; display: flex; flex-direction: column; gap: 16px; }
   :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  canvas { display: block; width: 100%; height: auto; border-radius: 16px; }
 
-  aside {
-    display: flex; flex-direction: column; gap: 14px;
-    background: #fff; border-radius: 12px; padding: 16px;
-  }
-  label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--ink-2); }
-  select {
-    appearance: none; font: 600 15px var(--font); color: var(--ink); cursor: pointer;
-    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235f6b78' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center;
-    border: 1px solid var(--rule); border-radius: 8px; padding: 8px 32px 8px 12px;
-  }
-  select:hover { border-color: var(--ink-2); }
-  .record {
-    margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 8px;
-    font: 600 15px var(--font); color: var(--ink); background: #fff; cursor: pointer;
-    border: 1px solid var(--rule); border-radius: 8px; padding: 9px 12px;
-  }
-  .record::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--record); }
-  .record[aria-pressed=true] { color: #fff; background: var(--record); border-color: var(--record); }
-  .record[aria-pressed=true]::before { background: #fff; }
-
-  .stage { display: flex; flex-direction: column; gap: 8px; background: #fff; border-radius: 12px; padding: 16px; }
-  .stage canvas { display: block; width: 100%; height: auto; }
-  .transport { display: flex; align-items: center; gap: 14px; margin-top: auto; }
+  .transport { display: flex; align-items: center; gap: 16px; }
   .play {
     width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer; flex: none;
-    background: var(--ink); color: #fff; display: grid; place-items: center;
+    background: var(--ink); color: var(--page); display: grid; place-items: center;
   }
   .play svg { width: 14px; height: 14px; fill: currentColor; }
   input[type=range] {
-    flex: 1; appearance: none; height: 4px; border-radius: 2px; cursor: pointer;
+    flex: 1; appearance: none; height: 2px; cursor: pointer;
     background: linear-gradient(var(--ink), var(--ink)) 0 / var(--filled, 0%) 100% no-repeat, var(--rule);
   }
-  input[type=range]::-webkit-slider-thumb {
-    appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--ink);
-  }
+  input[type=range]::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
   input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--ink); }
-  .readout { font-variant-numeric: tabular-nums; color: var(--ink-2); min-width: 7ch; text-align: right; }
+  .readout { font-variant-numeric: tabular-nums; color: var(--ink-2); min-width: 9ch; text-align: right; }
+
+  .controls {
+    display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 24px;
+    padding-top: 16px; border-top: 1px solid var(--rule);
+  }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--ink-2); }
+  select {
+    appearance: none; font: 500 15px var(--font); color: var(--ink); cursor: pointer;
+    background: var(--raised) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239aa0a6' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center;
+    border: 1px solid transparent; border-radius: 8px; padding: 8px 32px 8px 12px;
+  }
+  select:hover { border-color: var(--rule); }
+  .record {
+    display: flex; align-items: center; gap: 8px;
+    font: 500 15px var(--font); color: var(--ink); background: none; cursor: pointer;
+    border: 1px solid var(--rule); border-radius: 8px; padding: 8px 14px;
+  }
+  .record::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--record); }
+  .record[aria-pressed=true] { color: var(--page); background: var(--record); border-color: var(--record); }
+  .record[aria-pressed=true]::before { background: var(--page); }
 </style>
 </head>
 <body>
-<div class="app">
-  <aside>
-    <label>Follower <select id="follower"></select></label>
-    <label>Starting plan <select id="plan"></select></label>
-    <label>β <select id="beta"></select></label>
-    <label>ρ <select id="rho"></select></label>
+<main>
+  <canvas id="view" aria-label="The kitchen and the follower's belief at the current step"></canvas>
+  <div class="transport">
+    <button class="play" id="play" aria-label="Play" title="Space"></button>
+    <input id="slider" type="range" min="0" value="0" aria-label="Step" title="← and →">
+    <span class="readout" id="readout"></span>
+    <button class="record" id="record" aria-pressed="false" title="R">Record clip</button>
+  </div>
+  <div class="controls">
+    <label>Follower's Policy <select id="follower"></select></label>
+    <label>Leader's Plan <select id="plan"></select></label>
+    <label>β (leader rationality) <select id="beta"></select></label>
+    <label>ρ (per-step probability of changing plans) <select id="rho"></select></label>
     <label>Episode <select id="seed"></select></label>
     <label>Speed <select id="speed">
       <option value="2">2 steps/s</option>
       <option value="5" selected>5 steps/s</option>
       <option value="10">10 steps/s</option>
     </select></label>
-    <button class="record" id="record" aria-pressed="false" title="R">Record clip</button>
-  </aside>
-  <div class="stage">
-    <canvas id="view" aria-label="The gridworld and the follower's belief at the current step"></canvas>
-    <div class="transport">
-      <button class="play" id="play" aria-label="Play" title="Space"></button>
-      <input id="slider" type="range" min="0" value="0" aria-label="Step" title="← and →">
-      <span class="readout" id="readout"></span>
-    </div>
   </div>
-</div>
+</main>
 <script>
 const DATA = /*DATA*/null;
 
 // Logical size 1280x720 (16:9 for slides), drawn at 1.5x so clips are 1920x1080.
 const W = 1280, H = 720, SCALE = 1.5;
-const FONT = '"Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-const PLAN_COLORS = ["#257de0", "#f47230", "#00b894"];
-const AGENT = {
-  leader: { color: "#008a17", letter: "L" },
-  follower: { color: "#6a4ce2", letter: "F" },
+const FONT = '"Google Sans Flex", "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+const C = {
+  surface: "#18191d", floor: "#212226", tile: "#26272c", wall: "#2f3034", counter: "#3a3c43",
+  ink: "#e6eaf0", ink2: "#9aa0a6", rule: "rgba(230, 234, 240, 0.12)", served: "#fdd663",
 };
-const INK = "#1d232b", INK_2 = "#5f6b78", WALL = "#2e3742", FLOOR = "#eef1f4", RULE = "#dfe4ea";
+const AGENT = {
+  leader: { color: "#81c995", shade: "#4f9a66", name: "Leader" },
+  follower: { color: "#8ab4f8", shade: "#5a86d0", name: "Follower" },
+};
+const FOLLOWERS = {
+  "plan-blind": "plan-blind (no plan information)",
+  "learned oracle": "learned oracle (told the true plan)",
+  "belief-level": "belief-level (most likely plan and confidence)",
+};
+const PLAN_ROLES = {
+  "full cook": "fetches, grills and serves alone",
+  "prep cook": "fetches and grills, leaves serving",
+  "server": "waits at the grill and serves",
+};
 const TRAIL = 5;
 const ICONS = {
   play: '<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9.5-5.5z"/></svg>',
   pause: '<svg viewBox="0 0 16 16"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>',
+};
+
+// Pixel sprites, 16 columns each; "." is transparent, h and H take the agent's hat colours.
+const SPRITE_COLORS = {
+  w: "#f1f3f4", W: "#c4c8ce", s: "#e8b48a", k: "#202124", g: "#c4c8ce", m: "#9aa0a6",
+  d: "#6d4c35", p: "#3c4043", b: "#17181b",
+  L: "#dfe3e8", l: "#b0b6bd", n: "#6f747b", // fridge
+  t: "#45474d", r: "#5f6368", o: "#f29900", // grill
+  y: "#fdd663", Y: "#c9a227", e: "#80868b", // serve bell
+};
+const SPRITES = {
+  leader: [ // older: tall hat, grey sideburns, moustache
+    "....hhhhhhhh....", "...hhhhhhhhhh...", "...hhhhhhhhhh...", "....HHHHHHHH....",
+    "....gssssssg....", "....gskssksg....", "....ssssssss....", "....smmmmmms....",
+    ".....ssssss.....", "...wwwwwwwwww...", "..wwwWwwwwWwww..", "..swwwwwwwwwws..",
+    "...wwwwwwwwww...", "...wwwwwwwwww...", "....pp....pp....", "....bb....bb....",
+  ],
+  follower: [ // younger and shorter: low hat, dark hair, no facial hair
+    "................", "................", "................", "................",
+    "....hhhhhhhh....", "....HHHHHHHH....", "....dssssssd....", "....skssssks....",
+    "....ssssssss....", ".....ssssss.....", "...wwwwwwwwww...", "..swwwwwwwwwws..",
+    "...wwwwwwwwww...", "...wwwwwwwwww...", "....pp....pp....", "....bb....bb....",
+  ],
+  fridge: [
+    "................", "...LLLLLLLLLL...", "...LllllllllL...", "...Ll.....nlL...",
+    "...Ll.....nlL...", "...LllllllllL...", "...LLLLLLLLLL...", "...Ll......lL...",
+    "...Ll.....nlL...", "...Ll.....nlL...", "...Ll......lL...", "...LLLLLLLLLL...",
+    "................", "................", "................", "................",
+  ],
+  grill: [
+    "................", "................", "..tttttttttttt..", "..trrrrrrrrrrt..",
+    "..tr.r.r.r.r.t..", "..trrrrrrrrrrt..", "..tr.r.r.r.r.t..", "..trrrrrrrrrrt..",
+    "..tr.r.r.r.r.t..", "..trrrrrrrrrrt..", "..tttttttttttt..", "...oooooooooo...",
+    "................", "................", "................", "................",
+  ],
+  serve: [
+    "................", "................", "................", "................",
+    ".......yy.......", "......yyyy......", ".....yyyyyy.....", "....yyyyyyyy....",
+    "....yyyyyyyy....", "...yyyyyyyyyy...", "...YYYYYYYYYY...", "..eeeeeeeeeeee..",
+    "..eeeeeeeeeeee..", "................", "................", "................",
+  ],
+};
+const PATTY = { // raw, cooked
+  1: { colors: { a: "#ef9a9a", A: "#c86b6b" }, rows: [".aaaaaa.", "aaAaaAaa", "aaaaaaaa", ".aaaaaa."] },
+  2: { colors: { a: "#8d5a3b", A: "#5c3622" }, rows: [".aaaaaa.", "aAaAaAaa", "aaaaaaaa", ".aaaaaa."] },
 };
 
 const $ = (id) => document.getElementById(id);
@@ -116,8 +166,9 @@ const ctx = canvas.getContext("2d");
 const menus = {
   follower: DATA.followers, plan: DATA.plans, beta: DATA.betas, rho: DATA.rhos, seed: DATA.seeds,
 };
+const optionText = { follower: (v) => FOLLOWERS[v] ?? v, seed: (v) => String(v + 1) };
 for (const [id, values] of Object.entries(menus)) {
-  for (const v of values) $(id).add(new Option(id === "seed" ? String(v + 1) : String(v), String(v)));
+  for (const v of values) $(id).add(new Option((optionText[id] ?? String)(v), String(v)));
 }
 if (DATA.betas.includes("5")) $("beta").value = "5";
 
@@ -144,16 +195,7 @@ function setStep(t) {
   draw();
 }
 
-function draw() {
-  ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(0, 0, W, H);
-  drawGrid(56, 52, 88);
-  drawBelief(740, 60, 484);
-  drawTimeline(740, 320, 484, 348);
-}
-
-function text(str, x, y, { size = 16, color = INK, align = "left", weight = 400, baseline = "alphabetic" } = {}) {
+function text(str, x, y, { size = 16, color = C.ink, align = "left", weight = 400, baseline = "alphabetic" } = {}) {
   ctx.font = `${weight} ${size}px ${FONT}`;
   ctx.fillStyle = color;
   ctx.textAlign = align;
@@ -161,70 +203,75 @@ function text(str, x, y, { size = 16, color = INK, align = "left", weight = 400,
   ctx.fillText(str, x, y);
 }
 
-function roundRect(x, y, w, h, r) {
-  ctx.beginPath();
-  ctx.roundRect(x, y, w, h, r);
+function sprite(rows, colors, x, y, px) {
+  rows.forEach((row, r) => [...row].forEach((ch, c) => {
+    if (ch === ".") return;
+    ctx.fillStyle = colors[ch];
+    ctx.fillRect(x + c * px, y + r * px, px, px);
+  }));
 }
 
-function disc(x, y, r, color) {
-  ctx.beginPath();
-  ctx.arc(x, y, r, 0, 2 * Math.PI);
-  ctx.fillStyle = color;
-  ctx.fill();
+function draw() {
+  ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+  ctx.fillStyle = C.surface;
+  ctx.fillRect(0, 0, W, H);
+  drawKitchen(48, 52, 88);
+  drawPanel(720, 64, 512);
 }
 
-function drawGrid(x0, y0, size) {
+function drawKitchen(x0, y0, size) {
+  const corner = ([r, c]) => [x0 + c * size, y0 + r * size];
   const center = ([r, c]) => [x0 + (c + 0.5) * size, y0 + (r + 0.5) * size];
   const rows = DATA.background.length, cols = DATA.background[0].length;
-  ctx.save();
-  roundRect(x0, y0, cols * size, rows * size, 14);
-  ctx.clip();
   DATA.background.forEach((row, r) => [...row].forEach((ch, c) => {
-    ctx.fillStyle = ch === "." ? FLOOR : WALL;
-    ctx.fillRect(x0 + c * size, y0 + r * size, size, size);
-    if (ch === ".") {
-      ctx.strokeStyle = RULE;
-      ctx.lineWidth = 1;
-      ctx.strokeRect(x0 + c * size + 0.5, y0 + r * size + 0.5, size - 1, size - 1);
-    }
+    const [x, y] = corner([r, c]);
+    const border = r === 0 || c === 0 || r === rows - 1 || c === cols - 1;
+    ctx.fillStyle = ch === "." ? ((r + c) % 2 ? C.floor : C.tile) : border ? C.wall : C.counter;
+    ctx.fillRect(x, y, size, size);
   }));
-  ctx.restore();
 
-  const owners = episode.owners[step];
-  const justCompleted = new Set(episode.completions[step].map(([s]) => s));
-  DATA.station_cells.forEach(([r, c], s) => {
-    const owner = owners[s];
-    const pad = 10;
-    roundRect(x0 + c * size + pad, y0 + r * size + pad, size - 2 * pad, size - 2 * pad, 10);
-    ctx.fillStyle = owner ? AGENT[owner].color : "#ffffff";
-    ctx.fill();
-    if (justCompleted.has(s)) {
-      ctx.lineWidth = 5;
-      ctx.strokeStyle = "#f2a600";
-      ctx.stroke();
+  const px = size / 16;
+  DATA.station_cells.forEach((cell, s) => {
+    const [x, y] = corner(cell);
+    ctx.fillStyle = C.counter;
+    ctx.fillRect(x, y, size, size);
+    sprite(SPRITES[DATA.station_names[s]], SPRITE_COLORS, x, y, px);
+    if (DATA.station_names[s] === "grill" && episode.grill_full[step]) {
+      sprite(PATTY[2].rows, PATTY[2].colors, x + 4 * px, y + 4 * px, px);
     }
-    const [x, y] = center([r, c]);
-    text(DATA.station_names[s], x, y + 1, {
-      size: 30, weight: 700, color: owner ? "#ffffff" : INK, align: "center", baseline: "middle",
-    });
+    text(DATA.station_names[s], x + size / 2, y + size - 6, { size: 13, color: C.ink2, align: "center" });
   });
 
-  // Dashed ring on the leader's current target: a station index or a loop cell.
-  const target = episode.target[step];
-  if (target !== null) {
-    const [x, y] = center(Array.isArray(target) ? target : DATA.station_cells[target]);
-    ctx.setLineDash([7, 6]);
-    ctx.lineWidth = 3;
-    ctx.strokeStyle = AGENT.leader.color;
-    ctx.beginPath();
-    ctx.arc(x, y, size * 0.46, 0, 2 * Math.PI);
-    ctx.stroke();
+  // Each agent's start cell keeps a dashed outline for the whole episode.
+  for (const agent of ["leader", "follower"]) {
+    const [x, y] = corner(DATA.starts[agent]);
+    ctx.setLineDash([6, 5]);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = AGENT[agent].color;
+    ctx.strokeRect(x + 5, y + 5, size - 10, size - 10);
     ctx.setLineDash([]);
+  }
+
+  // Dashed outline on the station the leader works at next.
+  const [tx, ty] = corner(DATA.station_cells[episode.target[step]]);
+  ctx.setLineDash([10, 6]);
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = AGENT.leader.color;
+  ctx.strokeRect(tx + 2, ty + 2, size - 4, size - 4);
+  ctx.setLineDash([]);
+
+  const serveCell = DATA.station_cells[DATA.station_names.indexOf("serve")];
+  for (const agent of episode.servers[step]) {
+    const [x, y] = corner(serveCell);
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = C.served;
+    ctx.strokeRect(x + 2, y + 2, size - 4, size - 4);
+    text("+1", x + size / 2, y - 10, { size: 22, weight: 700, color: AGENT[agent].color, align: "center" });
   }
 
   for (const agent of ["leader", "follower"]) {
     const cells = episode[agent];
-    const { color, letter } = AGENT[agent];
+    const { color } = AGENT[agent];
     const trail = cells.slice(Math.max(0, step - TRAIL), step + 1).map(center);
     ctx.strokeStyle = color;
     ctx.globalAlpha = 0.3;
@@ -235,24 +282,32 @@ function drawGrid(x0, y0, size) {
     ctx.stroke();
     ctx.globalAlpha = 1;
 
-    const [x, y] = center(cells[step]);
-    disc(x, y, size * 0.3 + 3, "#ffffff");
-    disc(x, y, size * 0.3, color);
-    text(letter, x, y + 1, { size: 24, weight: 700, color: "#ffffff", align: "center", baseline: "middle" });
-    drawAction(episode[agent + "_action"][step], x, y, size, color);
+    const [x, y] = corner(cells[step]);
+    drawChef(agent, x + size * 0.1, y + size * 0.02, size * 0.8 / 16, episode[agent + "_held"][step]);
+    drawAction(episode[agent + "_action"][step], ...center(cells[step]), size, color);
   }
+}
+
+function drawChef(agent, x, y, px, held) {
+  const { color, shade } = AGENT[agent];
+  sprite(SPRITES[agent], { ...SPRITE_COLORS, h: color, H: shade }, x, y, px);
+  if (held) sprite(PATTY[held].rows, PATTY[held].colors, x + 10 * px, y + 10 * px, px);
 }
 
 function drawAction(action, x, y, size, color) {
   if (action === null || action === DATA.stay) return;
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
   if (action === DATA.interact) {
-    text("✱", x + size * 0.3, y - size * 0.28, { size: 26, weight: 700, color, align: "center", baseline: "middle" });
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(x, y, size * 0.47, 0, 2 * Math.PI);
+    ctx.stroke();
     return;
   }
-  // The arrow points the way the agent tried to move, from the disc's edge.
+  // The arrow points the way the agent tried to move, at the cell's edge.
   const [dr, dc] = DATA.moves[action];
-  const r0 = size * 0.34, r1 = size * 0.48;
-  ctx.fillStyle = color;
+  const r0 = size * 0.36, r1 = size * 0.48;
   ctx.beginPath();
   ctx.moveTo(x + dc * r1, y + dr * r1);
   ctx.lineTo(x + dc * r0 - dr * 7, y + dr * r0 + dc * 7);
@@ -261,79 +316,69 @@ function drawAction(action, x, y, size, color) {
   ctx.fill();
 }
 
+function drawPanel(x0, y0, width) {
+  const [follower, plan, beta, rho, seed] = key().split("|");
+  text(`${follower[0].toUpperCase()}${follower.slice(1)} follower`, x0, y0, { size: 28, weight: 500 });
+  text(`β = ${beta} (leader rationality)`, x0, y0 + 32, { size: 16, color: C.ink2 });
+  text(`ρ = ${rho} (per-step probability of changing plans)`, x0, y0 + 56, { size: 16, color: C.ink2 });
+  text(`Episode ${Number(seed) + 1}, step ${step} of ${last()}`, x0, y0 + 92, { size: 16 });
+  text(`Burgers served: ${episode.served[step]}`, x0 + width, y0 + 92, { size: 16, align: "right", weight: 500 });
+
+  drawBelief(x0, y0 + 136, width);
+  drawLegend(x0, y0 + 432, width);
+}
+
 function drawBelief(x0, y0, width) {
+  ctx.fillStyle = C.rule;
+  ctx.fillRect(x0, y0, width, 1);
+  text("Follower's belief about the leader's plan", x0, y0 + 30, { size: 16, color: C.ink2 });
   const truePlan = episode.plan[step];
-  const labelW = 140, barH = 36, gap = 34, barW = width - labelW - 60;
+  const barW = width - 64, barH = 10;
   DATA.plans.forEach((plan, i) => {
-    const y = y0 + i * (barH + gap);
+    const y = y0 + 64 + i * 72;
     const p = episode.belief[step][i];
     const isTrue = plan === truePlan;
-    text(plan, x0, y + barH / 2 - (isTrue ? 8 : 0), { size: 18, baseline: "middle", weight: isTrue ? 700 : 400 });
-    if (isTrue) text("leader's plan", x0, y + barH / 2 + 13, { size: 13, color: INK_2, baseline: "middle" });
-    ctx.fillStyle = FLOOR;
-    roundRect(x0 + labelW, y, barW, barH, 6);
-    ctx.fill();
-    const filled = barW * p;
-    if (filled >= 1) {
-      ctx.fillStyle = PLAN_COLORS[i];
-      roundRect(x0 + labelW, y, filled, barH, Math.min(6, filled / 2));
-      ctx.fill();
-    }
-    if (isTrue) {
-      ctx.lineWidth = 2.5;
-      ctx.strokeStyle = INK;
-      roundRect(x0 + labelW - 4, y - 4, barW + 8, barH + 8, 9);
-      ctx.stroke();
-    }
-    text(p.toFixed(2), x0 + width, y + barH / 2, { size: 18, baseline: "middle", align: "right", weight: 600 });
+    text(plan, x0, y, { size: 18, weight: isTrue ? 600 : 400 });
+    const nameW = ctx.measureText(plan).width;
+    text(PLAN_ROLES[plan], x0 + nameW + 10, y, { size: 14, color: C.ink2 });
+    if (isTrue) text("leader's plan", x0 + width, y, { size: 14, color: AGENT.leader.color, align: "right" });
+    ctx.fillStyle = C.floor;
+    ctx.fillRect(x0, y + 14, barW, barH);
+    ctx.fillStyle = isTrue ? AGENT.leader.color : C.ink2;
+    ctx.fillRect(x0, y + 14, barW * p, barH);
+    text(p.toFixed(2), x0 + width, y + 24, { size: 16, align: "right", weight: 500 });
   });
 }
 
-function drawTimeline(x0, top, width, height) {
-  const plotH = height - 30, end = last();
-  const left = x0 + 34, plotW = width - 34;
-  const xs = (t) => left + (t / end) * plotW;
-  const ys = (p) => top + (1 - p) * plotH;
-
-  // Background tinted by the leader's plan; frame t's plan is the one it acted on in step t.
-  ctx.globalAlpha = 0.13;
-  for (let start = 1, t = 1; t <= end; t++) {
-    if (t === end || episode.plan[t + 1] !== episode.plan[t]) {
-      ctx.fillStyle = PLAN_COLORS[DATA.plans.indexOf(episode.plan[t])];
-      ctx.fillRect(xs(start - 1), top, xs(t) - xs(start - 1), plotH);
-      start = t + 1;
-    }
-  }
-  ctx.globalAlpha = 1;
-
-  ctx.strokeStyle = RULE;
-  ctx.lineWidth = 1;
-  for (const p of [0, 0.5, 1]) {
-    ctx.beginPath();
-    ctx.moveTo(left, ys(p));
-    ctx.lineTo(left + plotW, ys(p));
-    ctx.stroke();
-    text(p.toFixed(1), left - 8, ys(p), { size: 13, color: INK_2, align: "right", baseline: "middle" });
-  }
-  for (const t of [0, 50, end]) {
-    text(String(t), xs(t), top + plotH + 20, { size: 13, color: INK_2, align: "center" });
-  }
-
-  DATA.plans.forEach((_, i) => {
-    ctx.strokeStyle = PLAN_COLORS[i];
-    ctx.lineWidth = 2;
-    ctx.lineJoin = "round";
-    ctx.beginPath();
-    episode.belief.forEach((b, t) => (t ? ctx.lineTo(xs(t), ys(b[i])) : ctx.moveTo(xs(t), ys(b[i]))));
-    ctx.stroke();
+function drawLegend(x0, y0, width) {
+  ctx.fillStyle = C.rule;
+  ctx.fillRect(x0, y0, width, 1);
+  const half = width / 2, rowH = 34;
+  const items = [
+    [(x, y) => drawChef("leader", x, y - 14, 1.75, 0), "Leader, follows a hidden plan"],
+    [(x, y) => drawChef("follower", x, y - 14, 1.75, 0), "Follower, the learner"],
+    [(x, y) => {
+      dashed(AGENT.leader.color, [4, 3], 2); ctx.strokeRect(x, y - 8, 14, 16);
+      dashed(AGENT.follower.color, [4, 3], 2); ctx.strokeRect(x + 16, y - 8, 14, 16);
+    }, "Start cells"],
+    [(x, y) => { dashed(AGENT.leader.color, [7, 4], 3); ctx.strokeRect(x + 1, y - 13, 26, 26); }, "Leader's next station"],
+    [(x, y) => { sprite(PATTY[1].rows, PATTY[1].colors, x, y - 4, 3.5); }, "Raw patty"],
+    [(x, y) => { sprite(PATTY[2].rows, PATTY[2].colors, x, y - 4, 3.5); }, "Cooked patty"],
+    [(x, y) => { ctx.setLineDash([]); ctx.lineWidth = 3; ctx.strokeStyle = C.ink2; ctx.beginPath(); ctx.arc(x + 14, y, 12, 0, 2 * Math.PI); ctx.stroke(); }, "Interact this step"],
+    [(x, y) => { ctx.fillStyle = C.ink2; ctx.beginPath(); ctx.moveTo(x + 24, y); ctx.lineTo(x + 8, y - 8); ctx.lineTo(x + 8, y + 8); ctx.fill(); }, "Move this step"],
+  ];
+  items.forEach(([mark, label], i) => {
+    const x = x0 + (i % 2) * half, y = y0 + 34 + Math.floor(i / 2) * rowH;
+    mark(x, y);
+    ctx.setLineDash([]);
+    text(label, x + 40, y, { size: 14, color: C.ink2, baseline: "middle" });
   });
+}
 
-  ctx.strokeStyle = INK;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(xs(step), top - 4);
-  ctx.lineTo(xs(step), top + plotH + 4);
-  ctx.stroke();
+function dashed(color, dash, lineWidth) {
+  ctx.setLineDash(dash);
+  ctx.lineWidth = lineWidth;
+  ctx.strokeStyle = color;
 }
 
 function play() {
@@ -365,7 +410,7 @@ function startRecording() {
   const [type, ext] = VIDEO_TYPES.find(([t]) => MediaRecorder.isTypeSupported(t));
   const chunks = [];
   const [follower, plan, beta, rho, seed] = key().split("|");
-  const name = `${follower.replaceAll(" ", "-")}_${plan}_beta${beta}_rho${rho}_episode${Number(seed) + 1}_from${step}.${ext}`;
+  const name = `${follower.replaceAll(" ", "-")}_${plan.replaceAll(" ", "-")}_beta${beta}_rho${rho}_episode${Number(seed) + 1}_from${step}.${ext}`;
   recorder = new MediaRecorder(canvas.captureStream(30), { mimeType: type, videoBitsPerSecond: 8e6 });
   recorder.ondataavailable = (e) => chunks.push(e.data);
   recorder.onstop = () => {
@@ -410,7 +455,7 @@ document.addEventListener("keydown", (e) => {
 
 load();
 // Redraw once the web font is in, since canvas text does not reflow; offline, the fallback stays.
-document.fonts.load(`600 16px ${FONT}`).then(draw, () => {});
+document.fonts.load(`500 16px ${FONT}`).then(draw, () => {});
 </script>
 </body>
 </html>

@@ -14,4 +14,4 @@ git config core.hooksPath .githooks             # once per clone: lint and type-
 ```
 
 The learned oracle follower must reach at least 95 % of the value-iteration
-oracle's stations per episode at β = 5, ρ = 0 (`tests/test_learning.py`).
+oracle's burgers served per episode at β = 5, ρ = 0 (`tests/test_learning.py`).
