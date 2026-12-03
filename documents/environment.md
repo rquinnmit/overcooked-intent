@@ -122,10 +122,12 @@ within an experiment and swept across experiments over β ∈ {2, 5, 10} and
 
 The default reward is shared by both agents: +1 each time either agent serves
 a burger. There is no step penalty, because under a fixed horizon it adds the
-same constant to every episode.
+same constant to every episode. Every measurement uses this reward only
+(researcher's decision of 2026-12-03, `notes/decisions/0003-single-reward.md`),
+so the score and the reward are the same number.
 
-Alternative reward setups are an experimental axis, each a constructor
-argument that defaults to off:
+Two further reward terms exist as constructor arguments, off by default, and
+are not part of the measurements:
 
 - a **collision penalty**, applied on each step where the agents block each
   other, that is, where the same-cell or swap rule cancels their moves;
@@ -207,8 +209,7 @@ depend on.
 ## Measurements
 
 1. **Value of inference**: burgers served per episode, as a fraction of
-   the plan-aware follower's score, for each follower and decision rule, across β, ρ and
-   reward setups. Plan-blind versus belief-based shows what inference gains.
+   the plan-aware follower's score, for each follower and decision rule, across β and ρ. Plan-blind versus belief-based shows what inference gains.
    Belief-based versus plan-aware shows what uncertainty costs.
 2. **Plan-conditioned behaviour**: from the same start state, the follower's
    actions under each plan. A follower that uses the plan acts differently.
@@ -260,6 +261,9 @@ converts a WebM for Keynote.
 - A learned leader in place of the scripted one.
 - Larger plan libraries, which need function approximation for the belief.
 - Model mismatch: a belief filter that assumes the wrong β or ρ.
+- The collision penalty and the consistency bonus (Reward) as experimental
+  axes. The bonus is potential-based, so it cannot change the value-iteration
+  followers; it can only change what Q-learning finds.
 - A held-out plan that is absent from the library and from training.
 - Plan libraries that differ in how early their plans diverge.
 - Learning curves for each follower.

@@ -18,7 +18,6 @@ The environment became a burger kitchen on 2026-12-03 ([decision 0001](decisions
 ## Next steps
 
 - Plan-conditioned behaviour is one episode per plan; a rate over many episodes would be evidence ([plan-conditioned-behaviour](experiments/2026-12-02-plan-conditioned-behaviour/README.md)).
-- Measurements item 1 also asks for reward setups: `experiments/value_of_inference.py --setup {collision,bonus-0.1,bonus-0.25}` runs them on the kitchen; not yet run. The collision penalty of 0.1 is the agent's choice, not the researcher's.
 - Rerun value of inference, plan-conditioned behaviour, belief accuracy and the simulator page on the kitchen.
 
 ## Decisions waiting on the researcher
