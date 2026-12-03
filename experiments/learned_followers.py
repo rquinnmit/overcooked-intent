@@ -1,4 +1,4 @@
-"""Value of inference, documents/environment.md, Measurements item 1.
+"""Learned followers, a secondary question of documents/environment.md (Future work).
 
 Trains the learned plan-aware, plan-blind and belief-level followers by Q-learning for each beta and
 rho and training seed on the default reward, runs the most-likely-plan and QMDP rules on the
@@ -6,7 +6,7 @@ value-iteration Q-table, and reports their burgers served per episode as a fract
 value-iteration plan-aware follower's score, over the same seeded evaluation episodes. The printed table gives the mean and standard deviation over training seeds. --followers
 recomputes only the named followers and keeps the other rows of the saved table.
 
-Usage: uv run python experiments/value_of_inference.py [--episodes 300000] [--eval 1000]
+Usage: uv run python experiments/learned_followers.py [--episodes 300000] [--eval 1000]
        [--followers NAME ...]
 """
 
@@ -36,7 +36,7 @@ LEARNED = {
     "plan-blind": PlanBlind,
 }
 TRAIN_SEEDS, EVAL_SEED = (0, 1, 2), 3
-TABLE = Path(__file__).resolve().parents[1] / "results" / "value_of_inference.csv"
+TABLE = Path(__file__).resolve().parents[1] / "results" / "learned_followers.csv"
 
 
 def train_learned(follower, beta, rho, episodes, seed):

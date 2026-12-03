@@ -1,4 +1,4 @@
-"""Belief accuracy over time, documents/environment.md, Measurements item 3.
+"""Belief accuracy over time, a measure in documents/environment.md, Future work.
 
 Plots the belief's probability on the leader's true plan at each step, averaged over
 episodes with a uniformly random follower, for each beta and rho.

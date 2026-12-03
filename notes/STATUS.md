@@ -2,6 +2,8 @@
 
 ## Best current results
 
+- Kitchen, cooking time 3, value-iteration followers: β and ρ each change how much of the plan's value QMDP recovers, from 0.995 at β = 5, ρ = 0 to 0.494 at β = 2, ρ = 0.1; the value of plan information is 0.018–3.72 burgers per episode ([kitchen-value-of-inference](experiments/2026-12-03-kitchen-value-of-inference/README.md)).
+
 The environment became a burger kitchen on 2026-12-03 ([decision 0001](decisions/0001-kitchen-environment.md)). The results below are from the station-completion environment and are superseded; kitchen results are pending ([kitchen-budget](experiments/2026-12-03-kitchen-budget/README.md)).
 
 - Value of inference: belief-level reaches 0.84–0.94 of the value-iteration oracle against 0.46–0.76 for plan-blind at ρ ≤ 0.02; at ρ = 0.1 the two are within 0.06 of each other at every β ([value-of-inference](experiments/2026-12-02-value-of-inference/README.md)).
@@ -18,7 +20,7 @@ The environment became a burger kitchen on 2026-12-03 ([decision 0001](decisions
 ## Next steps
 
 - Issue #10 is settled. The study sweeps β ∈ {1, 1.5, 2, 5} × ρ ∈ {0, 0.02, 0.05, 0.1} ([decision 0007](decisions/0007-sweep-grid.md)) with three value-iteration followers: plan-aware, Bayesian (QMDP) and plan-blind (QMDP with the belief at the prior) ([decision 0006](decisions/0006-qmdp-followers.md)). It reports the fraction recovered by inference and the value of plan information ([decision 0008](decisions/0008-measures.md)). A scratch estimate puts the informative region at β ≈ 1–2, ρ ≈ 0.02–0.1 ([sweep-range](experiments/2026-12-03-sweep-range/README.md)).
-- To build: the plan-blind follower and the main measurement (issue #11); the simulator page with the three followers on the new grid (issue #12, after #11).
+- Issues #11 (plan-blind follower, main measurement) and #12 (simulator page with the three followers) are done on branch `value-iteration-measure`.
 - One reward, +1 per burger served ([decision 0003](decisions/0003-single-reward.md)); cooking time 3 steps ([decision 0005](decisions/0005-cooking-time.md)). The kitchen-budget and kitchen-learning-fixes results used instant cooking and learned followers, which are now secondary.
 
 ## Decisions waiting on the researcher

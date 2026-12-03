@@ -136,3 +136,7 @@ class PlanAwareQ:
     def act_qmdp(self, env):
         """The QMDP rule: maximizes the belief-weighted plan-aware Q-value."""
         return int(np.argmax(env.belief.probabilities @ self.q_values(env)))
+
+    def act_blind(self, env):
+        """The plan-blind follower: the QMDP rule with the belief fixed at the uniform prior."""
+        return int(np.argmax(self.q_values(env).mean(axis=0)))

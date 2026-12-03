@@ -2,13 +2,13 @@
 
 **Question:** In the kitchen with a 3-step cooking time, how does the fraction of the value of plan information that the QMDP follower recovers, (QMDP − plan-blind) / (plan-aware − plan-blind), change with leader rationality β and plan-switch probability ρ (issue #11; decisions 0006–0008)?
 
-**Answer:** Open.
+**Answer:** Both factors change it. The fraction QMDP recovers falls as ρ rises at β = 1.5, 2 and 5 (at β = 2 from 0.985 at ρ = 0 to 0.494 at ρ = 0.1) and rises with β (at ρ = 0 from 0.633 at β = 1 to 0.995 at β = 5). The value of plan information falls with ρ and rises with β at every setting, from 0.018 to 3.72 burgers per episode.
 
-**Evidence:** none yet
+**Evidence:** 1000 paired episodes per follower and setting; [results/value_of_inference_kitchen.csv](../../../results/value_of_inference_kitchen.csv), the printed [table.txt](table.txt), [figures/value_of_inference.png](../../../figures/value_of_inference.png).
 
-**Status:** planned
+**Status:** finished
 
-**Next:** run `experiments/value_of_inference.py`.
+**Next:** none planned; the researcher decides whether the gap or the fraction leads the presentation.
 
 ## Plan (written before running)
 
@@ -28,6 +28,40 @@
 
 ## Results
 
+Run 2026-12-03 at 15:57 EST, 24 s on 16 processes, from `f08509f` plus the uncommitted issue #11 code, committed with these results. Mean burgers served per episode, value of plan information (gap) ± paired standard error, and the fraction recovered with its bootstrap 95 % interval, from [table.txt](table.txt):
+
+| β | ρ | plan-aware | QMDP | plan-blind | gap ± SE | fraction [95 % interval] |
+|---|---|---|---|---|---|---|
+| 1 | 0 | 7.128 | 6.959 | 6.668 | 0.460 ± 0.027 | 0.633 [0.549, 0.715] |
+| 1 | 0.02 | 6.799 | 6.689 | 6.594 | 0.205 ± 0.026 | 0.463 [0.262, 0.646] |
+| 1 | 0.05 | 6.549 | 6.493 | 6.441 | 0.108 ± 0.021 | 0.481 [0.195, 0.702] |
+| 1 | 0.1 | 6.454 | 6.405 | 6.436 | 0.018 ± 0.017 | not resolved |
+| 1.5 | 0 | 8.646 | 8.573 | 7.675 | 0.971 ± 0.047 | 0.925 [0.901, 0.948] |
+| 1.5 | 0.02 | 8.151 | 8.027 | 7.666 | 0.485 ± 0.040 | 0.744 [0.645, 0.845] |
+| 1.5 | 0.05 | 7.803 | 7.676 | 7.528 | 0.275 ± 0.033 | 0.538 [0.384, 0.690] |
+| 1.5 | 0.1 | 7.528 | 7.499 | 7.419 | 0.109 ± 0.018 | 0.734 [0.500, 0.978] |
+| 2 | 0 | 9.315 | 9.294 | 7.881 | 1.434 ± 0.047 | 0.985 [0.970, 1.001] |
+| 2 | 0.02 | 8.950 | 8.797 | 8.250 | 0.700 ± 0.044 | 0.781 [0.720, 0.842] |
+| 2 | 0.05 | 8.595 | 8.455 | 8.191 | 0.404 ± 0.039 | 0.653 [0.551, 0.752] |
+| 2 | 0.1 | 8.297 | 8.217 | 8.139 | 0.158 ± 0.022 | 0.494 [0.315, 0.675] |
+| 5 | 0 | 10.618 | 10.599 | 6.898 | 3.720 ± 0.150 | 0.995 [0.992, 0.997] |
+| 5 | 0.02 | 10.545 | 10.452 | 8.143 | 2.402 ± 0.106 | 0.961 [0.947, 0.973] |
+| 5 | 0.05 | 10.351 | 10.289 | 8.775 | 1.576 ± 0.071 | 0.961 [0.942, 0.980] |
+| 5 | 0.1 | 9.981 | 9.869 | 8.965 | 1.016 ± 0.045 | 0.890 [0.852, 0.927] |
+
+Observations against the Plan:
+
+- The gap falls as ρ rises at every β and rises with β at every ρ, as expected.
+- At β = 5 the fraction is at least 0.95 for ρ ≤ 0.05, as expected.
+- At β = 2 the fraction falls with ρ to 0.494 at ρ = 0.1, as expected. At β = 1.5 it falls to 0.538 at ρ = 0.05 and is 0.734 at ρ = 0.1, not below 0.5 as expected; the intervals at ρ = 0.05 and 0.1 overlap.
+- At β = 1 the gap is resolved at ρ = 0.05 (0.108 ± 0.021), against the expectation; only ρ = 0.1 is unresolved. The design holds: 1 of 16 settings is unresolved.
+- ρ changes the fraction at β = 1.5 (ρ = 0 against 0.05), 2 (ρ = 0 against 0.02) and 5 (ρ = 0 against 0.1): the intervals do not overlap. At β = 1 the intervals overlap.
+- β changes the fraction: at ρ = 0, β = 1 against 1.5 and 1.5 against 2 do not overlap; at ρ = 0.05, β = 2 against 5 do not overlap.
+- QMDP's loss against plan-aware is at most 0.169 burgers per episode (β = 1, ρ = 0). Every fraction below 0.8 has a gap under 1 burger.
+- The interval at β = 2, ρ = 0 reaches 1.001: plan-aware is greedy on a discounted Q-table, not optimal for exactly 100 steps, so in some resamples QMDP scores above it.
+
 ## Verdict
+
+The design meets its criterion: β and ρ each change how much of the plan's value inference recovers, and the gap is resolved in 15 of 16 settings. Inference recovers nearly all of it when the leader is near-rational and rarely switches (β = 5, ρ ≤ 0.05), and 0.48–0.73 of it when β ≤ 2 and ρ ≥ 0.05. The results do not show why; candidate causes are slower belief convergence at low β and the belief lagging each plan switch (see the belief estimate in [sweep-range](../2026-12-03-sweep-range/README.md)). One evaluation seed range, and the filter knows the true β and ρ.
 
 Provenance: Claude Opus 5.5 (agent), 2026-12-03, branch `value-iteration-measure`, draft.

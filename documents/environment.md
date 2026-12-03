@@ -207,14 +207,16 @@ objective rather than for exactly H steps. Its state is the observation
 without the leader's last action, which the leader's next action does not
 depend on.
 
-- **Plan-aware, plan-blind and belief-level followers**: each is a Q-table
-  trained on its wrapper's observation.
+- **Learned plan-aware, plan-blind and belief-level followers** (secondary):
+  each is a Q-table trained on its wrapper's observation.
 - **Most-likely-plan rule**: act greedily on the plan-aware Q-table, using the
   most likely plan.
 - **QMDP rule**: choose the action that maximizes Σ_p b(p) Q(s, a, p), using
   the plan-aware Q-table. QMDP never chooses to wait in order to learn more about
   the plan. The belief-level follower is the condition that can learn to
   wait.
+- **Plan-blind rule**: the QMDP rule with the belief fixed at 1/3 per plan.
+  The main results' plan-blind follower is this rule, not the learned one.
 
 ## Measurements
 
@@ -244,14 +246,13 @@ not main results.
 ## Visualization
 
 An interactive page plays recorded episodes one at a time, and clips from it go
-into the presentation. `experiments/simulator.py` trains the learned followers
-(one training seed, as in the measurements), runs one episode for every
-combination of follower (the three learned followers and the most-likely-plan
-and QMDP rules), plan, β ∈ {2, 5, 10}, ρ ∈ {0, 0.02, 0.1} and five episode
-seeds, all under the default reward, and writes them to
-`figures/simulator_data.js`, which the page `figures/simulator.html` loads;
-the two files must stay side by side. The page cannot simulate new parameters, because
-a learned follower needs minutes of training for each β and ρ.
+into the presentation. `experiments/simulator.py` runs one episode for every
+combination of the three main followers (plan-aware, QMDP and plan-blind, see
+Measurements), plan, β and ρ of the sweep, and five episode seeds, and writes
+them to `figures/simulator_data.js`, which the page `figures/simulator.html`
+loads; the two files must stay side by side. No follower is trained, so the
+export takes minutes. The page cannot simulate new parameters, because each β
+and ρ needs its own value-iteration Q-table.
 
 The recording reads only public environment state, so `GridworldEnv.render()`
 and the environment are unchanged. The page uses a dark palette (greys from
