@@ -7,3 +7,4 @@
 | 2026-12-02 | [decision-rules](2026-12-02-decision-rules/README.md) | Fraction of the oracle's score for the most-likely-plan and QMDP rules | finished | both rules 0.973–0.992 at every β and ρ, above every learned follower |
 | 2026-12-02 | [plan-conditioned-behaviour](2026-12-02-plan-conditioned-behaviour/README.md) | Do the followers act differently under each plan from the same start state? | finished | every follower, plan-blind included, acts differently under circling within 7 steps (one episode per plan) |
 | 2026-12-03 | [kitchen-budget](2026-12-03-kitchen-budget/README.md) | Does Q-learning reach 95 % of value iteration on the kitchen, at 100k or 300k episodes? | finished | no: learned oracle 0.70–0.76 at β = 5, ρ = 0; 300k is not better than 100k |
+| 2026-12-03 | [kitchen-learning-fixes](2026-12-03-kitchen-learning-fixes/README.md) | Do the bonus, longer exploration or optimistic values reach 95 % of value iteration on the kitchen? | planned | |

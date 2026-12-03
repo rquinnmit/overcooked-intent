@@ -6,7 +6,7 @@ from intent_rl.gridworld import GridworldEnv
 from intent_rl.leader import Leader
 from intent_rl.learning import evaluate, greedy, train
 from intent_rl.oracle import Oracle
-from intent_rl.wrappers import BeliefLevel, OraclePlan
+from intent_rl.wrappers import BeliefLevel, OraclePlan, PlanBlind
 
 BETA = 5.0
 TRAINING_EPISODES = 100_000
@@ -35,6 +35,11 @@ def test_training_with_a_fixed_seed_is_reproducible():
         return train(BeliefLevel(GridworldEnv(beta=BETA, rho=0.1)), episodes=20, seed=3)
 
     assert np.array_equal(q(), q())
+
+
+def test_zero_episodes_leave_every_q_value_at_its_initial_value():
+    q = train(PlanBlind(GridworldEnv()), episodes=0, seed=0, initial_q=7.0)
+    assert np.all(q == 7.0)
 
 
 @pytest.mark.slow
