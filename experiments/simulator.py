@@ -1,7 +1,8 @@
 """The simulator page of documents/environment.md, Visualization.
 
-Records one episode for every value-iteration follower, plan, beta, rho and episode seed, and
-writes them to figures/simulator_data.js. figures/simulator.html, a copy of
+Records one episode for every value-iteration follower, plan, beta, rho and episode seed, plus the
+hidden-saboteur episodes of experiments/sabotage.py for its followers and setting, and writes them to
+figures/simulator_data.js. figures/simulator.html, a copy of
 experiments/simulator_template.html, loads that file, so the two must stay side by side.
 
 Usage: uv run python experiments/simulator.py
@@ -12,6 +13,7 @@ import json
 from multiprocessing import Pool
 from pathlib import Path
 
+from sabotage import BETA, FOLLOWERS_UNDER_TEST, RHO, make_env
 from value_of_inference import BETAS, FOLLOWERS, RHOS
 
 from intent_rl.grid import COOK_TIME, INTERACT, MOVES, READY, STATIONS, STAY
@@ -25,6 +27,8 @@ HERE = Path(__file__).resolve().parent
 TEMPLATE = HERE / "simulator_template.html"
 PAGE = HERE.parent / "figures" / "simulator.html"
 DATA = PAGE.with_name("simulator_data.js")
+# The page's plan menu entries for the conditions of experiments/sabotage.py.
+SABOTAGE = {"sabotage": "whole episode", "switch to sabotage": "switch-in"}
 
 
 def columns(frames):
@@ -47,9 +51,25 @@ def setting(beta, rho):
     }
 
 
+def sabotage(entry):
+    """The hidden-saboteur episodes of one plan menu entry, at experiments/sabotage.py's setting."""
+    env = make_env(SABOTAGE[entry])
+    q = PlanAwareQ(env.layout, BETA, RHO)
+    return {
+        f"{name}|{entry}|{BETA:g}|{RHO:g}|{seed}": columns(
+            record(
+                env, lambda observation, act=FOLLOWERS[name]: act(q, env), None, seed
+            )
+        )
+        for name in FOLLOWERS_UNDER_TEST
+        for seed in EPISODE_SEEDS
+    }
+
+
 if __name__ == "__main__":
     with Pool() as pool:
         recorded = pool.starmap(setting, itertools.product(BETAS, RHOS))
+        recorded += pool.map(sabotage, SABOTAGE)
     episodes = {key: episode for part in recorded for key, episode in part.items()}
     layout = GridworldEnv().layout
     data = {
@@ -63,6 +83,12 @@ if __name__ == "__main__":
         "ready": READY,
         "cook_time": COOK_TIME,
         "plans": PLANS,
+        "sabotage": {
+            "entries": list(SABOTAGE),
+            "followers": FOLLOWERS_UNDER_TEST,
+            "beta": f"{BETA:g}",
+            "rho": f"{RHO:g}",
+        },
         "followers": list(FOLLOWERS),
         "betas": [f"{b:g}" for b in BETAS],
         "rhos": [f"{r:g}" for r in RHOS],

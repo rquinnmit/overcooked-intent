@@ -1,7 +1,7 @@
 """Records an episode for the simulator page of documents/environment.md, Visualization."""
 
 from intent_rl.grid import COOKED
-from intent_rl.leader import target
+from intent_rl.leader import PLANS, target
 
 
 def record(env, policy, plan, seed):
@@ -33,7 +33,10 @@ def _frame(world, follower_action, leader_action, servers, count):
         "leader_held": world.leader_held,
         "grill": world.grill,
         "plan": leader.plan,
-        "target": target(leader.plan, world.leader_held, world.grill),
+        # A leader outside the plan library, such as the saboteur, has no target station.
+        "target": target(leader.plan, world.leader_held, world.grill)
+        if leader.plan in PLANS
+        else None,
         "belief": world.belief.probabilities.tolist(),
         "servers": servers,
         "served": count,
