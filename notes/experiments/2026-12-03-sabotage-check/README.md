@@ -8,7 +8,7 @@
 
 **Status:** finished (quick check)
 
-**Next:** the researcher decides whether this becomes an experiment; open design choices are in the log of 2026-12-03.
+**Next:** it becomes a side experiment ([decision 0010](../../decisions/0010-sabotage-side-experiment.md)), whose open design choices are listed there.
 
 ## Plan
 

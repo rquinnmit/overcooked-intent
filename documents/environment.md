@@ -298,7 +298,11 @@ converts a WebM for Keynote.
 - The collision penalty and the consistency bonus (Reward) as experimental
   axes. The bonus is potential-based, so it cannot change the value-iteration
   followers; it can only change what Q-learning finds.
-- A held-out plan that is absent from the library and from training.
+- A held-out plan that is absent from the library and from training. One
+  such plan is a side experiment (`notes/decisions/0010-sabotage-side-experiment.md`):
+  a saboteur that stands on the cell right of the fridge's access cell, which
+  blocks the short route to the serve station. The follower's belief and Q-values
+  cover only the three plans, so it acts on its priors about them.
 - Plan libraries that differ in how early their plans diverge.
 - Learning curves for each follower.
 - Learned (Q-learning) followers as a secondary question: can a learner reach

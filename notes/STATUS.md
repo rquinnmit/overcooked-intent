@@ -24,6 +24,7 @@ The environment became a burger kitchen on 2026-12-03 ([decision 0001](decisions
 - Issues #11 (plan-blind follower, main measurement) and #12 (simulator page with the three followers) are merged into main (`8f24212`).
 - Episodes become 150 steps ([decision 0009](decisions/0009-episode-length-150.md)); not yet implemented, and every result above uses 100.
 - Planned figure (researcher's choice): one panel of burgers served against value-iteration iterations, with one curve per β ∈ {1, 1.5, 2, 5} at ρ = 0, beside the Bellman residual on a log scale. Proposed by the agent, not yet confirmed: raw burgers per episode, QMDP follower. A scratch check at β = 5, ρ = 0 found the score flat from about 20 iterations while the values need about 1000 to converge (log of 2026-12-03).
+- Side experiment ([decision 0010](decisions/0010-sabotage-side-experiment.md)): a hidden saboteur outside the belief's library; the follower knows only the three plans. A quick check found QMDP and plan-blind serve 0 burgers at β = 5 ([sabotage-check](experiments/2026-12-03-sabotage-check/README.md)). Its design is open.
 - One reward, +1 per burger served ([decision 0003](decisions/0003-single-reward.md)); cooking time 3 steps ([decision 0005](decisions/0005-cooking-time.md)). The kitchen-budget and kitchen-learning-fixes results used instant cooking and learned followers, which are now secondary.
 
 ## Decisions waiting on the researcher
