@@ -27,8 +27,11 @@ def shared_steps(layout, beta=30.0):
             return step
         action = actions.pop()
         station = layout.station_beside(cell)
+        goal = target(
+            PLANS[0], held, grill
+        )  # chosen before the countdown, as in Leader.act
         grill = tick(grill)
-        if action == INTERACT and station == target(PLANS[0], held, grill):
+        if action == INTERACT and station == goal:
             held, grill, _ = interact(station, held, grill, COOK_TIME)
         cell = layout.moved(cell, action)
     return STEPS

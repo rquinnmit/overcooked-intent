@@ -2,7 +2,7 @@
 
 **Question:** In the kitchen with a 3-step cooking time, how does the fraction of the value of plan information that the QMDP follower recovers, (QMDP − plan-blind) / (plan-aware − plan-blind), change with leader rationality β and plan-switch probability ρ (issue #11; decisions 0006–0008)?
 
-**Answer:** Both factors change it. The fraction QMDP recovers falls as ρ rises at β = 1.5, 2 and 5 (at β = 2 from 0.985 at ρ = 0 to 0.494 at ρ = 0.1) and rises with β (at ρ = 0 from 0.633 at β = 1 to 0.995 at β = 5). The value of plan information falls with ρ and rises with β at every setting, from 0.018 to 3.72 burgers per episode.
+**Answer:** Both factors change it, by the Plan's criterion of non-overlapping intervals. Raising ρ lowers the fraction at β = 1.5, 2 and 5 (for example 0.985 at ρ = 0 against 0.781 at ρ = 0.02, β = 2), and raising β raises it at ρ = 0 (0.633, 0.925, 0.985, 0.995 for β = 1, 1.5, 2, 5) and at ρ = 0.05 (0.653 at β = 2 against 0.961 at β = 5). It is not monotone everywhere: at β = 1.5 it is 0.538 at ρ = 0.05 and 0.734 at ρ = 0.1, with overlapping intervals. Across the 15 resolved settings it ranges from 0.463 (β = 1, ρ = 0.02) to 0.995 (β = 5, ρ = 0). The value of plan information falls with ρ at every β and rises with β at every ρ, from 0.018 to 3.72 burgers per episode.
 
 **Evidence:** 1000 paired episodes per follower and setting; [results/value_of_inference_kitchen.csv](../../../results/value_of_inference_kitchen.csv), the printed [table.txt](table.txt), [figures/value_of_inference.png](../../../figures/value_of_inference.png).
 
@@ -63,5 +63,9 @@ Observations against the Plan:
 ## Verdict
 
 The design meets its criterion: β and ρ each change how much of the plan's value inference recovers, and the gap is resolved in 15 of 16 settings. Inference recovers nearly all of it when the leader is near-rational and rarely switches (β = 5, ρ ≤ 0.05), and 0.48–0.73 of it when β ≤ 2 and ρ ≥ 0.05. The results do not show why; candidate causes are slower belief convergence at low β and the belief lagging each plan switch (see the belief estimate in [sweep-range](../2026-12-03-sweep-range/README.md)). One evaluation seed range, and the filter knows the true β and ρ.
+
+## Addendum 2026-12-03
+
+The Answer line was rewritten after a review found it overstated the trends against this note's own table: it read "falls as ρ rises at β = 1.5, 2 and 5 … and rises with β", but the fraction is equal at ρ = 0.02 and 0.05 for β = 5, rises from ρ = 0.05 to 0.1 at β = 1.5, and is lower at β = 2 than at β = 1.5 for ρ = 0.1. The table and Observations are unchanged.
 
 Provenance: Claude Opus 5.5 (agent), 2026-12-03, branch `value-iteration-measure`, draft.

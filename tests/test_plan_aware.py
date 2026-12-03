@@ -138,3 +138,34 @@ def test_transitions_and_rewards_match_the_environment(cook_time):
             assert model.next_state[index] == np.ravel_multi_index(state, full[:6])
             expected_served += weights[index] * info["served"]
         assert np.isclose(model.reward[f, l, fh, lh, g, k, af], expected_served)
+
+
+def test_backup_matches_sampled_steps_with_a_switching_leader():
+    beta, rho, gamma, samples = 1.5, 0.5, 0.99, 3000
+    model = PlanAwareQ(GridworldEnv().layout, beta, rho, gamma=gamma, tol=1)
+    rng = np.random.default_rng(0)
+    q = rng.random(model.reward.shape)
+    backed_up = model.backup(q)
+    env = GridworldEnv(beta=beta, rho=rho)
+    for _ in range(5):
+        f, l = rng.choice(len(model.cells), size=2, replace=False)
+        fh, lh, g = (int(x) for x in rng.integers(3, size=3))
+        k, af = int(rng.integers(len(PLANS))), int(rng.integers(N_ACTIONS))
+        returns = []
+        for seed in range(samples):
+            env.reset(seed=seed)
+            env.follower_cell, env.leader_cell = model.cells[f], model.cells[l]
+            env.follower_held, env.leader_held, env.grill = fh, lh, g
+            env.leader.plan = PLANS[k]
+            *_, info = env.step(af)
+            after = q[
+                model.index[env.follower_cell],
+                model.index[env.leader_cell],
+                env.follower_held,
+                env.leader_held,
+                env.grill,
+                PLANS.index(env.leader.plan),
+            ]
+            returns.append(info["served"] + gamma * after.max())
+        error = 4 * np.std(returns) / np.sqrt(samples)
+        assert abs(np.mean(returns) - backed_up[f, l, fh, lh, g, k, af]) < error

@@ -2,7 +2,7 @@
 
 ## Best current results
 
-- Kitchen, cooking time 3, value-iteration followers: β and ρ each change how much of the plan's value QMDP recovers, from 0.995 at β = 5, ρ = 0 to 0.494 at β = 2, ρ = 0.1; the value of plan information is 0.018–3.72 burgers per episode ([kitchen-value-of-inference](experiments/2026-12-03-kitchen-value-of-inference/README.md)).
+- Kitchen, cooking time 3, value-iteration followers: β and ρ each change how much of the plan's value QMDP recovers, from 0.995 at β = 5, ρ = 0 to 0.463 at β = 1, ρ = 0.02, though not monotonically in every row; the value of plan information is 0.018–3.72 burgers per episode ([kitchen-value-of-inference](experiments/2026-12-03-kitchen-value-of-inference/README.md)).
 
 The environment became a burger kitchen on 2026-12-03 ([decision 0001](decisions/0001-kitchen-environment.md)). The kitchen result is the first bullet; the bullets after it are from the station-completion environment and are superseded.
 
@@ -14,13 +14,13 @@ The environment became a burger kitchen on 2026-12-03 ([decision 0001](decisions
 
 - Why tabular Q-learning plateaus at 0.70–0.76 of value iteration on the instant-cooking kitchen ([kitchen-budget](experiments/2026-12-03-kitchen-budget/README.md)): under full cook the follower does not learn its own chain; the consistency bonus fixes that (best run 0.937), but prep-cook and server scores still fall from 100k to 300k episodes, unexplained ([kitchen-learning-fixes](experiments/2026-12-03-kitchen-learning-fixes/README.md)).
 
-- Why the learned oracle follower stays at about 0.85–0.91 of value iteration at ρ > 0 ([q-learning-budget](experiments/2026-12-02-q-learning-budget/README.md)).
-- Why the belief-level follower gives no gain at ρ = 0.1 for β ≥ 5 ([value-of-inference](experiments/2026-12-02-value-of-inference/README.md)), although the rules acting on the same belief reach 0.973–0.988 there ([decision-rules](experiments/2026-12-02-decision-rules/README.md)).
+- Station-completion environment, superseded: why the learned oracle follower stays at about 0.85–0.91 of value iteration at ρ > 0 ([q-learning-budget](experiments/2026-12-02-q-learning-budget/README.md)).
+- Station-completion environment, superseded: why the belief-level follower gives no gain at ρ = 0.1 for β ≥ 5 ([value-of-inference](experiments/2026-12-02-value-of-inference/README.md)), although the rules acting on the same belief reach 0.973–0.988 there ([decision-rules](experiments/2026-12-02-decision-rules/README.md)).
 
 ## Next steps
 
 - Issue #10 is settled. The study sweeps β ∈ {1, 1.5, 2, 5} × ρ ∈ {0, 0.02, 0.05, 0.1} ([decision 0007](decisions/0007-sweep-grid.md)) with three value-iteration followers: plan-aware, Bayesian (QMDP) and plan-blind (QMDP with the belief at the prior) ([decision 0006](decisions/0006-qmdp-followers.md)). It reports the fraction recovered by inference and the value of plan information ([decision 0008](decisions/0008-measures.md)). A scratch estimate puts the informative region at β ≈ 1–2, ρ ≈ 0.02–0.1 ([sweep-range](experiments/2026-12-03-sweep-range/README.md)).
-- Issues #11 (plan-blind follower, main measurement) and #12 (simulator page with the three followers) are done on branch `value-iteration-measure`.
+- Issues #11 (plan-blind follower, main measurement) and #12 (simulator page with the three followers) are merged into main (`8f24212`).
 - One reward, +1 per burger served ([decision 0003](decisions/0003-single-reward.md)); cooking time 3 steps ([decision 0005](decisions/0005-cooking-time.md)). The kitchen-budget and kitchen-learning-fixes results used instant cooking and learned followers, which are now secondary.
 
 ## Decisions waiting on the researcher

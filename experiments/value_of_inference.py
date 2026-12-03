@@ -67,7 +67,7 @@ def summary(episodes):
     if gap.mean() - 1.96 * gap_se <= 0:
         return pd.Series(row)
     resampled = np.random.default_rng(0).integers(len(gap), size=(BOOTSTRAP, len(gap)))
-    # A resample whose gap is 0 leaves the interval undefined (NaN).
+    # A resample whose mean gap is 0 gives an infinite or NaN fraction.
     with np.errstate(invalid="ignore", divide="ignore"):
         fractions = recovered[resampled].mean(axis=1) / gap[resampled].mean(axis=1)
     row["fraction"] = recovered.mean() / gap.mean()
@@ -82,10 +82,13 @@ def plot(table):
         rows = table.loc[beta]
         rho = rows.index.values
         fraction = rows.fraction.values
-        error = [
-            fraction - rows.fraction_low.values,
-            rows.fraction_high.values - fraction,
-        ]
+        error = np.maximum(
+            0,
+            [
+                fraction - rows.fraction_low.values,
+                rows.fraction_high.values - fraction,
+            ],
+        )
         style = {
             "color": color,
             "linewidth": 2,
