@@ -1,0 +1,19 @@
+group,setting,value
+Environment,Kitchen,"5×5 floor, 3 plans: full cook, prep cook, server"
+Environment,Episode length H,150 steps
+Environment,Cooking time,3 steps
+Environment,Reward,"+1 per burger served, shared"
+Sweep,Leader rationality β,"1, 1.5, 2, 5"
+Sweep,Plan-switch probability ρ,"0, 0.02, 0.05, 0.1"
+Planner,Method,"value iteration, plan known (plan-aware Q-table)"
+Planner,Discount γ,0.99
+Planner,Stopping rule,max |ΔQ| < 1e-06
+Followers,Compared,"plan-aware (oracle), QMDP, plan-blind (fixed belief)"
+Followers,Belief,exact Bayesian filter with the true β and ρ
+Followers,Training,none: all act on the same Q-table
+Evaluation,Episodes per setting,"1000, the same seeds for every follower (paired)"
+Evaluation,Episode seeds,"3,000,000–3,000,999"
+Evaluation,Grid chosen on,200 episodes from environment seed 1000 (separate)
+Statistics,Value of plan information,mean with paired standard error
+Statistics,Fraction recovered,"percentile bootstrap 95 % interval, 2000 resamples"
+Statistics,Follower comparisons,"paired two-sided t-tests, Holm over 32, α = 0.05"
