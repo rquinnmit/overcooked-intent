@@ -1,7 +1,8 @@
 """Every setting behind the main kitchen results, as a table (course evaluation lecture L19).
 
 Reads the values from the code where it can, so the table stays in step with it. Saves
-results/evaluation_settings.csv and figures/evaluation_settings.png.
+results/evaluation_settings.csv, figures/evaluation_settings.png and a short version for a
+slide, figures/evaluation_settings_condensed.png.
 
 Usage: uv run python experiments/evaluation_settings.py
 """
@@ -20,6 +21,16 @@ from value_of_inference import BETAS, BOOTSTRAP, RHOS, episode_seeds
 ROOT = Path(__file__).resolve().parents[1]
 TABLE = ROOT / "results" / "evaluation_settings.csv"
 FIGURE = ROOT / "figures" / "evaluation_settings.png"
+SLIDE_FIGURE = ROOT / "figures" / "evaluation_settings_condensed.png"
+SLIDE_ROWS = [
+    ("Baseline / oracle", "plan-blind (no plan) / plan-aware (told the plan)"),
+    ("Training noise", "none: all followers share one value-iteration Q-table"),
+    ("Sweep", "β ∈ {1, 1.5, 2, 5} × ρ ∈ {0, 0.02, 0.05, 0.1}"),
+    ("Episodes", "1000 per setting, same seeds for all followers (paired)"),
+    ("Seeds", "grid chosen on seed 1000; results on separate seeds"),
+    ("Intervals", "paired SEs; bootstrap 95 % for the fraction"),
+    ("Tests", "paired t-tests, Holm-corrected over 32, α = 0.05"),
+]
 EPISODES = 1000
 
 
@@ -52,21 +63,17 @@ def rows():
     ]
 
 
-if __name__ == "__main__":
-    table = pd.DataFrame(rows(), columns=["group", "setting", "value"])
-    TABLE.parent.mkdir(exist_ok=True)
-    table.to_csv(TABLE, index=False)
-    print(table.to_string(index=False))
-
-    fig, ax = plt.subplots(figsize=(10, 0.36 * len(table) + 0.6))
+def draw(table, path, labels, widths, group_column=False, width=10, fontsize=10):
+    fig, ax = plt.subplots(figsize=(width, 0.36 * len(table) * fontsize / 10 + 0.6))
     ax.axis("off")
     shown = table.copy()
-    shown.loc[shown.group.duplicated(), "group"] = ""
-    cells = ax.table(cellText=shown.values, colLabels=["", "Setting", "Value"],
-                     colWidths=[0.14, 0.27, 0.59], loc="center", cellLoc="left")
+    if group_column:
+        shown.loc[shown.group.duplicated(), "group"] = ""
+    cells = ax.table(cellText=shown.values, colLabels=labels, colWidths=widths,
+                     loc="center", cellLoc="left")
     cells.auto_set_font_size(False)
-    cells.set_fontsize(10)
-    cells.scale(1, 1.35)
+    cells.set_fontsize(fontsize)
+    cells.scale(1, 1.35 * fontsize / 10)
     for (r, c), cell in cells.get_celld().items():
         cell.set_edgecolor("#dddddd")
         cell.visible_edges = "B"
@@ -74,5 +81,17 @@ if __name__ == "__main__":
             cell.set_text_props(weight="bold")
         elif c == 0:
             cell.set_text_props(weight="bold", color="#444444")
-    fig.savefig(FIGURE, dpi=200, bbox_inches="tight")
-    print(f"Saved {TABLE} and {FIGURE}")
+    fig.savefig(path, dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
+
+if __name__ == "__main__":
+    table = pd.DataFrame(rows(), columns=["group", "setting", "value"])
+    TABLE.parent.mkdir(exist_ok=True)
+    table.to_csv(TABLE, index=False)
+    print(table.to_string(index=False))
+
+    draw(table, FIGURE, ["", "Setting", "Value"], [0.14, 0.27, 0.59], group_column=True)
+    slide = pd.DataFrame(SLIDE_ROWS, columns=["setting", "value"])
+    draw(slide, SLIDE_FIGURE, ["Setting", "Value"], [0.22, 0.78], width=11, fontsize=12)
+    print(f"Saved {TABLE}, {FIGURE} and {SLIDE_FIGURE}")
